@@ -1,56 +1,14 @@
 [
   {
-    "text": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
-    "flag": "wire"
-  },
-  {
-    "text": "Anthropic denies that Claude is ‘trained to sabotage work’",
+    "text": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
-    "flag": "wire"
-  },
-  {
-    "text": "Meta Refused to Share Muse for Testing, UK Financial Watchdog Complains",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/meta-refused-to-share-muse-for-testing-uk-financial-watchdog-complains/",
-    "flag": "wire"
-  },
-  {
-    "text": "Android’s DIY widgets are a bit of vibe-coding fun",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
-    "flag": "wire"
-  },
-  {
-    "text": "42 state AGs are trying to stop Character.AI from selling users’ chats",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats",
-    "flag": "wire"
-  },
-  {
-    "text": "Our 2027 Innovators Under 35 competition is now open",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/27/1149857/2027-innovators-under-35-competition-nominate/",
+    "link": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
     "flag": "wire"
   },
   {
     "text": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
     "source": "The Verge",
     "link": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
-    "flag": "wire"
-  },
-  {
-    "text": "A New Breed of Chip Runs AI Models Using Waves of Light",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
-    "flag": "wire"
-  },
-  {
-    "text": "Airplane Turbulence Is Extremely Hard to Predict, but Maybe Not for Long",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/airplane-turbulence-is-extremely-hard-to-predict-and-avoid/",
     "flag": "wire"
   },
   {
@@ -66,9 +24,51 @@
     "flag": "wire"
   },
   {
-    "text": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
+    "text": "Airplane Turbulence Is Extremely Hard to Predict, but Maybe Not for Long",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/airplane-turbulence-is-extremely-hard-to-predict-and-avoid/",
+    "flag": "wire"
+  },
+  {
+    "text": "Android’s DIY widgets are a bit of vibe-coding fun",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
+    "flag": "wire"
+  },
+  {
+    "text": "Anthropic denies that Claude is ‘trained to sabotage work’",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+    "link": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+    "flag": "wire"
+  },
+  {
+    "text": "A New Breed of Chip Runs AI Models Using Waves of Light",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
+    "flag": "wire"
+  },
+  {
+    "text": "42 state AGs are trying to stop Character.AI from selling users’ chats",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats",
+    "flag": "wire"
+  },
+  {
+    "text": "Our 2027 Innovators Under 35 competition is now open",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/11/27/1149857/2027-innovators-under-35-competition-nominate/",
+    "flag": "wire"
+  },
+  {
+    "text": "Meta Refused to Share Muse for Testing, UK Financial Watchdog Complains",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/meta-refused-to-share-muse-for-testing-uk-financial-watchdog-complains/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
     "flag": "wire"
   }
 ]
