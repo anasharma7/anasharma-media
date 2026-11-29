@@ -1,14 +1,20 @@
 [
   {
-    "text": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+    "text": "Android’s DIY widgets are a bit of vibe-coding fun",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
     "flag": "wire"
   },
   {
-    "text": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+    "text": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
+    "flag": "wire"
+  },
+  {
+    "text": "Jensen Huang scheduled to testify before Congress this week",
     "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
     "flag": "wire"
   },
   {
@@ -18,9 +24,21 @@
     "flag": "wire"
   },
   {
-    "text": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+    "text": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+    "flag": "wire"
+  },
+  {
+    "text": "Whatever you do with AI, don’t use it to secretly record your dates",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+    "link": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/",
+    "flag": "wire"
+  },
+  {
+    "text": "Rocket, an Indian rival to Lovable and Replit, is shutting down",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
     "flag": "wire"
   },
   {
@@ -30,27 +48,9 @@
     "flag": "wire"
   },
   {
-    "text": "Android’s DIY widgets are a bit of vibe-coding fun",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
-    "flag": "wire"
-  },
-  {
-    "text": "Anthropic denies that Claude is ‘trained to sabotage work’",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
-    "flag": "wire"
-  },
-  {
     "text": "A New Breed of Chip Runs AI Models Using Waves of Light",
     "source": "Wired",
     "link": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
-    "flag": "wire"
-  },
-  {
-    "text": "42 state AGs are trying to stop Character.AI from selling users’ chats",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats",
     "flag": "wire"
   },
   {
@@ -60,15 +60,15 @@
     "flag": "wire"
   },
   {
-    "text": "Meta Refused to Share Muse for Testing, UK Financial Watchdog Complains",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/meta-refused-to-share-muse-for-testing-uk-financial-watchdog-complains/",
+    "text": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
     "flag": "wire"
   },
   {
-    "text": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
+    "text": "Meta Refused to Share Muse for Testing, UK Financial Watchdog Complains",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/meta-refused-to-share-muse-for-testing-uk-financial-watchdog-complains/",
     "flag": "wire"
   }
 ]
