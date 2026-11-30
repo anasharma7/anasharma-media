@@ -1,32 +1,8 @@
 [
   {
-    "text": "Android’s DIY widgets are a bit of vibe-coding fun",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
-    "flag": "wire"
-  },
-  {
-    "text": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
-    "flag": "wire"
-  },
-  {
-    "text": "Jensen Huang scheduled to testify before Congress this week",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
-    "flag": "wire"
-  },
-  {
     "text": "How cutting-edge prosthetics can help probe the human mind",
     "source": "MIT Technology Review",
     "link": "https://www.technologyreview.com/2026/11/27/1149946/cutting-edge-prosthetics-allow-researchers-to-probe-the-human-mind/",
-    "flag": "wire"
-  },
-  {
-    "text": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
     "flag": "wire"
   },
   {
@@ -36,9 +12,27 @@
     "flag": "wire"
   },
   {
+    "text": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
+    "flag": "wire"
+  },
+  {
+    "text": "Jensen Huang scheduled to testify before Congress this week",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
+    "flag": "wire"
+  },
+  {
     "text": "Rocket, an Indian rival to Lovable and Replit, is shutting down",
     "source": "TechCrunch",
     "link": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
     "flag": "wire"
   },
   {
@@ -48,9 +42,21 @@
     "flag": "wire"
   },
   {
-    "text": "A New Breed of Chip Runs AI Models Using Waves of Light",
+    "text": "Meta Refused to Share Muse for Testing, UK Financial Watchdog Complains",
     "source": "Wired",
-    "link": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
+    "link": "https://www.wired.com/story/meta-refused-to-share-muse-for-testing-uk-financial-watchdog-complains/",
+    "flag": "wire"
+  },
+  {
+    "text": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+    "flag": "wire"
+  },
+  {
+    "text": "Android’s DIY widgets are a bit of vibe-coding fun",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
     "flag": "wire"
   },
   {
@@ -60,15 +66,9 @@
     "flag": "wire"
   },
   {
-    "text": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
-    "flag": "wire"
-  },
-  {
-    "text": "Meta Refused to Share Muse for Testing, UK Financial Watchdog Complains",
+    "text": "A New Breed of Chip Runs AI Models Using Waves of Light",
     "source": "Wired",
-    "link": "https://www.wired.com/story/meta-refused-to-share-muse-for-testing-uk-financial-watchdog-complains/",
+    "link": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
     "flag": "wire"
   }
 ]
