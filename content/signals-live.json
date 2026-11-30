@@ -1,74 +1,74 @@
 [
   {
-    "text": "How cutting-edge prosthetics can help probe the human mind",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/27/1149946/cutting-edge-prosthetics-allow-researchers-to-probe-the-human-mind/",
-    "flag": "wire"
-  },
-  {
-    "text": "Whatever you do with AI, don’t use it to secretly record your dates",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/",
-    "flag": "wire"
-  },
-  {
-    "text": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
-    "flag": "wire"
-  },
-  {
-    "text": "Jensen Huang scheduled to testify before Congress this week",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
-    "flag": "wire"
-  },
-  {
-    "text": "Rocket, an Indian rival to Lovable and Replit, is shutting down",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
-    "flag": "wire"
-  },
-  {
-    "text": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
-    "flag": "wire"
-  },
-  {
-    "text": "Airplane Turbulence Is Extremely Hard to Predict, but Maybe Not for Long",
+    "text": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
     "source": "Wired",
-    "link": "https://www.wired.com/story/airplane-turbulence-is-extremely-hard-to-predict-and-avoid/",
+    "link": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
     "flag": "wire"
   },
   {
-    "text": "Meta Refused to Share Muse for Testing, UK Financial Watchdog Complains",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/meta-refused-to-share-muse-for-testing-uk-financial-watchdog-complains/",
-    "flag": "wire"
-  },
-  {
-    "text": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+    "text": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
     "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+    "link": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
     "flag": "wire"
   },
   {
-    "text": "Android’s DIY widgets are a bit of vibe-coding fun",
+    "text": "The College Board says SAT test taker data was breached with help from AI",
     "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach",
     "flag": "wire"
   },
   {
-    "text": "Our 2027 Innovators Under 35 competition is now open",
+    "text": "OpenAI’s latest model cracked a historical mystery. That’s a warning for the future.",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/27/1149857/2027-innovators-under-35-competition-nominate/",
+    "link": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran/",
     "flag": "wire"
   },
   {
-    "text": "A New Breed of Chip Runs AI Models Using Waves of Light",
+    "text": "An Actual End-to-End Encrypted AI Chatbot Has Arrived—Sort Of",
     "source": "Wired",
-    "link": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
+    "link": "https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/",
+    "flag": "wire"
+  },
+  {
+    "text": "OpenAI countersues Apple for allegedly stealing trade secrets",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
+    "flag": "wire"
+  },
+  {
+    "text": "‘Like Being Friends With Your Drug Dealer’: Inside AA for AI",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/like-being-friends-with-your-drug-dealer-inside-aa-for-ai/",
+    "flag": "wire"
+  },
+  {
+    "text": "AI has helped crack the No. 1 problem in math. What now?",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+    "flag": "wire"
+  },
+  {
+    "text": "New AI-driven chemistry discovery points the way to ‘alien science’",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+    "flag": "wire"
+  },
+  {
+    "text": "Google backtracks on controversial AI training policy",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+    "flag": "wire"
+  },
+  {
+    "text": "Here’s what you need to know about AI’s potential threat to encryption",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
     "flag": "wire"
   }
 ]
