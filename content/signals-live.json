@@ -1,14 +1,38 @@
 [
   {
-    "text": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
+    "text": "Securing the enterprise with AI detection and response",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/",
     "flag": "wire"
   },
   {
-    "text": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+    "text": "AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
+    "flag": "wire"
+  },
+  {
+    "text": "India leads Soket’s $27M round after VCs balked at its AI model ambitions",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Inside Story of How ‘Blade Runner 2099’ Re-Creates One of Sci-Fi’s Most Iconic Worlds",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/blade-runner-2099-behind-the-scenes/",
+    "flag": "wire"
+  },
+  {
+    "text": "Raising the stakes for enterprise networks with AI modernization",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/",
+    "flag": "wire"
+  },
+  {
+    "text": "OpenAI echoes Anthropic’s call to pace AI, minus the details",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
     "flag": "wire"
   },
   {
@@ -18,57 +42,33 @@
     "flag": "wire"
   },
   {
-    "text": "OpenAI’s latest model cracked a historical mystery. That’s a warning for the future.",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
-    "flag": "wire"
-  },
-  {
-    "text": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran/",
-    "flag": "wire"
-  },
-  {
-    "text": "An Actual End-to-End Encrypted AI Chatbot Has Arrived—Sort Of",
+    "text": "Hunter Schafer and Michelle Yeoh Are Sci-Fi’s New Favorite Duo",
     "source": "Wired",
-    "link": "https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/",
+    "link": "https://www.wired.com/story/hunter-schafer-and-michelle-yeoh-blade-runner-2099/",
     "flag": "wire"
   },
   {
-    "text": "OpenAI countersues Apple for allegedly stealing trade secrets",
+    "text": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+    "flag": "wire"
+  },
+  {
+    "text": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
+    "flag": "wire"
+  },
+  {
+    "text": "Valve cancels indie game showcase amid a deluge of AI slop",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
+    "link": "https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop",
     "flag": "wire"
   },
   {
-    "text": "‘Like Being Friends With Your Drug Dealer’: Inside AA for AI",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/like-being-friends-with-your-drug-dealer-inside-aa-for-ai/",
-    "flag": "wire"
-  },
-  {
-    "text": "AI has helped crack the No. 1 problem in math. What now?",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
-    "flag": "wire"
-  },
-  {
-    "text": "New AI-driven chemistry discovery points the way to ‘alien science’",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
-    "flag": "wire"
-  },
-  {
-    "text": "Google backtracks on controversial AI training policy",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
-    "flag": "wire"
-  },
-  {
-    "text": "Here’s what you need to know about AI’s potential threat to encryption",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
+    "text": "Anthropic says its AI hasn’t broken current encryption standards",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
     "flag": "wire"
   }
 ]
