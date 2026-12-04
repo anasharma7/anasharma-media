@@ -1,38 +1,14 @@
 [
   {
-    "text": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
-    "flag": "wire"
-  },
-  {
-    "text": "Vibe-coding startups look to advertising for growth, but spam risks loom",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/",
-    "flag": "wire"
-  },
-  {
-    "text": "OpenAI slapped with a human rights complaint over its climate pollution",
+    "text": "DoorDash systems were hacked using ‘automated AI tools’",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
+    "link": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
     "flag": "wire"
   },
   {
-    "text": "That Dystopian AI Breakup Service Is Actually a Marketing Stunt",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/that-dystopian-ai-breakup-service-is-actually-a-marketing-stunt/",
-    "flag": "wire"
-  },
-  {
-    "text": "Rethinking governance for AI at scale",
+    "text": "The Download: Air-breathing satellites and AI’s drug industry takeover",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
-    "flag": "wire"
-  },
-  {
-    "text": "Building for two complementary modes of AI work",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/",
+    "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
     "flag": "wire"
   },
   {
@@ -42,33 +18,57 @@
     "flag": "wire"
   },
   {
-    "text": "Rumors of the encryption AI apocalypse keep coming",
+    "text": "AI video can now reframe reality, making it harder than ever to tell what’s real",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors",
+    "link": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
     "flag": "wire"
   },
   {
-    "text": "The Jensen Huang Scandal Has Only Gotten Worse",
+    "text": "AI Kids Toys Are Close to Extinction This Christmas",
     "source": "Wired",
-    "link": "https://www.wired.com/story/the-jensen-huang-scandal-has-only-gotten-worse-since-his-return/",
+    "link": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/",
+    "flag": "wire"
+  },
+  {
+    "text": "Trump is flip-flopping on Jensen Huang — or is he?",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+    "flag": "wire"
+  },
+  {
+    "text": "Air-breathing engines are in a race for the lowest Earth orbits",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/04/1150807/air-breathing-electric-propulsion-race-for-very-low-earth-orbit/",
+    "flag": "wire"
+  },
+  {
+    "text": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
+    "flag": "wire"
+  },
+  {
+    "text": "Here’s how AI is hijacking the drug industry from the inside",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+    "flag": "wire"
+  },
+  {
+    "text": "The biggest obstacle to runaway AI is paying for compute",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
+    "flag": "wire"
+  },
+  {
+    "text": "AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/",
     "flag": "wire"
   },
   {
     "text": "Jensen Huang’s Story Keeps Changing",
     "source": "Wired",
     "link": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/",
-    "flag": "wire"
-  },
-  {
-    "text": "The Download: A renewables power couple and encryption alarm bells",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/03/1150629/the-download-wind-solar-renewables-ai-encryption-fears/",
-    "flag": "wire"
-  },
-  {
-    "text": "Silicon Valley, is this your king?",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
     "flag": "wire"
   }
 ]
