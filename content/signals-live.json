@@ -1,5 +1,29 @@
 [
   {
+    "text": "OpenAI’s annualized revenue reportedly hovers at $50B",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+    "flag": "wire"
+  },
+  {
+    "text": "AI Kids Toys Are Close to Extinction This Christmas",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/",
+    "flag": "wire"
+  },
+  {
+    "text": "AI video can now reframe reality, making it harder than ever to tell what’s real",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
+    "flag": "wire"
+  },
+  {
+    "text": "Trump is flip-flopping on Jensen Huang — or is he?",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+    "flag": "wire"
+  },
+  {
     "text": "DoorDash systems were hacked using ‘automated AI tools’",
     "source": "The Verge",
     "link": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
@@ -12,27 +36,21 @@
     "flag": "wire"
   },
   {
-    "text": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
+    "text": "Here’s how AI is hijacking the drug industry from the inside",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+    "flag": "wire"
+  },
+  {
+    "text": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
+    "link": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
     "flag": "wire"
   },
   {
-    "text": "AI video can now reframe reality, making it harder than ever to tell what’s real",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
-    "flag": "wire"
-  },
-  {
-    "text": "AI Kids Toys Are Close to Extinction This Christmas",
+    "text": "Jensen Huang’s Story Keeps Changing",
     "source": "Wired",
-    "link": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/",
-    "flag": "wire"
-  },
-  {
-    "text": "Trump is flip-flopping on Jensen Huang — or is he?",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+    "link": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/",
     "flag": "wire"
   },
   {
@@ -42,33 +60,15 @@
     "flag": "wire"
   },
   {
-    "text": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
-    "flag": "wire"
-  },
-  {
-    "text": "Here’s how AI is hijacking the drug industry from the inside",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
-    "flag": "wire"
-  },
-  {
-    "text": "The biggest obstacle to runaway AI is paying for compute",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
-    "flag": "wire"
-  },
-  {
     "text": "AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI",
     "source": "Wired",
     "link": "https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/",
     "flag": "wire"
   },
   {
-    "text": "Jensen Huang’s Story Keeps Changing",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/",
+    "text": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
     "flag": "wire"
   }
 ]
