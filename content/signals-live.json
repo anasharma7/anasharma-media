@@ -6,33 +6,27 @@
     "flag": "wire"
   },
   {
-    "text": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+    "text": "Tidal Is Building a Safe Haven From AI Music Slop",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/",
     "flag": "wire"
   },
   {
-    "text": "Here’s how AI is hijacking the drug industry from the inside",
+    "text": "AI Kids Toys Are Close to Extinction This Christmas",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/",
+    "flag": "wire"
+  },
+  {
+    "text": "Air-breathing engines are in a race for the lowest Earth orbits",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+    "link": "https://www.technologyreview.com/2026/12/04/1150807/air-breathing-electric-propulsion-race-for-very-low-earth-orbit/",
     "flag": "wire"
   },
   {
     "text": "The Download: Air-breathing satellites and AI’s drug industry takeover",
     "source": "MIT Technology Review",
     "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
-    "flag": "wire"
-  },
-  {
-    "text": "Vagueposting Is Fueling AI-Related Encryption Panic",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/",
-    "flag": "wire"
-  },
-  {
-    "text": "AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/",
     "flag": "wire"
   },
   {
@@ -48,15 +42,9 @@
     "flag": "wire"
   },
   {
-    "text": "Air-breathing engines are in a race for the lowest Earth orbits",
+    "text": "Here’s how AI is hijacking the drug industry from the inside",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/04/1150807/air-breathing-electric-propulsion-race-for-very-low-earth-orbit/",
-    "flag": "wire"
-  },
-  {
-    "text": "AI Kids Toys Are Close to Extinction This Christmas",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/",
+    "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
     "flag": "wire"
   },
   {
@@ -69,6 +57,18 @@
     "text": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
     "source": "TechCrunch",
     "link": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+    "flag": "wire"
+  },
+  {
+    "text": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+    "flag": "wire"
+  },
+  {
+    "text": "Vagueposting Is Fueling AI-Related Encryption Panic",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/",
     "flag": "wire"
   }
 ]
