@@ -1,5 +1,53 @@
 [
   {
+    "text": "How to train your robot, with Odyssey CEO Oliver Cameron",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+    "flag": "wire"
+  },
+  {
+    "text": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+    "flag": "wire"
+  },
+  {
+    "text": "Here’s how AI is hijacking the drug industry from the inside",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Download: Air-breathing satellites and AI’s drug industry takeover",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
+    "flag": "wire"
+  },
+  {
+    "text": "Vagueposting Is Fueling AI-Related Encryption Panic",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/",
+    "flag": "wire"
+  },
+  {
+    "text": "AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/",
+    "flag": "wire"
+  },
+  {
+    "text": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
+    "flag": "wire"
+  },
+  {
+    "text": "Jensen Huang does not recall",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+    "flag": "wire"
+  },
+  {
     "text": "Air-breathing engines are in a race for the lowest Earth orbits",
     "source": "MIT Technology Review",
     "link": "https://www.technologyreview.com/2026/12/04/1150807/air-breathing-electric-propulsion-race-for-very-low-earth-orbit/",
@@ -12,63 +60,15 @@
     "flag": "wire"
   },
   {
-    "text": "Trump is flip-flopping on Jensen Huang — or is he?",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
-    "flag": "wire"
-  },
-  {
-    "text": "Vagueposting Is Fueling AI-Related Encryption Panic",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/",
-    "flag": "wire"
-  },
-  {
-    "text": "Here’s how AI is hijacking the drug industry from the inside",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
-    "flag": "wire"
-  },
-  {
-    "text": "DoorDash systems were hacked using ‘automated AI tools’",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
-    "flag": "wire"
-  },
-  {
-    "text": "AI video can now reframe reality, making it harder than ever to tell what’s real",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
-    "flag": "wire"
-  },
-  {
-    "text": "The Download: Air-breathing satellites and AI’s drug industry takeover",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
-    "flag": "wire"
-  },
-  {
-    "text": "AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/",
-    "flag": "wire"
-  },
-  {
-    "text": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+    "text": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+    "link": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
     "flag": "wire"
   },
   {
-    "text": "OpenAI’s annualized revenue reportedly hovers at $50B",
+    "text": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
-    "flag": "wire"
-  },
-  {
-    "text": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+    "link": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
     "flag": "wire"
   }
 ]
