@@ -1,5 +1,59 @@
 [
   {
+    "text": "Energy Systems for the Future",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/08/1151604/energy-systems-for-the-future/",
+    "flag": "wire"
+  },
+  {
+    "text": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+    "flag": "wire"
+  },
+  {
+    "text": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+    "flag": "wire"
+  },
+  {
+    "text": "Elon Musk’s Tesla-SpaceX mega-merger was never going to add up",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/",
+    "flag": "wire"
+  },
+  {
+    "text": "An Ex-Anthropic Researcher Wants to Fix AI’s Broken Safety Testing",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
+    "flag": "wire"
+  },
+  {
+    "text": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+    "flag": "wire"
+  },
+  {
+    "text": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+    "flag": "wire"
+  },
+  {
+    "text": "Concept raises $18M to teach AI agents how to be good coworkers",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+    "flag": "wire"
+  },
+  {
+    "text": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+    "flag": "wire"
+  },
+  {
     "text": "The Download: The retro tech revival and AI’s communication problem",
     "source": "MIT Technology Review",
     "link": "https://www.technologyreview.com/2026/12/08/1151583/the-download-the-download-retro-tech-ai-cryptography-communication/",
@@ -12,63 +66,9 @@
     "flag": "wire"
   },
   {
-    "text": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
-    "flag": "wire"
-  },
-  {
-    "text": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
-    "flag": "wire"
-  },
-  {
-    "text": "Interesting fact: Nvidia took Enron’s place on the S&P 500",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/08/interesting-fact-nvidia-took-enrons-place-on-the-sp-500/",
-    "flag": "wire"
-  },
-  {
-    "text": "Energy Systems for the Future",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/08/1151604/energy-systems-for-the-future/",
-    "flag": "wire"
-  },
-  {
-    "text": "An Ex-Anthropic Researcher Wants to Fix AI’s Broken Safety Testing",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
-    "flag": "wire"
-  },
-  {
     "text": "Google Wants AI Art to Grow Up—and Hired an Ex-Apple Designer to Lead the Effort",
     "source": "Wired",
     "link": "https://www.wired.com/story/google-wants-ai-art-to-grow-up-and-hired-an-ex-apple-designer-to-lead-the-effort/",
-    "flag": "wire"
-  },
-  {
-    "text": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
-    "flag": "wire"
-  },
-  {
-    "text": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
-    "flag": "wire"
-  },
-  {
-    "text": "Concept raises $18M to teach AI agents how to be good coworkers",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
-    "flag": "wire"
-  },
-  {
-    "text": "The creator of Pokémon Go has built an AI model that mirrors the real world",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
     "flag": "wire"
   }
 ]
