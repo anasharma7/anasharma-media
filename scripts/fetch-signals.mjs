@@ -12,7 +12,7 @@ import fs from 'fs';
 import path from 'path';
 
 const OUTPUT_PATH = path.join(process.cwd(), 'content/signals-live.json');
-const MAX_ITEMS = 12;
+const MAX_ITEMS = 15;
 const MAX_PER_SOURCE = 3;
 
 // Public RSS feeds, no API key required. Add or remove sources here.
@@ -23,6 +23,11 @@ const FEEDS = [
   { url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', source: 'The Verge' },
   { url: 'https://www.technologyreview.com/feed/', source: 'MIT Technology Review' },
   { url: 'https://www.wired.com/feed/tag/ai/latest/rss', source: 'Wired' },
+  // Investigative / surveillance-tech beat: the "what they're not telling you"
+  // side of AI and tech, from outlets that do original reporting.
+  { url: 'https://www.404media.co/rss/', source: '404 Media' },
+  { url: 'https://www.eff.org/rss/updates.xml', source: 'EFF' },
+  { url: 'https://feeds.arstechnica.com/arstechnica/tech-policy', source: 'Ars Technica' },
 ];
 
 const parser = new Parser({
