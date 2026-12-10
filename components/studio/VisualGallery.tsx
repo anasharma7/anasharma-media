@@ -13,9 +13,13 @@ type Piece = {
   id: string;
   label: string;
   layout: 'hero' | 'portrait' | 'wide';
+  /** Still pieces render once (and again on cursor move if interactive). */
   still?: boolean;
-  setup: (w: number, h: number, r: Rand) => any;
-  draw: (ctx: CanvasRenderingContext2D, w: number, h: number, t: number, s: any, p: Pointer) => void;
+  interactive?: boolean;
+  /** Python-rendered stills (scripts/art/dusk_atlas.py) are plain images. */
+  src?: string;
+  setup?: (w: number, h: number, r: Rand) => any;
+  draw?: (ctx: CanvasRenderingContext2D, w: number, h: number, t: number, s: any, p: Pointer) => void;
 };
 
 /* ───────── shared painting helpers ───────── */
@@ -103,6 +107,37 @@ function stone(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, 
   ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
+}
+
+function checkerFloor(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  hz: number,
+  vpx: number,
+  a: string = DUSK.sand,
+  b: string = DUSK.clay,
+  rows = 14,
+  cols = 16
+) {
+  for (let i = 0; i < rows; i++) {
+    const y0 = hz + (h - hz) * Math.pow(i / rows, 2);
+    const y1 = hz + (h - hz) * Math.pow((i + 1) / rows, 2);
+    const k0 = (y0 - hz) / (h - hz);
+    const k1 = (y1 - hz) / (h - hz);
+    for (let j = -cols; j < cols; j++) {
+      const u0 = (j / cols) * w * 2.2;
+      const u1 = ((j + 1) / cols) * w * 2.2;
+      ctx.fillStyle = Math.abs(i + j) % 2 === 0 ? a : b;
+      ctx.beginPath();
+      ctx.moveTo(vpx + u0 * k0, y0);
+      ctx.lineTo(vpx + u1 * k0, y0);
+      ctx.lineTo(vpx + u1 * k1, y1);
+      ctx.lineTo(vpx + u0 * k1, y1);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
 }
 
 /* ───────── the series ───────── */
@@ -210,9 +245,9 @@ const PIECES: Piece[] = [
     label: 'Night door: a free-standing door in the dusk desert opens onto a different, starlit sky',
     layout: 'portrait',
     still: true,
-    setup: (_w, _h, r) => ({ r, dx: 0.3 + r() * 0.25, spheres: Array.from({ length: 3 }, () => [r(), r(), r()]) }),
-    draw: (ctx, w, h, _t, s) => {
-      const r: Rand = s.r;
+    interactive: true,
+    setup: (_w, _h, r) => ({ r, starSeed: Math.floor(r() * 1e9), dx: 0.3 + r() * 0.25, spheres: Array.from({ length: 3 }, () => [r(), r(), r()]) }),
+    draw: (ctx, w, h, _t, s, p) => {
       const hz = h * 0.62;
       duskSky(ctx, w, hz);
       ctx.fillStyle = vgrad(ctx, hz, h, [
@@ -243,7 +278,11 @@ const PIECES: Piece[] = [
         [1, DUSK.night],
       ]);
       ctx.fillRect(x0, yb - dh, dw, dh);
-      stars(ctx, w, h, 160, r);
+      // the other sky sits deeper than the frame: it slides with the cursor
+      const px = p.active ? (p.x - w / 2) * -0.12 : 0;
+      const py = p.active ? (p.y - h / 2) * -0.08 : 0;
+      ctx.translate(px, py);
+      stars(ctx, w, h, 160, rng(s.starSeed));
       ctx.fillStyle = DUSK.moon;
       ctx.beginPath();
       ctx.arc(x0 + dw * 0.62, yb - dh * 0.72, dw * 0.18, 0, Math.PI * 2);
@@ -460,8 +499,9 @@ const PIECES: Piece[] = [
     label: 'Watcher: a checkerboard plain stretching to the horizon under a sun that is an open eye',
     layout: 'portrait',
     still: true,
+    interactive: true,
     setup: (_w, _h, r) => ({ ax: 0.15 + r() * 0.2, look: (r() - 0.5) * 0.5 }),
-    draw: (ctx, w, h, _t, s) => {
+    draw: (ctx, w, h, _t, s, p) => {
       const hz = h * 0.56;
       ctx.fillStyle = vgrad(ctx, 0, hz, [
         [0, DUSK.rose],
@@ -470,27 +510,7 @@ const PIECES: Piece[] = [
       ]);
       ctx.fillRect(0, 0, w, hz);
       // checkerboard in one-point perspective
-      const vpx = w / 2;
-      const rows = 14;
-      const cols = 16;
-      for (let i = 0; i < rows; i++) {
-        const y0 = hz + (h - hz) * Math.pow(i / rows, 2);
-        const y1 = hz + (h - hz) * Math.pow((i + 1) / rows, 2);
-        const k0 = (y0 - hz) / (h - hz);
-        const k1 = (y1 - hz) / (h - hz);
-        for (let j = -cols; j < cols; j++) {
-          const u0 = (j / cols) * w * 2.2;
-          const u1 = ((j + 1) / cols) * w * 2.2;
-          ctx.fillStyle = (i + j) % 2 === 0 ? DUSK.sand : DUSK.clay;
-          ctx.beginPath();
-          ctx.moveTo(vpx + u0 * k0, y0);
-          ctx.lineTo(vpx + u1 * k0, y0);
-          ctx.lineTo(vpx + u1 * k1, y1);
-          ctx.lineTo(vpx + u0 * k1, y1);
-          ctx.closePath();
-          ctx.fill();
-        }
-      }
+      checkerFloor(ctx, w, h, hz, w / 2);
       ctx.fillStyle = 'rgba(255,244,220,0.35)';
       ctx.fillRect(0, hz, w, (h - hz) * 0.06);
       // the eye
@@ -506,22 +526,26 @@ const PIECES: Piece[] = [
       ctx.fill();
       ctx.save();
       ctx.clip();
-      const ix = ex + s.look * ew;
-      const ig = ctx.createRadialGradient(ix, ey, 2, ix, ey, eh * 0.95);
+      // the eye follows the cursor
+      const lookX = p.active ? Math.max(-1, Math.min(1, (p.x - ex) / (w / 2))) * 0.55 : s.look;
+      const lookY = p.active ? Math.max(-1, Math.min(1, (p.y - ey) / (h / 2))) * 0.25 : 0;
+      const ix = ex + lookX * ew;
+      const iyy = ey + lookY * eh;
+      const ig = ctx.createRadialGradient(ix, iyy, 2, ix, iyy, eh * 0.95);
       ig.addColorStop(0, DUSK.night);
       ig.addColorStop(0.35, DUSK.sky);
       ig.addColorStop(1, '#3f7a86');
       ctx.fillStyle = ig;
       ctx.beginPath();
-      ctx.arc(ix, ey, eh * 0.95, 0, Math.PI * 2);
+      ctx.arc(ix, iyy, eh * 0.95, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = DUSK.ink;
       ctx.beginPath();
-      ctx.arc(ix, ey, eh * 0.38, 0, Math.PI * 2);
+      ctx.arc(ix, iyy, eh * 0.38, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = DUSK.moon;
       ctx.beginPath();
-      ctx.arc(ix - eh * 0.25, ey - eh * 0.28, eh * 0.12, 0, Math.PI * 2);
+      ctx.arc(ix - eh * 0.25, iyy - eh * 0.28, eh * 0.12, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
       // rays like lashes
@@ -632,6 +656,298 @@ const PIECES: Piece[] = [
   },
 ];
 
+
+const NEW_PIECES: Piece[] = [
+  {
+    id: 'corridor',
+    label: 'Endless corridor: a checkerboard hallway of doorways gliding toward a sunset; steer it with your cursor',
+    layout: 'wide',
+    setup: () => ({ vx: 0.5, vy: 0.5 }),
+    draw: (ctx, w, h, t, s, p) => {
+      // camera eases toward the cursor, so the vanishing point swings
+      const tx = p.active ? p.x / w : 0.5;
+      const ty = p.active ? p.y / h : 0.5;
+      s.vx += (tx - s.vx) * 0.06;
+      s.vy += (ty - s.vy) * 0.06;
+      const vpx = w * (0.5 - (s.vx - 0.5) * 0.35);
+      const vpy = h * (0.5 - (s.vy - 0.5) * 0.3);
+      const f = Math.min(w, h) * 0.9;
+      const W = 1.25;
+      const H = 0.8;
+      const N = 16;
+      const speed = 0.6;
+      const travel = t * speed;
+      const cycle = travel % 1;
+      const base = Math.floor(travel);
+      const P = (X: number, Y: number, z: number): [number, number] => [vpx + (X * f) / z, vpy + (Y * f) / z];
+      const quad = (pts: [number, number][], fill: string) => {
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.closePath();
+        ctx.fill();
+      };
+      ctx.fillStyle = DUSK.ink;
+      ctx.fillRect(0, 0, w, h);
+      // the sunset at the far end
+      const zf = N + 1 - cycle;
+      const [fx0, fy0] = P(-W, -H, zf);
+      const [fx1, fy1] = P(W, H, zf);
+      const sg = ctx.createLinearGradient(0, fy0, 0, fy1);
+      sg.addColorStop(0, DUSK.violet);
+      sg.addColorStop(0.55, DUSK.rose);
+      sg.addColorStop(0.6, DUSK.apricot);
+      sg.addColorStop(0.61, DUSK.night);
+      sg.addColorStop(1, DUSK.ink);
+      ctx.fillStyle = sg;
+      ctx.fillRect(fx0, fy0, fx1 - fx0, fy1 - fy0);
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.arc((fx0 + fx1) / 2, fy0 + (fy1 - fy0) * 0.6, (fx1 - fx0) * 0.16, Math.PI, 0);
+      ctx.fill();
+      const tiles = 6;
+      for (let i = N; i >= 0; i--) {
+        const z0 = i + 1 - cycle;
+        const z1 = z0 + 1;
+        if (z0 < 0.15) continue;
+        const g = i + base;
+        const fog = Math.min(0.85, (z0 / N) * 0.9);
+        // floor tiles
+        for (let k = 0; k < tiles; k++) {
+          const xa = -W + (2 * W * k) / tiles;
+          const xb = -W + (2 * W * (k + 1)) / tiles;
+          quad([P(xa, H, z0), P(xb, H, z0), P(xb, H, z1), P(xa, H, z1)], (k + g) % 2 === 0 ? DUSK.sand : DUSK.clay);
+        }
+        quad([P(-W, -H, z0), P(-W, H, z0), P(-W, H, z1), P(-W, -H, z1)], g % 2 ? DUSK.violet : '#46306a');
+        quad([P(W, -H, z0), P(W, H, z0), P(W, H, z1), P(W, -H, z1)], g % 2 ? '#4a3270' : '#563a7e');
+        quad([P(-W, -H, z0), P(W, -H, z0), P(W, -H, z1), P(-W, -H, z1)], DUSK.night);
+        // fog toward the far end
+        quad([P(-W, -H, z1), P(W, -H, z1), P(W, H, z1), P(-W, H, z1)], 'rgba(0,0,0,0)');
+        ctx.fillStyle = `rgba(18,11,25,${fog})`;
+        const [a0, b0] = P(-W, -H, z0);
+        const [a1, b1] = P(W, H, z0);
+        const [c0, d0] = P(-W, -H, z1);
+        const [c1, d1] = P(W, H, z1);
+        ctx.beginPath();
+        ctx.rect(a0, b0, a1 - a0, b1 - b0);
+        ctx.rect(c0, d0, c1 - c0, d1 - d0);
+        ctx.fill('evenodd');
+        // a doorframe every other slice
+        if (g % 2 === 0) {
+          const [o0, p0] = P(-W, -H, z0);
+          const [o1, p1] = P(W, H, z0);
+          const [i0, q0] = P(-W * 0.72, -H * 0.62, z0);
+          const [i1, q1] = P(W * 0.72, H, z0);
+          ctx.fillStyle = g % 4 === 0 ? DUSK.rose : DUSK.moon;
+          ctx.globalAlpha = 1 - fog;
+          ctx.beginPath();
+          ctx.rect(o0, p0, o1 - o0, p1 - p0);
+          ctx.rect(i0, q0, i1 - i0, q1 - q0);
+          ctx.fill('evenodd');
+          ctx.globalAlpha = 1;
+        }
+      }
+    },
+  },
+  {
+    id: 'pool',
+    label: 'Desert pool: a swimming pool in the dunes that reflects a moon the sky does not have; ripples follow your cursor',
+    layout: 'portrait',
+    setup: (_w, _h, r) => ({ ph: [r() * 6, r() * 6], ripples: [] as { x: number; y: number; r: number }[], last: 0 }),
+    draw: (ctx, w, h, t, s, p) => {
+      const hz = h * 0.42;
+      duskSky(ctx, w, hz);
+      ridge(ctx, w, h, hz, 6, 0.01, s.ph[0], DUSK.clay);
+      ctx.fillStyle = vgrad(ctx, hz + 6, h, [
+        [0, DUSK.clay],
+        [1, DUSK.sand],
+      ]);
+      ctx.fillRect(0, hz + 6, w, h - hz - 6);
+      // pool as a trapezoid in perspective
+      const top = hz + (h - hz) * 0.22;
+      const bot = h * 0.9;
+      const tl = w * 0.3;
+      const tr = w * 0.7;
+      const bl = w * 0.08;
+      const br = w * 0.92;
+      const path = () => {
+        ctx.beginPath();
+        ctx.moveTo(tl, top);
+        ctx.lineTo(tr, top);
+        ctx.lineTo(br, bot);
+        ctx.lineTo(bl, bot);
+        ctx.closePath();
+      };
+      // coping stone
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.moveTo(tl - 8, top - 5);
+      ctx.lineTo(tr + 8, top - 5);
+      ctx.lineTo(br + 14, bot + 10);
+      ctx.lineTo(bl - 14, bot + 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.save();
+      path();
+      ctx.clip();
+      ctx.fillStyle = vgrad(ctx, top, bot, [
+        [0, '#2f6f7a'],
+        [0.5, DUSK.sky],
+        [1, '#a9d4d6'],
+      ]);
+      ctx.fillRect(0, top, w, bot - top);
+      // the moon that isn't in the sky
+      const mx = w * 0.56 + Math.sin(t * 0.7) * 3;
+      const my = top + (bot - top) * 0.45;
+      ctx.fillStyle = 'rgba(255,244,220,0.9)';
+      ctx.beginPath();
+      ctx.ellipse(mx, my, w * 0.1, w * 0.045, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // caustic lines
+      ctx.strokeStyle = 'rgba(255,244,220,0.22)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 9; i++) {
+        const y = top + ((i + 0.5) / 9) * (bot - top);
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 6) {
+          const yy = y + Math.sin(x * 0.05 + t * 1.6 + i) * 2.5;
+          if (x === 0) ctx.moveTo(x, yy);
+          else ctx.lineTo(x, yy);
+        }
+        ctx.stroke();
+      }
+      // ripples from the cursor (or the wind)
+      if (p.active && t - s.last > 0.25) {
+        s.ripples.push({ x: p.x, y: p.y, r: 0 });
+        s.last = t;
+      } else if (!p.active && t - s.last > 1.4) {
+        s.ripples.push({ x: w * (0.3 + Math.random() * 0.4), y: top + (bot - top) * (0.2 + Math.random() * 0.7), r: 0 });
+        s.last = t;
+      }
+      s.ripples = s.ripples.filter((rp: { r: number }) => rp.r < 90);
+      for (const rp of s.ripples) {
+        rp.r += 0.9;
+        ctx.strokeStyle = `rgba(255,244,220,${0.55 * (1 - rp.r / 90)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.38, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+      // ladder rails
+      ctx.strokeStyle = DUSK.moon;
+      ctx.lineWidth = 3;
+      const lx = w * 0.62;
+      for (const off of [0, 18]) {
+        ctx.beginPath();
+        ctx.moveTo(lx + off, top + 6);
+        ctx.lineTo(lx + off, top - 26);
+        ctx.quadraticCurveTo(lx + off, top - 36, lx + off - 10, top - 36);
+        ctx.stroke();
+      }
+    },
+  },
+  {
+    id: 'arches',
+    label: 'Colonnade: two rows of arches marching to a low moon; the perspective shifts with your cursor',
+    layout: 'portrait',
+    still: true,
+    interactive: true,
+    setup: (_w, _h, r) => ({ n: 7 + Math.floor(r() * 3), moonR: 0.1 + r() * 0.05 }),
+    draw: (ctx, w, h, _t, s, p) => {
+      const hz = h * 0.5;
+      const vpx = p.active ? w * 0.5 + (p.x - w / 2) * 0.6 : w * 0.5;
+      ctx.fillStyle = vgrad(ctx, 0, hz, [
+        [0, DUSK.night],
+        [0.55, DUSK.violet],
+        [1, DUSK.rose],
+      ]);
+      ctx.fillRect(0, 0, w, hz);
+      const mr = w * s.moonR;
+      const glow = ctx.createRadialGradient(vpx, hz, mr, vpx, hz, mr * 4);
+      glow.addColorStop(0, 'rgba(255,244,220,0.35)');
+      glow.addColorStop(1, 'rgba(255,244,220,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, hz);
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.arc(vpx, hz, mr, Math.PI, 0);
+      ctx.fill();
+      checkerFloor(ctx, w, h, hz, vpx, DUSK.violet, DUSK.night, 16, 14);
+      // arches from far to near on both sides
+      for (let i = s.n; i >= 1; i--) {
+        const scale = 1 / i;
+        const baseY = hz + (h - hz) * scale;
+        const archW = w * 0.32 * scale;
+        const archH = h * 0.7 * scale;
+        const offset = w * 0.72 * scale;
+        for (const side of [-1, 1]) {
+          const cx = vpx + side * offset;
+          const x0 = cx - archW / 2;
+          const shade = Math.min(1, scale * 1.6 + 0.15);
+          // pillar block
+          ctx.globalAlpha = 0.45 + shade * 0.55;
+          ctx.fillStyle = side < 0 ? DUSK.rose : DUSK.clay;
+          ctx.fillRect(x0, baseY - archH, archW, archH);
+          // opening
+          ctx.fillStyle = DUSK.ink;
+          ctx.beginPath();
+          const ow = archW * 0.56;
+          const ox = cx - ow / 2;
+          ctx.moveTo(ox, baseY);
+          ctx.lineTo(ox, baseY - archH * 0.55);
+          ctx.arc(cx, baseY - archH * 0.55, ow / 2, Math.PI, 0);
+          ctx.lineTo(ox + ow, baseY);
+          ctx.closePath();
+          ctx.fill();
+          // long shadow toward the viewer
+          ctx.fillStyle = 'rgba(18,11,25,0.35)';
+          ctx.beginPath();
+          ctx.moveTo(x0, baseY);
+          ctx.lineTo(x0 + archW, baseY);
+          ctx.lineTo(x0 + archW + side * archW * 0.6, baseY + archH * 0.12);
+          ctx.lineTo(x0 + side * archW * 0.6, baseY + archH * 0.12);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    },
+  },
+  {
+    id: 'py-topography',
+    label: 'Dream topography, coded in Python: a contour map of a landscape that only exists while you sleep',
+    layout: 'portrait',
+    src: '/studio/dream-topography.jpg',
+  },
+  {
+    id: 'py-attractor',
+    label: 'Attractor print, coded in Python: twenty million steps of a chaotic map exposed like a long photograph',
+    layout: 'portrait',
+    src: '/studio/attractor-print.jpg',
+  },
+  {
+    id: 'py-halftone',
+    label: 'Halftone horizon, coded in Python: a dusk seascape printed as a field of dots',
+    layout: 'hero',
+    src: '/studio/halftone-horizon.jpg',
+  },
+];
+
+// Hanging order: rows are hero | 3 portraits | portrait+wide | wide+portrait.
+const ORDER = [
+  'melting-sun',
+  'door', 'stones', 'ladder',
+  'cloud-room', 'eye-sun',
+  'py-halftone',
+  'pool', 'corridor',
+  'py-topography', 'arches', 'py-attractor',
+  'sky-fish',
+];
+const ALL = [...PIECES, ...NEW_PIECES];
+const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
+
 /* ───────── tile ───────── */
 
 function makeGrain(w: number, h: number) {
@@ -650,15 +966,51 @@ function makeGrain(w: number, h: number) {
   return c;
 }
 
-function Tile({ piece }: { piece: Piece }) {
+// Cursor tilt: every frame leans toward the pointer like a print on a wire.
+function useTilt() {
+  const ref = useRef<HTMLButtonElement>(null);
+  const onPointerMove = (e: React.PointerEvent) => {
+    const el = ref.current;
+    if (!el || e.pointerType === 'touch') return;
+    const r = el.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty('--rx', `${(-ny * 6).toFixed(2)}deg`);
+    el.style.setProperty('--ry', `${(nx * 8).toFixed(2)}deg`);
+    el.style.setProperty('--mx', `${((nx + 0.5) * 100).toFixed(1)}%`);
+    el.style.setProperty('--my', `${((ny + 0.5) * 100).toFixed(1)}%`);
+  };
+  const onPointerLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  };
+  return { ref, onPointerMove, onPointerLeave };
+}
+
+function ImageTile({ piece }: { piece: Piece }) {
+  const tilt = useTilt();
+  return (
+    <button type="button" className="vg-tile vg-tile-image" aria-label={piece.label} {...tilt}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={piece.src} alt="" loading="lazy" decoding="async" />
+    </button>
+  );
+}
+
+function CanvasTile({ piece }: { piece: Piece }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
+  const tilt = useTilt();
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !piece.draw || !piece.setup) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    const draw = piece.draw;
+    const setup = piece.setup;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -669,11 +1021,14 @@ function Tile({ piece }: { piece: Piece }) {
     const pointer: Pointer = { x: 0, y: 0, active: false };
     let visible = false;
     let raf = 0;
+    let pending = 0;
     let t = 0;
 
     function paint() {
       if (!ctx || w === 0 || h === 0) return;
-      piece.draw(ctx, w, h, t, state, pointer);
+      ctx.save();
+      draw(ctx, w, h, t, state, pointer);
+      ctx.restore();
       if (grain) {
         ctx.globalCompositeOperation = 'overlay';
         ctx.drawImage(grain, 0, 0, w, h);
@@ -690,7 +1045,7 @@ function Tile({ piece }: { piece: Piece }) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      state = piece.setup(w, h, rng(seed));
+      state = setup(w, h, rng(seed));
       grain = makeGrain(w, h);
       paint();
     }
@@ -716,20 +1071,31 @@ function Tile({ piece }: { piece: Piece }) {
     ro.observe(canvas);
     size();
 
+    // Interactive stills repaint once per frame while the cursor moves.
+    const repaintStill = () => {
+      if (!piece.still || !piece.interactive || pending) return;
+      pending = requestAnimationFrame(() => {
+        pending = 0;
+        paint();
+      });
+    };
     const onMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
       pointer.active = true;
+      repaintStill();
     };
     const onLeave = () => {
       pointer.active = false;
+      repaintStill();
     };
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerleave', onLeave);
 
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(pending);
       io.disconnect();
       ro.disconnect();
       canvas.removeEventListener('pointermove', onMove);
@@ -743,16 +1109,21 @@ function Tile({ piece }: { piece: Piece }) {
       className="vg-tile"
       aria-label={`${piece.label}. Activate to re-dream it.`}
       onClick={() => setSeed(Math.floor(Math.random() * 1e9))}
+      {...tilt}
     >
       <canvas ref={canvasRef} aria-hidden="true" />
     </button>
   );
 }
 
+function Tile({ piece }: { piece: Piece }) {
+  return piece.src ? <ImageTile piece={piece} /> : <CanvasTile piece={piece} />;
+}
+
 export default function VisualGallery() {
   return (
     <ul className="vg-grid">
-      {PIECES.map((p) => (
+      {GALLERY.map((p) => (
         <li key={p.id} className={`vg-cell vg-${p.layout}`}>
           <Tile piece={p} />
         </li>
