@@ -204,55 +204,54 @@ export default function CreativeLab() {
     };
   }, [mode, paramChaos]);
 
+  const tabs: { id: LabMode; glyph: string; label: string }[] = [
+    { id: 'attractor', glyph: '◎', label: 'Attractor drift' },
+    { id: 'synaptic', glyph: '⋰', label: 'Synaptic mesh' },
+    { id: 'glyph', glyph: '✦', label: 'Glyph loom' },
+  ];
+
+  // Visual-only: no visible text, labels live in aria attributes.
   return (
     <div className="creative-lab-card">
       <div className="creative-lab-header">
         <div className="lab-title-group">
           <span className="live-dot" />
-          <h3 className="mono">CREATIVE CODE LAB · REAL-TIME GENERATIVE WORKSHOP</h3>
         </div>
 
-        <div className="lab-controls">
-          <button
-            className={`lab-tab mono ${mode === 'attractor' ? 'active' : ''}`}
-            onClick={() => setMode('attractor')}
-          >
-            01 Attractor Drift
-          </button>
-          <button
-            className={`lab-tab mono ${mode === 'synaptic' ? 'active' : ''}`}
-            onClick={() => setMode('synaptic')}
-          >
-            02 Synaptic Mesh
-          </button>
-          <button
-            className={`lab-tab mono ${mode === 'glyph' ? 'active' : ''}`}
-            onClick={() => setMode('glyph')}
-          >
-            03 Glyph Loom
-          </button>
+        <div className="lab-controls" role="tablist" aria-label="Generative experiments">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              role="tab"
+              aria-selected={mode === tab.id}
+              aria-label={tab.label}
+              title={tab.label}
+              className={`lab-tab lab-tab-glyph ${mode === tab.id ? 'active' : ''}`}
+              onClick={() => setMode(tab.id)}
+            >
+              {tab.glyph}
+            </button>
+          ))}
         </div>
       </div>
 
       <div className="creative-lab-canvas-frame">
-        <canvas ref={canvasRef} />
-        <div className="creative-lab-overlay-hud mono">
-          <span>DRAG / HOVER TO PERTURB SYSTEM</span>
-          {mode === 'attractor' && (
+        <canvas ref={canvasRef} aria-label="Interactive generative canvas. Drag or hover to perturb." />
+        {mode === 'attractor' && (
+          <div className="creative-lab-overlay-hud mono">
             <div className="chaos-slider-wrap">
-              <span>CHAOS:</span>
               <input
                 type="range"
                 min="0.8"
                 max="2.2"
                 step="0.1"
                 value={paramChaos}
+                aria-label="Chaos"
                 onChange={(e) => setParamChaos(parseFloat(e.target.value))}
               />
-              <span>{paramChaos.toFixed(1)}</span>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );
