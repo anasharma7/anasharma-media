@@ -1,14 +1,44 @@
 [
   {
-    "text": "Nvidia Warns Investors of Potential Financial Fallout From Jensen Huang Scandal",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
+    "text": "Muse now integrates with Adobe, HubSpot, and more business platforms",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
     "flag": "wire"
   },
   {
-    "text": "Matthew Prince’s security warning has turned X into crypto vs. Cloudflare",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1052926/matthew-prince-x-crypto-vs-cloudflare",
+    "text": "The EV transition is coming. What happens to gas stations?",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing/",
+    "flag": "wire"
+  },
+  {
+    "text": "AI Startups Are Racing to Build a ‘Harness’ for Your Creative Apps",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/flora-ai-ivy-agent/",
+    "flag": "wire"
+  },
+  {
+    "text": "Instinct brings its AI agent to Google Messages with RCS support",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Download: An AI doomsday forecast and the end of gas stations",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/",
+    "flag": "wire"
+  },
+  {
+    "text": "An AI Startup Is Enlisting Robots to Break China’s Grip on Manufacturing",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/black-forest-labs-acquires-mimic-robotics/",
+    "flag": "wire"
+  },
+  {
+    "text": "Only AI Can Understand ‘Neuralese.’ That’s a Problem for Humans",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/great-the-robots-are-speaking-in-tongues-now/",
     "flag": "wire"
   },
   {
@@ -18,57 +48,27 @@
     "flag": "wire"
   },
   {
-    "text": "Former product chief at X launches trust infrastructure startup called Foil",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/",
-    "flag": "wire"
-  },
-  {
-    "text": "OpenAI ‘Power Users’ Are Driving Up Water and Energy Use",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/openai-power-users-water-and-energy-use/",
-    "flag": "wire"
-  },
-  {
-    "text": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
-    "flag": "wire"
-  },
-  {
-    "text": "Fraud prevention as a catalyst for growth",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/",
-    "flag": "wire"
-  },
-  {
-    "text": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
+    "text": "I wore Google’s trendy new AI glasses for a week",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+    "link": "https://www.theverge.com/tech/1053553/warby-parker-gentle-monster-google-android-xr-smart-glasses-hands-on",
     "flag": "wire"
   },
   {
-    "text": "The Download: AI maps the world, and reverse game theory",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory/",
-    "flag": "wire"
-  },
-  {
-    "text": "The Guy Behind Siri Wants to Make Online Shopping Less Scammy",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/the-internet-sucks-but-better-things-are-possible-maybe/",
-    "flag": "wire"
-  },
-  {
-    "text": "The transition to post-quantum cryptography is urgent but confusing",
+    "text": "Cryptography for normies",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1052977/the-transition-to-post-quantum-cryptography-is-urgent-but-confusing",
+    "link": "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai",
     "flag": "wire"
   },
   {
-    "text": "Nvidia just issued a slew of new warnings about problems with its business",
+    "text": "Gemini in Chrome can now automatically apply saved AI skills",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+    "link": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
+    "flag": "wire"
+  },
+  {
+    "text": "Meet the man who designed Anthropic’s wild corporate structure",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/podcast/1049441/anthropic-ai-structure-noah-feldman-corporate-governance-ipo-control-dario-amodei",
     "flag": "wire"
   }
 ]
