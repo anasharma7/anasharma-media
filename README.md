@@ -50,3 +50,15 @@ Repo **Settings → Actions → General → Workflow permissions** must be set t
 - `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
 - `.github/workflows/fetch-news.yml` refreshes live signals on a schedule and commits changes, which in turn triggers a deploy.
 - `public/CNAME` keeps the custom domain intact across rebuilds.
+
+## Mixmedia Studio art (Dusk Atlas)
+
+`/studio` is visual-only. Canvas pieces live in `components/studio/VisualGallery.tsx` and share the palette in `components/studio/dusk.ts`.
+
+Some stills are coded in Python. To re-render them into `public/studio/`:
+
+```
+pip install -r scripts/art/requirements.txt
+python3 scripts/art/dusk_atlas.py            # fixed seeds
+python3 scripts/art/dusk_atlas.py --seed 7   # re-dream with a new seed
+```
