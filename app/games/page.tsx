@@ -18,6 +18,21 @@ const games = [
     title: 'Turing Test: 5 Seconds',
     blurb: 'Human or AI? You have five seconds to decide, over and over.',
   },
+  {
+    slug: 'echo-grid',
+    title: 'Echo Grid',
+    blurb: 'Memory under pressure. Watch the pattern, echo it back, one more step every round.',
+  },
+  {
+    slug: 'firewall',
+    title: 'Firewall',
+    blurb: 'Block red intrusions before they breach, let cyan traffic through. Thirty seconds, accelerating.',
+  },
+  {
+    slug: 'glitch-reflex',
+    title: 'Glitch Reflex',
+    blurb: 'Wait for the flip from red to cyan, then hit it. Five rounds, averaged in milliseconds.',
+  },
 ];
 
 export default function GamesPage() {
