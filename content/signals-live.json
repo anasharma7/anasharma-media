@@ -1,74 +1,74 @@
 [
   {
-    "text": "Energy Systems for the Future",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/08/1151604/energy-systems-for-the-future/",
-    "flag": "wire"
-  },
-  {
-    "text": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
-    "flag": "wire"
-  },
-  {
-    "text": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
-    "flag": "wire"
-  },
-  {
-    "text": "Elon Musk’s Tesla-SpaceX mega-merger was never going to add up",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/",
-    "flag": "wire"
-  },
-  {
-    "text": "An Ex-Anthropic Researcher Wants to Fix AI’s Broken Safety Testing",
+    "text": "Nvidia Warns Investors of Potential Financial Fallout From Jensen Huang Scandal",
     "source": "Wired",
-    "link": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
+    "link": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
     "flag": "wire"
   },
   {
-    "text": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+    "text": "Matthew Prince’s security warning has turned X into crypto vs. Cloudflare",
     "source": "The Verge",
-    "link": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+    "link": "https://www.theverge.com/tech/1052926/matthew-prince-x-crypto-vs-cloudflare",
     "flag": "wire"
   },
   {
-    "text": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+    "text": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+    "link": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/",
     "flag": "wire"
   },
   {
-    "text": "Concept raises $18M to teach AI agents how to be good coworkers",
+    "text": "Former product chief at X launches trust infrastructure startup called Foil",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+    "link": "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/",
     "flag": "wire"
   },
   {
-    "text": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+    "text": "OpenAI ‘Power Users’ Are Driving Up Water and Energy Use",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/openai-power-users-water-and-energy-use/",
     "flag": "wire"
   },
   {
-    "text": "The Download: The retro tech revival and AI’s communication problem",
+    "text": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
+    "flag": "wire"
+  },
+  {
+    "text": "Fraud prevention as a catalyst for growth",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/08/1151583/the-download-the-download-retro-tech-ai-cryptography-communication/",
+    "link": "https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/",
     "flag": "wire"
   },
   {
-    "text": "Tidal Is Building a Safe Haven From AI Music Slop",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/",
+    "text": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
     "flag": "wire"
   },
   {
-    "text": "Google Wants AI Art to Grow Up—and Hired an Ex-Apple Designer to Lead the Effort",
+    "text": "The Download: AI maps the world, and reverse game theory",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Guy Behind Siri Wants to Make Online Shopping Less Scammy",
     "source": "Wired",
-    "link": "https://www.wired.com/story/google-wants-ai-art-to-grow-up-and-hired-an-ex-apple-designer-to-lead-the-effort/",
+    "link": "https://www.wired.com/story/the-internet-sucks-but-better-things-are-possible-maybe/",
+    "flag": "wire"
+  },
+  {
+    "text": "The transition to post-quantum cryptography is urgent but confusing",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1052977/the-transition-to-post-quantum-cryptography-is-urgent-but-confusing",
+    "flag": "wire"
+  },
+  {
+    "text": "Nvidia just issued a slew of new warnings about problems with its business",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
     "flag": "wire"
   }
 ]
