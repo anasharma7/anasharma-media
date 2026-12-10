@@ -5,31 +5,25 @@ import VisualGallery from '@/components/studio/VisualGallery';
 
 export const metadata = {
   title: 'Mixmedia Studio — The Visual World',
-  description: 'Visual-only generative art, graphics and live canvas experiments by Ana Sharma.',
+  description: 'Dusk Atlas: a visual-only series of surrealist generative paintings and live canvas pieces by Ana Sharma.',
 };
 
-// The visual world: art and graphics only. No body text on purpose.
-// Headings exist for screen readers and search, but are visually hidden.
+// The visual world: art and graphics only, no body text on purpose.
+// Series: "Dusk Atlas", surreal horizons in one palette (components/studio/dusk.ts).
 export default function StudioPage() {
   return (
-    <>
+    <div className="studio-dusk">
       <WorldHUD />
-
       <main className="studio-visual">
-        <h1 className="sr-only">Mixmedia Studio</h1>
-
-        <section aria-label="Generative gallery">
-          <VisualGallery />
-        </section>
-
-        <section aria-label="Interactive canvas lab" className="studio-visual-lab">
+        <h1 className="sr-only">Mixmedia Studio: Dusk Atlas</h1>
+        <VisualGallery />
+        <section aria-label="Interactive canvas" className="studio-visual-lab">
           <CreativeLab />
         </section>
-
         <Link href="/" className="studio-visual-back" aria-label="Return to world selection">
           ←
         </Link>
       </main>
-    </>
+    </div>
   );
 }

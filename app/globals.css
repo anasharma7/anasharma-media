@@ -1900,49 +1900,109 @@ footer { border-top: 1px solid var(--hairline); margin-top: 60px; padding: 36px 
   }
 }
 
-/* ───────── Mixmedia Studio: visual-only world ───────── */
+/* ───────── Mixmedia Studio · Dusk Atlas (visual-only world) ───────── */
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.studio-visual { max-width: 1280px; margin: 0 auto; padding: 96px 24px 64px; }
-.vg-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 260px;
-  gap: 14px;
-  margin-bottom: 14px;
+.studio-dusk {
+  --dusk-ink: #120b19; --dusk-night: #1b1028; --dusk-violet: #3d2a5c;
+  --dusk-rose: #d96c75; --dusk-apricot: #f2a65a; --dusk-sand: #e9d8b4; --dusk-moon: #fff4dc;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(217, 108, 117, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(242, 166, 90, 0.08), transparent 70%),
+    var(--dusk-ink);
 }
-.vg-cell.vg-wide { grid-column: span 2; }
-.vg-cell.vg-tall { grid-row: span 2; }
+.studio-visual { max-width: 1180px; margin: 0 auto; padding: 40px 28px 72px; }
+
+.vg-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+}
+.vg-cell { min-width: 0; }
+.vg-hero { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+.vg-portrait { aspect-ratio: 4 / 5; }
+.vg-wide { grid-column: span 2; }
+
 .vg-tile {
-  display: block; width: 100%; height: 100%; padding: 0;
-  border: 1px solid var(--hairline); background: var(--bg-void);
-  cursor: crosshair; overflow: hidden;
-  transition: border-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; cursor: pointer;
+  background: var(--dusk-night);
+  border: 1px solid rgba(233, 216, 180, 0.14);
+  border-radius: 2px;
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 .vg-tile:hover, .vg-tile:focus-visible {
-  border-color: var(--signal-cyan);
-  box-shadow: 0 0 0 1px rgba(79, 209, 197, 0.25), 0 18px 40px -20px rgba(79, 209, 197, 0.35);
-  outline: none;
+  outline: none; transform: translateY(-3px);
+  border-color: rgba(242, 166, 90, 0.6);
+  box-shadow: 0 30px 60px -28px rgba(217, 108, 117, 0.45);
 }
 .vg-tile canvas { display: block; width: 100%; height: 100%; }
-.studio-visual-lab .creative-lab-card { margin-bottom: 0; }
-.lab-tab-glyph { font-size: 16px; padding: 4px 12px; line-height: 1; }
+
+.studio-visual-lab { margin-top: 20px; }
+.dusk-lab {
+  position: relative; aspect-ratio: 21 / 9; overflow: hidden;
+  border: 1px solid rgba(233, 216, 180, 0.14); border-radius: 2px; background: var(--dusk-night);
+}
+.dusk-lab-canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+.dusk-lab-tabs {
+  position: absolute; top: 16px; right: 16px; display: flex; gap: 6px; padding: 6px;
+  background: rgba(18, 11, 25, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(233, 216, 180, 0.14); border-radius: 999px;
+}
+.dusk-lab-tab {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid transparent;
+  background: transparent; color: rgba(233, 216, 180, 0.6); font-size: 16px; line-height: 1;
+  cursor: pointer; transition: all 0.2s ease;
+}
+.dusk-lab-tab:hover { color: var(--dusk-moon); }
+.dusk-lab-tab.active { color: var(--dusk-ink); background: var(--dusk-apricot); }
+.dusk-lab-tab:focus-visible { outline: 2px solid var(--dusk-apricot); outline-offset: 2px; }
+
+.dusk-lab-slider {
+  position: absolute; left: 16px; bottom: 16px; padding: 12px 16px;
+  background: rgba(18, 11, 25, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(233, 216, 180, 0.14); border-radius: 999px;
+}
+.dusk-lab-slider input[type='range'] {
+  -webkit-appearance: none; appearance: none; display: block;
+  width: 180px; height: 4px; border-radius: 999px; cursor: pointer; margin: 0;
+  background: linear-gradient(to right, var(--dusk-rose) 0%, var(--dusk-apricot) var(--fill, 50%), rgba(233, 216, 180, 0.18) var(--fill, 50%));
+}
+.dusk-lab-slider input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--dusk-moon); border: 3px solid var(--dusk-apricot); box-shadow: 0 0 12px rgba(242, 166, 90, 0.6);
+}
+.dusk-lab-slider input[type='range']::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--dusk-moon); border: 3px solid var(--dusk-apricot);
+}
+.dusk-lab-slider input[type='range']:focus-visible { outline: 2px solid var(--dusk-apricot); outline-offset: 6px; }
+
 .studio-visual-back {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; margin-top: 28px;
-  border: 1px solid var(--hairline-bright); color: var(--text-dim);
-  font-size: 18px; text-decoration: none; transition: all 0.15s ease;
+  width: 44px; height: 44px; margin-top: 28px; border-radius: 50%;
+  border: 1px solid rgba(233, 216, 180, 0.2); color: rgba(233, 216, 180, 0.7);
+  font-size: 18px; text-decoration: none; transition: all 0.2s ease;
 }
-.studio-visual-back:hover { color: var(--signal-cyan); border-color: var(--signal-cyan); }
-@media (max-width: 860px) {
-  .vg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; }
+.studio-visual-back:hover { color: var(--dusk-ink); background: var(--dusk-apricot); border-color: var(--dusk-apricot); }
+
+@media (max-width: 900px) {
+  .studio-visual { padding: 28px 20px 56px; }
+  .vg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .vg-hero { aspect-ratio: 16 / 9; }
+  .vg-wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .dusk-lab { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 560px) {
-  .vg-grid { grid-template-columns: 1fr; }
-  .vg-cell.vg-wide { grid-column: auto; }
-  .vg-cell.vg-tall { grid-row: auto; }
+  .vg-grid { grid-template-columns: 1fr; gap: 14px; }
+  .vg-hero, .vg-wide { aspect-ratio: 4 / 3; }
+  .dusk-lab { aspect-ratio: 4 / 5; }
+  .dusk-lab-slider input[type='range'] { width: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vg-tile, .vg-tile:hover { transition: none; transform: none; }
 }
 
 /* ───────── Playground mini-games ───────── */
