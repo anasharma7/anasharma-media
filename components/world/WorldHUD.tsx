@@ -5,9 +5,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSoundscape } from './Soundscape';
 
+type Aura = 'void' | 'cyan' | 'ember';
+const AURAS: Aura[] = ['void', 'cyan', 'ember'];
+const AURA_KEY = 'ana_aura';
+
 export default function WorldHUD() {
   const [timeStr, setTimeStr] = useState<string>('');
-  const [aura, setAura] = useState<'void' | 'cyan' | 'ember'>('void');
+  const [aura, setAura] = useState<Aura>('void');
   const { isPlaying, toggle } = useSoundscape();
   const pathname = usePathname();
 
@@ -22,10 +26,24 @@ export default function WorldHUD() {
     return () => clearInterval(interval);
   }, []);
 
+  // Pick up the aura chosen on an earlier page or visit.
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(AURA_KEY);
+    } catch {}
+    const initial = AURAS.includes(saved as Aura) ? (saved as Aura) : 'void';
+    setAura(initial);
+    document.documentElement.setAttribute('data-aura', initial);
+  }, []);
+
   const cycleAura = () => {
-    const next = aura === 'void' ? 'cyan' : aura === 'cyan' ? 'ember' : 'void';
+    const next = AURAS[(AURAS.indexOf(aura) + 1) % AURAS.length];
     setAura(next);
     document.documentElement.setAttribute('data-aura', next);
+    try {
+      localStorage.setItem(AURA_KEY, next);
+    } catch {}
   };
 
   const replayEntrance = () => {

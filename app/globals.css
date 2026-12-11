@@ -7,6 +7,7 @@
   --text-faint: #63656c;
   --signal-red: #ff4433;
   --signal-cyan: #4fd1c5;
+  --signal-amber: #f2b950;
   --hairline: #232529;
   --hairline-bright: #33363c;
 }
@@ -663,6 +664,47 @@ footer { border-top: 1px solid var(--hairline); margin-top: 60px; padding: 36px 
 .aura-dot.void { background: #edebe4; }
 .aura-dot.cyan { background: var(--signal-cyan); box-shadow: 0 0 6px var(--signal-cyan); }
 .aura-dot.ember { background: var(--signal-red); box-shadow: 0 0 6px var(--signal-red); }
+
+/* AURA THEMES
+   The HUD aura button sets <html data-aura="void|cyan|ember"> and saves it, so
+   the whole site (panels, hairlines, ambient wash) re-tints on every page.
+   Void is the default palette defined in :root. */
+html[data-aura='cyan'] {
+  --bg-void: #061113;
+  --bg-panel: #0b1c1f;
+  --bg-panel-raised: #0f2427;
+  --hairline: #143236;
+  --hairline-bright: #1f4a4f;
+  --text-dim: #93b3b2;
+  background: #061113;
+}
+html[data-aura='cyan'] body {
+  background-image: linear-gradient(160deg, #051012 0%, #0a2a2e 30%, #061315 55%, #0c3236 80%, #051012 100%);
+}
+html[data-aura='cyan'] .world-hud,
+html[data-aura='cyan'] .ticker-bar { background: rgba(5, 18, 20, 0.92); }
+html[data-aura='cyan'] .aura-btn { border-color: var(--signal-cyan); color: var(--signal-cyan); }
+
+html[data-aura='ember'] {
+  --bg-void: #110807;
+  --bg-panel: #1e0f0c;
+  --bg-panel-raised: #26130f;
+  --hairline: #3a1c16;
+  --hairline-bright: #552a21;
+  --text-dim: #b8a09a;
+  background: #110807;
+}
+html[data-aura='ember'] body {
+  background-image: linear-gradient(160deg, #110706 0%, #2e110b 30%, #130807 55%, #3a1509 80%, #110706 100%);
+}
+html[data-aura='ember'] .world-hud,
+html[data-aura='ember'] .ticker-bar { background: rgba(20, 8, 6, 0.92); }
+html[data-aura='ember'] .aura-btn { border-color: var(--signal-red); color: var(--signal-red); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-aura='cyan'] body { background: var(--bg-void); }
+  html[data-aura='ember'] body { background: var(--bg-void); }
+}
 
 /* TICKER */
 .ticker-bar {
