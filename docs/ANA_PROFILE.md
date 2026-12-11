@@ -25,11 +25,17 @@ site says. So:
 - **Never write, edit or "improve" her essays, bio, field notes, quotes or
   hand-written signals** (`content/essays/`, `content/signals.json`, the
   Ticker items, the entrance and about copy). Don't invent new first-person
-  opinions for her. If a feature needs copy in her voice, keep it short and
-  neutral, or leave a clear placeholder and ask her.
-- **Human credit over AI credit.** Ana is the author. Commits are authored as
-  `anasharma7 <117554760+anasharma7@users.noreply.github.com>`. Nothing on the
-  site says "AI-generated" or credits Claude.
+  opinions for her.
+- **Feature copy (labels, section intros, game blurbs): write it yourself in
+  her voice** (see below). If you're unsure it sounds like her, ask her to
+  approve the wording before or right after shipping, and say which lines.
+- **Credit only Ana.** This is her GitHub and her site. Commits are authored
+  as `anasharma7 <117554760+anasharma7@users.noreply.github.com>` with **no
+  `Co-Authored-By: Claude` trailer and no Claude session links** in commit
+  messages, PR text or code comments. Nothing on the site says
+  "AI-generated" or credits Claude.
+- **Keep the repo private-minded.** Ana wants the repo private; don't link to
+  it from the site or advertise it.
 - Automated content (the live news wire) must stay visibly separate from her
   own writing and must never overwrite it.
 
@@ -58,8 +64,12 @@ site says. So:
   **No repeats:** one article per story and one per person or company. She
   does not want the page taken over by one news cycle (e.g. Jensen Huang and
   Nvidia chip smuggling: one piece at most). No outlet promos or merch, no
-  off-beat stories (climate, cars, general politics) unless the tech is the
-  point. Logic lives in `scripts/signal-filter.mjs`.
+  general politics. One story per company is the right strictness (confirmed).
+  Logic lives in `scripts/signal-filter.mjs`.
+- **Sky wire (signals-sky.json):** climate, energy and EV stories, shown next
+  to the celestial wheel under "Looking Up", because that's the part of the
+  site already looking at the sky. Same dedupe rules. Climate/EV headlines
+  from the main feeds are routed here instead of the AI wire.
 - **Mixmedia Studio:** *Dusk Atlas*, a surrealist series. Visual only: no
   essays, explainers or long captions in the studio. Dreamlike, impossible
   scenes (Magritte/de Chirico territory: day-in-night, corridors, colonnades,
@@ -68,6 +78,8 @@ site says. So:
 - **The Playground:** mini games that are actually fun to replay. Fast to
   start, clear feedback, rising difficulty, combos, scores. Themed around
   signal vs. noise, human vs. AI, security. Engagement over gimmick.
+- **Celestial transits:** astronomy kept strictly apart from astrology's
+  symbolic reading. Keep the verified ephemeris accurate.
 - **HUD controls:** audio and aura (void / cyan / ember) should visibly work
   on every page and remember the visitor's choice.
 
