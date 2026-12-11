@@ -35,6 +35,8 @@ To add or remove news sources, edit the `FEEDS` array at the top of `scripts/fet
 
 Repeats are filtered out by `scripts/signal-filter.mjs`: one article per story, one per person or company (so one Nvidia/Jensen piece, not five), no outlet promos, and broad feeds only pass AI/tech headlines. If one name starts flooding the feed, add it to `ENTITIES` there. To re-filter the current file without fetching: `node scripts/signal-filter.mjs content/signals-live.json`.
 
+Climate, energy and EV stories go to a separate sky wire, `content/signals-sky.json` (also auto-generated), shown under "Looking Up" next to the celestial section on `/read`. Its feeds are in `SKY_FEEDS` in `scripts/fetch-signals.mjs`.
+
 ## Local development
 
 ```

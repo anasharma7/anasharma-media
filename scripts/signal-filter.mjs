@@ -40,7 +40,7 @@ export const ENTITIES = {
 const PROMO = [
   /^psa\b/i, /\bhoodies?\b/i, /\bmerch\b/i, /\bback in stock\b/i, /\bour (new )?podcast\b/i,
   /\bsubscribe\b/i, /\bnewsletter\b/i, /\bgift guide\b/i, /\bdeals?\b/i, /\bsale\b/i,
-  /\bwe'?re hiring\b/i, /\bthis week in\b/i, /\broundtables?:/i, /\bwebinar\b/i, /\bevent recap\b/i,
+  /\bpodcast:/i, /\bwe'?re hiring\b/i, /\bthis week in\b/i, /\broundtables?:/i, /\bwebinar\b/i, /\bevent recap\b/i,
 ];
 
 // Broad feeds (general tech, policy, investigative) only pass items that are
@@ -56,6 +56,22 @@ const TECH_TERMS = [
   'data', 'computer', 'code', 'open source', 'copyright', 'pira', 'repair', 'censor',
   'moderation', 'crypto', 'quantum', 'drones?', 'license plate', 'camera', 'smartphone', 'phone',
 ].map((t) => new RegExp(`\\b${t}`, 'i'));
+
+// Climate, energy and EV stories. These go to the separate sky wire next to
+// the celestial section instead of the main AI/tech wire.
+const SKY_TERMS = [
+  'climate', 'carbon', 'emission', 'co2', 'methane', 'warming', 'heat ?wave', 'wildfire',
+  'evs?', 'electric vehicle', 'electric car', 'electric truck', 'e-bike', 'charging', 'charger',
+  'batter', 'solar', 'wind (power|farm|turbine|energy)', 'offshore wind', 'geothermal', 'fusion',
+  'nuclear', 'grid', 'power plant', 'utilit', 'renewable', 'clean energy', 'energy',
+  'heat pump', 'gas station', 'fossil', 'oil and gas', 'lithium', 'hydrogen', 'decarboni',
+  'permitting', 'weather', 'drought', 'flood', 'sea level', 'kelp', 'ocean',
+].map((t) => new RegExp(`\\b${t}`, 'i'));
+
+export function isSky(title) {
+  const hay = decodeEntities(title);
+  return SKY_TERMS.some((re) => re.test(hay));
+}
 
 const STOP = new Set(
   ('a an the and or but of to in on for with at by from as is are was were be been being it its ' +

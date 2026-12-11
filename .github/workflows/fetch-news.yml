@@ -35,11 +35,11 @@ jobs:
           # Commit as the site owner so refreshes count on her contribution graph.
           git config user.name "anasharma7"
           git config user.email "117554760+anasharma7@users.noreply.github.com"
-          if git diff --quiet content/signals-live.json; then
-            echo "No changes to signals-live.json, nothing to commit."
+          if git diff --quiet content/signals-live.json content/signals-sky.json; then
+            echo "No changes to live or sky signals, nothing to commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
-            git add content/signals-live.json
+            git add content/signals-live.json content/signals-sky.json
             git commit -m "signals: refresh live feed $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
             echo "pushed=true" >> "$GITHUB_OUTPUT"

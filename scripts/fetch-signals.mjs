@@ -10,9 +10,11 @@
 import Parser from 'rss-parser';
 import fs from 'fs';
 import path from 'path';
-import { pickSignals, decodeEntities } from './signal-filter.mjs';
+import { pickSignals, decodeEntities, isSky } from './signal-filter.mjs';
 
 const OUTPUT_PATH = path.join(process.cwd(), 'content/signals-live.json');
+const SKY_OUTPUT_PATH = path.join(process.cwd(), 'content/signals-sky.json');
+const MAX_SKY_ITEMS = 9;
 const MAX_ITEMS = 15;
 const MAX_PER_SOURCE = 3;
 // Pull a deeper pool per feed so there is room to drop repeats, promos and
@@ -34,6 +36,14 @@ const FEEDS = [
   { url: 'https://www.404media.co/rss/', source: '404 Media', broad: true },
   { url: 'https://www.eff.org/rss/updates.xml', source: 'EFF', broad: true },
   { url: 'https://feeds.arstechnica.com/arstechnica/tech-policy', source: 'Ars Technica', broad: true },
+];
+
+// Climate, energy and EV feeds for the sky wire, shown next to the celestial
+// section on /read. Climate/EV headlines from the main feeds land here too.
+const SKY_FEEDS = [
+  { url: 'https://techcrunch.com/category/climate/feed/', source: 'TechCrunch Climate' },
+  { url: 'https://www.canarymedia.com/rss.rss', source: 'Canary Media' },
+  { url: 'https://electrek.co/feed/', source: 'Electrek' },
 ];
 
 const parser = new Parser({
@@ -66,19 +76,29 @@ async function fetchFeed({ url, source, broad = false }) {
   }
 }
 
-async function main() {
-  console.log(`Fetching ${FEEDS.length} feeds...`);
-  const results = await Promise.all(FEEDS.map(fetchFeed));
-  // One article per story and per person/company, sources interleaved.
-  const final = pickSignals(results.flat(), { maxItems: MAX_ITEMS, maxPerSource: MAX_PER_SOURCE });
-
-  if (final.length === 0) {
-    console.log('No items fetched from any feed, leaving existing signals-live.json untouched.');
+function write(file, items, label) {
+  if (items.length === 0) {
+    console.log(`No ${label} items, leaving ${file} untouched.`);
     return;
   }
+  fs.writeFileSync(file, JSON.stringify(items, null, 2) + '\n');
+  console.log(`Wrote ${items.length} ${label} signals to ${file}`);
+}
 
-  fs.writeFileSync(OUTPUT_PATH, JSON.stringify(final, null, 2) + '\n');
-  console.log(`Wrote ${final.length} live signals to ${OUTPUT_PATH}`);
+async function main() {
+  console.log(`Fetching ${FEEDS.length + SKY_FEEDS.length} feeds...`);
+  const [main, sky] = await Promise.all([
+    Promise.all(FEEDS.map(fetchFeed)).then((r) => r.flat()),
+    Promise.all(SKY_FEEDS.map(fetchFeed)).then((r) => r.flat()),
+  ]);
+
+  // Climate/EV headlines from the main feeds move over to the sky wire.
+  const mainPool = main.filter((item) => !isSky(item.text));
+  const skyPool = [...sky, ...main.filter((item) => isSky(item.text)).map((item) => ({ ...item, broad: false }))];
+
+  // One article per story and per person/company, sources interleaved.
+  write(OUTPUT_PATH, pickSignals(mainPool, { maxItems: MAX_ITEMS, maxPerSource: MAX_PER_SOURCE }), 'live');
+  write(SKY_OUTPUT_PATH, pickSignals(skyPool, { maxItems: MAX_SKY_ITEMS, maxPerSource: MAX_PER_SOURCE }), 'sky');
 }
 
 main().catch((err) => {

@@ -5,7 +5,7 @@ import WorldHUD from '@/components/world/WorldHUD';
 import CelestialSketchbook from '@/components/world/CelestialSketchbook';
 import SignalsGrid from '@/components/SignalsGrid';
 import { getAllEssays } from '@/lib/essays';
-import { getAllSignals } from '@/lib/signals';
+import { getAllSignals, getSkySignals } from '@/lib/signals';
 
 export const metadata = {
   title: 'doomscroll.txt — The Reading World',
@@ -17,6 +17,7 @@ export default function ReadPage() {
   const featured = essays.find((e) => e.featured) || essays[0];
   const rest = essays.filter((e) => e.slug !== featured?.slug);
   const signals = getAllSignals();
+  const skySignals = getSkySignals();
 
   return (
     <>
@@ -40,6 +41,12 @@ export default function ReadPage() {
           <div className="dest-sub-nav mono">
             <a href="#celestial">✦ CELESTIAL TRANSITS</a>
             <span>·</span>
+            {skySignals.length > 0 && (
+              <>
+                <a href="#sky-wire">SKY WIRE</a>
+                <span>·</span>
+              </>
+            )}
             <a href="#essays">ESSAYS</a>
             <span>·</span>
             <a href="#signals">SIGNALS ({signals.length})</a>
@@ -130,6 +137,18 @@ export default function ReadPage() {
           </p>
           <CelestialSketchbook />
         </section>
+
+        {/* Sky wire: climate, energy and EV news, kept apart from the AI/tech wire */}
+        {skySignals.length > 0 && (
+          <section className="sub-section" id="sky-wire">
+            <div className="section-eyebrow">Looking Up · The Sky Wire</div>
+            <p className="section-subtext">
+              We&apos;re already looking at the sky, so here&apos;s what&apos;s happening to it.
+              Climate, energy, and the switch to electric, pulled live from the people reporting on it.
+            </p>
+            <SignalsGrid signals={skySignals} />
+          </section>
+        )}
       </main>
 
       <Footer />
