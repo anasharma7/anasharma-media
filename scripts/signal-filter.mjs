@@ -40,7 +40,7 @@ export const ENTITIES = {
 const PROMO = [
   /^psa\b/i, /\bhoodies?\b/i, /\bmerch\b/i, /\bback in stock\b/i, /\bour (new )?podcast\b/i,
   /\bsubscribe\b/i, /\bnewsletter\b/i, /\bgift guide\b/i, /\bdeals?\b/i, /\bsale\b/i,
-  /\bpodcast:/i, /\bwe'?re hiring\b/i, /\bthis week in\b/i, /\broundtables?:/i, /\bwebinar\b/i, /\bevent recap\b/i,
+  /\bpodcast:/i, /\d+% off\b/i, /\(\$[\d,]+ off\)/i, /\blow ends soon\b/i, /\bbest .* deals?\b/i, /\bwe'?re hiring\b/i, /\bthis week in\b/i, /\broundtables?:/i, /\bwebinar\b/i, /\bevent recap\b/i,
 ];
 
 // Broad feeds (general tech, policy, investigative) only pass items that are
@@ -61,7 +61,7 @@ const TECH_TERMS = [
 // the celestial section instead of the main AI/tech wire.
 const SKY_TERMS = [
   'climate', 'carbon', 'emission', 'co2', 'methane', 'warming', 'heat ?wave', 'wildfire',
-  'evs?', 'electric vehicle', 'electric car', 'electric truck', 'e-bike', 'charging', 'charger',
+  'evs?\\b', 'electric vehicle', 'electric car', 'electric truck', 'e-bike', 'charging', 'charger',
   'batter', 'solar', 'wind (power|farm|turbine|energy)', 'offshore wind', 'geothermal', 'fusion',
   'nuclear', 'grid', 'power plant', 'utilit', 'renewable', 'clean energy', 'energy',
   'heat pump', 'gas station', 'fossil', 'oil and gas', 'lithium', 'hydrogen', 'decarboni',
