@@ -33,6 +33,8 @@ To test locally: `npm run fetch-signals`
 
 To add or remove news sources, edit the `FEEDS` array at the top of `scripts/fetch-signals.mjs`.
 
+Repeats are filtered out by `scripts/signal-filter.mjs`: one article per story, one per person or company (so one Nvidia/Jensen piece, not five), no outlet promos, and broad feeds only pass AI/tech headlines. If one name starts flooding the feed, add it to `ENTITIES` there. To re-filter the current file without fetching: `node scripts/signal-filter.mjs content/signals-live.json`.
+
 ## Local development
 
 ```

@@ -1,6 +1,6 @@
 [
   {
-    "text": "The HomeView&#8217;s first big update lets you chat with AI assistants like ChatGPT and Claude",
+    "text": "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude",
     "source": "The Verge",
     "link": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
     "flag": "wire"
@@ -24,21 +24,9 @@
     "flag": "wire"
   },
   {
-    "text": "The Nvidia Scandal Is Reshaping the Chipmaker’s Business Model",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/",
-    "flag": "wire"
-  },
-  {
-    "text": "Roundtables: What’s Working, What’s Changing, What’s Next in 2027",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/10/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027/",
-    "flag": "wire"
-  },
-  {
-    "text": "Jensen Huang’s Classified Testimony Enrages Members of House Intel Committee",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/jensen-huangs-classified-testimony-enrages-members-of-house-intel-committee/",
+    "text": "Google’s new Gemini transcription models are built right into the app",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
     "flag": "wire"
   },
   {
@@ -48,45 +36,9 @@
     "flag": "wire"
   },
   {
-    "text": "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
-    "flag": "wire"
-  },
-  {
-    "text": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
-    "source": "Ars Technica",
-    "link": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/",
-    "flag": "wire"
-  },
-  {
-    "text": "PSA: 404 Media Hoodies & DOOM Code Shirts Back in Stock",
-    "source": "404 Media",
-    "link": "https://www.404media.co/psa-404-media-hoodies-doom-code-shirts-back-in-stock/",
-    "flag": "wire"
-  },
-  {
-    "text": "The EV transition is coming. What happens to gas stations?",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing/",
-    "flag": "wire"
-  },
-  {
-    "text": "Google’s new Gemini transcription models are built right into the app",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
-    "flag": "wire"
-  },
-  {
     "text": "Congress Can Learn Lessons From a Video Privacy Law Passed in the 1980s",
     "source": "EFF",
     "link": "https://www.eff.org/deeplinks/2026/12/congress-can-learn-lessons-video-privacy-law-passed-1980s",
-    "flag": "wire"
-  },
-  {
-    "text": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
     "flag": "wire"
   }
 ]

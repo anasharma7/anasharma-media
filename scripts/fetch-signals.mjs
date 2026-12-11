@@ -10,24 +10,30 @@
 import Parser from 'rss-parser';
 import fs from 'fs';
 import path from 'path';
+import { pickSignals, decodeEntities } from './signal-filter.mjs';
 
 const OUTPUT_PATH = path.join(process.cwd(), 'content/signals-live.json');
 const MAX_ITEMS = 15;
 const MAX_PER_SOURCE = 3;
+// Pull a deeper pool per feed so there is room to drop repeats, promos and
+// off-beat items and still fill the page. See scripts/signal-filter.mjs.
+const POOL_PER_SOURCE = 10;
 
 // Public RSS feeds, no API key required. Add or remove sources here.
+// `broad: true` marks feeds that also cover non-AI/tech topics; their items
+// only make it in when the headline is actually about AI or tech.
 // If a feed URL goes stale, the fetch for that one source is skipped
 // (logged, not fatal) rather than failing the whole run.
 const FEEDS = [
   { url: 'https://techcrunch.com/category/artificial-intelligence/feed/', source: 'TechCrunch' },
   { url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', source: 'The Verge' },
-  { url: 'https://www.technologyreview.com/feed/', source: 'MIT Technology Review' },
+  { url: 'https://www.technologyreview.com/feed/', source: 'MIT Technology Review', broad: true },
   { url: 'https://www.wired.com/feed/tag/ai/latest/rss', source: 'Wired' },
   // Investigative / surveillance-tech beat: the "what they're not telling you"
   // side of AI and tech, from outlets that do original reporting.
-  { url: 'https://www.404media.co/rss/', source: '404 Media' },
-  { url: 'https://www.eff.org/rss/updates.xml', source: 'EFF' },
-  { url: 'https://feeds.arstechnica.com/arstechnica/tech-policy', source: 'Ars Technica' },
+  { url: 'https://www.404media.co/rss/', source: '404 Media', broad: true },
+  { url: 'https://www.eff.org/rss/updates.xml', source: 'EFF', broad: true },
+  { url: 'https://feeds.arstechnica.com/arstechnica/tech-policy', source: 'Ars Technica', broad: true },
 ];
 
 const parser = new Parser({
@@ -41,17 +47,18 @@ function truncate(text, maxLen = 140) {
   return clean.slice(0, maxLen - 1).trimEnd() + '…';
 }
 
-async function fetchFeed({ url, source }) {
+async function fetchFeed({ url, source, broad = false }) {
   try {
     const feed = await parser.parseURL(url);
     return (feed.items || [])
-      .slice(0, MAX_PER_SOURCE)
+      .slice(0, POOL_PER_SOURCE)
       .filter((item) => item.title && item.link)
       .map((item) => ({
-        text: truncate(item.title),
+        text: truncate(decodeEntities(item.title)),
         source,
         link: item.link,
         flag: 'wire',
+        broad,
       }));
   } catch (err) {
     console.error(`Skipping ${source} (${url}): ${err.message}`);
@@ -62,15 +69,8 @@ async function fetchFeed({ url, source }) {
 async function main() {
   console.log(`Fetching ${FEEDS.length} feeds...`);
   const results = await Promise.all(FEEDS.map(fetchFeed));
-  const combined = results.flat();
-
-  // simple shuffle so the same source doesn't dominate the top of the list
-  for (let i = combined.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [combined[i], combined[j]] = [combined[j], combined[i]];
-  }
-
-  const final = combined.slice(0, MAX_ITEMS);
+  // One article per story and per person/company, sources interleaved.
+  const final = pickSignals(results.flat(), { maxItems: MAX_ITEMS, maxPerSource: MAX_PER_SOURCE });
 
   if (final.length === 0) {
     console.log('No items fetched from any feed, leaving existing signals-live.json untouched.');
