@@ -1,8 +1,20 @@
 [
   {
-    "text": "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude",
+    "text": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+    "flag": "wire"
+  },
+  {
+    "text": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
     "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+    "flag": "wire"
+  },
+  {
+    "text": "Why dim software factories are the way forward",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
     "flag": "wire"
   },
   {
@@ -12,9 +24,9 @@
     "flag": "wire"
   },
   {
-    "text": "The Horsemen of the Attention Economy Apocalypse Want You Hooked on an Endless AI Slop Scroll",
+    "text": "Arizona County Approved Elon Musk’s $50 Billion Data Center After 9 Hour Meeting",
     "source": "404 Media",
-    "link": "https://www.404media.co/perfect-intelligent-media/",
+    "link": "https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/",
     "flag": "wire"
   },
   {
@@ -24,9 +36,33 @@
     "flag": "wire"
   },
   {
-    "text": "Google’s new Gemini transcription models are built right into the app",
+    "text": "Supreme Court's 9-0 ruling against Paramount helps users fight privacy violations",
+    "source": "Ars Technica",
+    "link": "https://arstechnica.com/tech-policy/2026/12/scotus-adopts-broad-definition-of-consumer-making-it-easier-to-sue-video-firms/",
+    "flag": "wire"
+  },
+  {
+    "text": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+    "flag": "wire"
+  },
+  {
+    "text": "The minimalist phones are starting to figure it out",
     "source": "The Verge",
-    "link": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
+    "link": "https://www.theverge.com/gadgets/1054342/minimalist-phones-best-apps-light-commodore",
+    "flag": "wire"
+  },
+  {
+    "text": "AI is infiltrating IVF. We don’t know if it’s actually helping.",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/",
+    "flag": "wire"
+  },
+  {
+    "text": "Only AI Can Understand ‘Neuralese.’ That’s a Problem for Humans",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/great-the-robots-are-speaking-in-tongues-now/",
     "flag": "wire"
   },
   {
@@ -39,6 +75,18 @@
     "text": "Congress Can Learn Lessons From a Video Privacy Law Passed in the 1980s",
     "source": "EFF",
     "link": "https://www.eff.org/deeplinks/2026/12/congress-can-learn-lessons-video-privacy-law-passed-1980s",
+    "flag": "wire"
+  },
+  {
+    "text": "Microsoft president says AI models converse using \"language\" humans don't understand",
+    "source": "Ars Technica",
+    "link": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
+    "flag": "wire"
+  },
+  {
+    "text": "Google engineer resigns over ‘reckless pace of AI development’",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
     "flag": "wire"
   }
 ]

@@ -1,8 +1,56 @@
 [
   {
-    "text": "The EV transition is coming. What happens to gas stations?",
+    "text": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+    "source": "TechCrunch Climate",
+    "link": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+    "flag": "wire"
+  },
+  {
+    "text": "Residential solar is down in the US, but a rebound could be coming",
+    "source": "Canary Media",
+    "link": "https://www.canarymedia.com/articles/solar/residential-solar-slump-rebound",
+    "flag": "wire"
+  },
+  {
+    "text": "BYD’s new SUV looks like a Defender, but it’s cheaper with more power and EV range",
+    "source": "Electrek",
+    "link": "https://electrek.co/2026/12/11/byds-new-suv-looks-like-defender-cheaper-more-power-and-ev-range/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Download: An AI doomsday forecast and the end of gas stations",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing/",
+    "link": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/",
+    "flag": "wire"
+  },
+  {
+    "text": "OpenAI ‘Power Users’ Are Driving Up Water and Energy Use",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/openai-power-users-water-and-energy-use/",
+    "flag": "wire"
+  },
+  {
+    "text": "EFF to Supreme Court: Apple Can’t Evade Court Orders Meant to Protect Competition",
+    "source": "EFF",
+    "link": "https://www.eff.org/deeplinks/2026/12/eff-supreme-court-apple-cant-evade-court-orders-meant-protect-competition",
+    "flag": "wire"
+  },
+  {
+    "text": "Fusion startup Realta clears a key heat threshold on the road to a power plant",
+    "source": "TechCrunch Climate",
+    "link": "https://techcrunch.com/2026/12/09/fusion-startup-realta-clears-a-key-heat-threshold-on-the-road-to-a-power-plant/",
+    "flag": "wire"
+  },
+  {
+    "text": "Virtual power plants may finally take off under new permitting law",
+    "source": "Canary Media",
+    "link": "https://www.canarymedia.com/articles/virtual-power-plants/vpps-new-permitting-law",
+    "flag": "wire"
+  },
+  {
+    "text": "Navee NT5 Ultra X scooter $850 low ($1,150 off), Anker security devices 61% off, Yozma IN 10 Pro e-dirt bike low ends soon, more",
+    "source": "Electrek",
+    "link": "https://electrek.co/2026/12/11/navee-nt5-ultra-x-scooter-anker-security-devices-yozma-in-10-pro-e-dirt-bike-more/",
     "flag": "wire"
   }
 ]
