@@ -1,8 +1,68 @@
 [
   {
-    "text": "Muse now integrates with Adobe, HubSpot, and more business platforms",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
+    "text": "The HomeView&#8217;s first big update lets you chat with AI assistants like ChatGPT and Claude",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
+    "flag": "wire"
+  },
+  {
+    "text": "The Real Questions About America’s Chip War With China Are Getting Lost in the Nvidia Spectacle",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/the-nvidia-scandal-is-derailing-the-debate-over-us-chip-controls-on-china/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Horsemen of the Attention Economy Apocalypse Want You Hooked on an Endless AI Slop Scroll",
+    "source": "404 Media",
+    "link": "https://www.404media.co/perfect-intelligent-media/",
+    "flag": "wire"
+  },
+  {
+    "text": "EFF Fights for the Right to Post Repair Guides Online",
+    "source": "EFF",
+    "link": "https://www.eff.org/deeplinks/2026/12/eff-fights-right-post-repair-guides-online",
+    "flag": "wire"
+  },
+  {
+    "text": "The Nvidia Scandal Is Reshaping the Chipmaker’s Business Model",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/",
+    "flag": "wire"
+  },
+  {
+    "text": "Roundtables: What’s Working, What’s Changing, What’s Next in 2027",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/10/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027/",
+    "flag": "wire"
+  },
+  {
+    "text": "Jensen Huang’s Classified Testimony Enrages Members of House Intel Committee",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/jensen-huangs-classified-testimony-enrages-members-of-house-intel-committee/",
+    "flag": "wire"
+  },
+  {
+    "text": "TIME's Person of the Year Is a Piracy Kingpin",
+    "source": "404 Media",
+    "link": "https://www.404media.co/times-person-of-the-year-dario-amodei-is-a-piracy-kingpin/",
+    "flag": "wire"
+  },
+  {
+    "text": "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+    "flag": "wire"
+  },
+  {
+    "text": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
+    "source": "Ars Technica",
+    "link": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/",
+    "flag": "wire"
+  },
+  {
+    "text": "PSA: 404 Media Hoodies & DOOM Code Shirts Back in Stock",
+    "source": "404 Media",
+    "link": "https://www.404media.co/psa-404-media-hoodies-doom-code-shirts-back-in-stock/",
     "flag": "wire"
   },
   {
@@ -12,63 +72,21 @@
     "flag": "wire"
   },
   {
-    "text": "AI Startups Are Racing to Build a ‘Harness’ for Your Creative Apps",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/flora-ai-ivy-agent/",
+    "text": "Google’s new Gemini transcription models are built right into the app",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
     "flag": "wire"
   },
   {
-    "text": "Instinct brings its AI agent to Google Messages with RCS support",
+    "text": "Congress Can Learn Lessons From a Video Privacy Law Passed in the 1980s",
+    "source": "EFF",
+    "link": "https://www.eff.org/deeplinks/2026/12/congress-can-learn-lessons-video-privacy-law-passed-1980s",
+    "flag": "wire"
+  },
+  {
+    "text": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
-    "flag": "wire"
-  },
-  {
-    "text": "The Download: An AI doomsday forecast and the end of gas stations",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/",
-    "flag": "wire"
-  },
-  {
-    "text": "An AI Startup Is Enlisting Robots to Break China’s Grip on Manufacturing",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/black-forest-labs-acquires-mimic-robotics/",
-    "flag": "wire"
-  },
-  {
-    "text": "Only AI Can Understand ‘Neuralese.’ That’s a Problem for Humans",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/great-the-robots-are-speaking-in-tongues-now/",
-    "flag": "wire"
-  },
-  {
-    "text": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/",
-    "flag": "wire"
-  },
-  {
-    "text": "I wore Google’s trendy new AI glasses for a week",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1053553/warby-parker-gentle-monster-google-android-xr-smart-glasses-hands-on",
-    "flag": "wire"
-  },
-  {
-    "text": "Cryptography for normies",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai",
-    "flag": "wire"
-  },
-  {
-    "text": "Gemini in Chrome can now automatically apply saved AI skills",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
-    "flag": "wire"
-  },
-  {
-    "text": "Meet the man who designed Anthropic’s wild corporate structure",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/podcast/1049441/anthropic-ai-structure-noah-feldman-corporate-governance-ipo-control-dario-amodei",
+    "link": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
     "flag": "wire"
   }
 ]
