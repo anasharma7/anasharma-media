@@ -1,14 +1,14 @@
 [
   {
-    "text": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
+    "text": "Google may have paused its work with data labeling startup Mercor",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+    "link": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
     "flag": "wire"
   },
   {
-    "text": "Google’s SynthID Detector is checking for C2PA metadata now",
+    "text": "Researchers derailed AI cyberattacks with video games",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
     "flag": "wire"
   },
   {
@@ -18,9 +18,9 @@
     "flag": "wire"
   },
   {
-    "text": "The Real Questions About America’s Chip War With China Are Getting Lost in the Nvidia Spectacle",
+    "text": "AI Security Risks Have Created a ‘Closing Window of Peril’",
     "source": "Wired",
-    "link": "https://www.wired.com/story/the-nvidia-scandal-is-derailing-the-debate-over-us-chip-controls-on-china/",
+    "link": "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/",
     "flag": "wire"
   },
   {
@@ -36,21 +36,21 @@
     "flag": "wire"
   },
   {
-    "text": "Supreme Court's 9-0 ruling against Paramount helps users fight privacy violations",
+    "text": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
     "source": "Ars Technica",
-    "link": "https://arstechnica.com/tech-policy/2026/12/scotus-adopts-broad-definition-of-consumer-making-it-easier-to-sue-video-firms/",
+    "link": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/",
     "flag": "wire"
   },
   {
-    "text": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
+    "text": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+    "link": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
     "flag": "wire"
   },
   {
-    "text": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
+    "text": "AI fan films have none of their low-budget predecessors’ human charm",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
     "flag": "wire"
   },
   {
@@ -60,9 +60,9 @@
     "flag": "wire"
   },
   {
-    "text": "Only AI Can Understand ‘Neuralese.’ That’s a Problem for Humans",
+    "text": "WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works",
     "source": "Wired",
-    "link": "https://www.wired.com/story/great-the-robots-are-speaking-in-tongues-now/",
+    "link": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
     "flag": "wire"
   },
   {
@@ -78,15 +78,15 @@
     "flag": "wire"
   },
   {
-    "text": "Microsoft president says AI models converse using \"language\" humans don't understand",
+    "text": "Supreme Court's 9-0 ruling against Paramount helps users fight privacy violations",
     "source": "Ars Technica",
-    "link": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
+    "link": "https://arstechnica.com/tech-policy/2026/12/scotus-adopts-broad-definition-of-consumer-making-it-easier-to-sue-video-firms/",
     "flag": "wire"
   },
   {
-    "text": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+    "text": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+    "link": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
     "flag": "wire"
   }
 ]
