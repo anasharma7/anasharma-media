@@ -1,8 +1,8 @@
 [
   {
-    "text": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+    "text": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
     "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+    "link": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
     "flag": "wire"
   },
   {
@@ -12,9 +12,9 @@
     "flag": "wire"
   },
   {
-    "text": "BYD’s new SUV looks like a Defender, but it’s cheaper with more power and EV range",
+    "text": "Fully electric cars just outsold ICE cars in China over 12 months",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/11/byds-new-suv-looks-like-defender-cheaper-more-power-and-ev-range/",
+    "link": "https://electrek.co/2026/12/11/fully-electric-cars-just-outsold-ice-cars-in-china-over-12-months/",
     "flag": "wire"
   },
   {
@@ -39,6 +39,18 @@
     "text": "Virtual power plants may finally take off under new permitting law",
     "source": "Canary Media",
     "link": "https://www.canarymedia.com/articles/virtual-power-plants/vpps-new-permitting-law",
+    "flag": "wire"
+  },
+  {
+    "text": "Toyota’s bigger electric SUV gets up to $6,500 off in some places",
+    "source": "Electrek",
+    "link": "https://electrek.co/2026/12/11/toyotas-bigger-electric-suv-up-to-6500-off/",
+    "flag": "wire"
+  },
+  {
+    "text": "The EV transition is coming. What happens to gas stations?",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing/",
     "flag": "wire"
   }
 ]
