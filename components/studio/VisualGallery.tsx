@@ -1446,6 +1446,253 @@ const STAIR_PIECES: Piece[] = [
   },
 ];
 
+// Hero: a clothesline strung across the dunes, hung with squares of other
+// skies drying in the dusk wind. Their shadows on the sand are lit by
+// whatever hour each one holds, and one has come loose.
+type SkyKind = 'day' | 'night' | 'sunset' | 'rain' | 'dawn';
+
+function paintSwatch(ctx: CanvasRenderingContext2D, kind: SkyKind, x: number, y: number, cw: number, ch: number, t: number, seed: number) {
+  const r = rng(seed);
+  if (kind === 'day') {
+    ctx.fillStyle = vgrad(ctx, y, y + ch, [[0, DUSK.sky], [1, DUSK.moon]]);
+    ctx.fillRect(x, y, cw, ch);
+    const drift = ((t * 4 + r() * cw) % (cw * 1.6)) - cw * 0.3;
+    cloud(ctx, x + drift, y + ch * (0.35 + r() * 0.2), cw * 0.16, DUSK.moon, 0.95);
+    cloud(ctx, x + ((drift + cw * 0.7) % (cw * 1.6)) - cw * 0.3, y + ch * 0.7, cw * 0.1, DUSK.moon, 0.8);
+  } else if (kind === 'night') {
+    ctx.fillStyle = vgrad(ctx, y, y + ch, [[0, DUSK.ink], [1, DUSK.night]]);
+    ctx.fillRect(x, y, cw, ch);
+    for (let i = 0; i < 40; i++) {
+      ctx.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(t * 1.5 + i * 1.7));
+      ctx.fillStyle = DUSK.moon;
+      ctx.fillRect(x + r() * cw, y + r() * ch, 1.2, 1.2);
+    }
+    ctx.globalAlpha = 1;
+    const mx = x + cw * 0.62;
+    const my = y + ch * 0.35;
+    const R = cw * 0.16;
+    ctx.fillStyle = DUSK.moon;
+    ctx.beginPath();
+    ctx.arc(mx, my, R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = DUSK.ink;
+    ctx.beginPath();
+    ctx.arc(mx + R * 0.45, my - R * 0.2, R * 0.9, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (kind === 'sunset') {
+    const sea = y + ch * 0.62;
+    ctx.fillStyle = vgrad(ctx, y, sea, [[0, DUSK.violet], [0.55, DUSK.rose], [1, DUSK.apricot]]);
+    ctx.fillRect(x, y, cw, sea - y);
+    ctx.fillStyle = DUSK.apricot;
+    ctx.beginPath();
+    ctx.arc(x + cw * 0.5, sea, cw * 0.2, Math.PI, 0);
+    ctx.fill();
+    ctx.fillStyle = vgrad(ctx, sea, y + ch, [[0, DUSK.violet], [1, DUSK.night]]);
+    ctx.fillRect(x, sea, cw, y + ch - sea);
+    ctx.fillStyle = DUSK.apricot;
+    for (let i = 0; i < 6; i++) {
+      const k = (i + 1) / 7;
+      const half = cw * 0.2 * (1 - k * 0.8) * (0.8 + 0.2 * Math.sin(t * 2 + i));
+      ctx.globalAlpha = 0.85 - k * 0.6;
+      ctx.fillRect(x + cw * 0.5 - half, sea + (y + ch - sea) * k * 0.9, half * 2, 1.5);
+    }
+    ctx.globalAlpha = 1;
+  } else if (kind === 'rain') {
+    ctx.fillStyle = vgrad(ctx, y, y + ch, [[0, DUSK.night], [1, DUSK.violet]]);
+    ctx.fillRect(x, y, cw, ch);
+    ctx.strokeStyle = 'rgba(127,183,190,0.7)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 26; i++) {
+      const sx = x + r() * cw * 1.2;
+      const sy = y + ((r() * ch + t * ch * 0.9) % ch);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx - ch * 0.03, sy + ch * 0.09);
+      ctx.stroke();
+    }
+    cloud(ctx, x + cw * 0.5, y + ch * 0.12, cw * 0.28, DUSK.violet, 1);
+  } else {
+    ctx.fillStyle = vgrad(ctx, y, y + ch, [[0, DUSK.rose], [0.6, DUSK.apricot], [1, DUSK.sand]]);
+    ctx.fillRect(x, y, cw, ch);
+    ctx.strokeStyle = DUSK.night;
+    ctx.lineWidth = 1.3;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 5; i++) {
+      const bx = x + ((r() * cw + t * 6 * (0.6 + r() * 0.4)) % (cw * 1.2)) - cw * 0.1;
+      const by = y + ch * (0.25 + r() * 0.5);
+      const s = cw * (0.04 + r() * 0.03);
+      const flap = Math.sin(t * 5 + i * 2) * s * 0.4;
+      ctx.beginPath();
+      ctx.moveTo(bx - s, by - flap);
+      ctx.quadraticCurveTo(bx - s * 0.4, by - s * 0.2, bx, by);
+      ctx.quadraticCurveTo(bx + s * 0.4, by - s * 0.2, bx + s, by - flap);
+      ctx.stroke();
+    }
+  }
+}
+
+const SWATCH_LIGHT: Record<SkyKind, string> = {
+  day: 'rgba(127,183,190,0.45)',
+  night: 'rgba(18,11,25,0.55)',
+  sunset: 'rgba(242,166,90,0.5)',
+  rain: 'rgba(61,42,92,0.55)',
+  dawn: 'rgba(217,108,117,0.45)',
+};
+
+const LINE_PIECES: Piece[] = [
+  {
+    id: 'sky-line',
+    label: 'Washing line of skies: squares of day, night, rain and sunset hang drying over the dunes, each casting its own light on the sand, and one has blown loose',
+    layout: 'hero',
+    setup: (_w, _h, r) => {
+      const kinds: SkyKind[] = ['day', 'night', 'sunset', 'rain', 'dawn'];
+      for (let i = kinds.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [kinds[i], kinds[j]] = [kinds[j], kinds[i]];
+      }
+      return {
+        kinds,
+        seeds: kinds.map(() => Math.floor(r() * 1e9)),
+        starSeed: Math.floor(r() * 1e9),
+        ph: r() * 6,
+        loose: kinds[Math.floor(r() * kinds.length)],
+      };
+    },
+    draw: (ctx, w, h, t, s) => {
+      const hz = h * 0.66;
+      ctx.fillStyle = vgrad(ctx, 0, hz, [[0, DUSK.ink], [0.35, DUSK.night], [0.7, DUSK.violet], [0.92, DUSK.rose], [1, DUSK.apricot]]);
+      ctx.fillRect(0, 0, w, hz);
+      // the sky runs on under the dune line so no seam shows where it dips
+      ctx.fillStyle = DUSK.apricot;
+      ctx.fillRect(0, hz - 1, w, h * 0.04);
+      stars(ctx, w, hz * 0.5, 160, rng(s.starSeed));
+      // far mesas, then the dunes
+      ridge(ctx, w, h, hz - h * 0.015, h * 0.018, 0.006, 1.2, DUSK.violet);
+      ctx.fillStyle = vgrad(ctx, hz, h, [[0, DUSK.clay], [0.35, DUSK.apricot], [1, DUSK.clay]]);
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w + 4; x += 4) ctx.lineTo(x, hz + Math.sin(x * 0.004 + 0.8) * h * 0.012);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(27,16,40,0.18)';
+      ctx.fillRect(0, h * 0.9, w, h * 0.1);
+
+      // the line between two posts
+      const ground = h * 0.86;
+      const px0 = w * 0.08;
+      const px1 = w * 0.92;
+      const top = h * 0.2;
+      const sag = h * 0.07;
+      const wind = Math.sin(t * 0.6 + s.ph);
+      const ropeY = (x: number) => {
+        const u = (x - px0) / (px1 - px0);
+        return top + sag * 4 * u * (1 - u) + Math.sin(u * Math.PI) * wind * h * 0.006;
+      };
+      const kinds: SkyKind[] = w / h > 1.9 ? s.kinds : s.kinds.slice(0, 4);
+      const n = kinds.length;
+      const slot = (px1 - px0) / n;
+      const cw = Math.min(slot * 0.68, h * 0.34);
+      const ch = Math.min(cw * 1.2, h * 0.38);
+
+      // each sky throws its own light on the sand
+      kinds.forEach((k, i) => {
+        if (k === s.loose) return;
+        const cx = px0 + slot * (i + 0.5);
+        const lean = w * 0.05;
+        const y0 = ground - h * 0.01;
+        const y1 = ground + h * 0.075;
+        ctx.fillStyle = SWATCH_LIGHT[k];
+        ctx.beginPath();
+        ctx.moveTo(cx - cw / 2 + lean, y0);
+        ctx.lineTo(cx + cw / 2 + lean, y0);
+        ctx.lineTo(cx + cw / 2 + lean * 2.2, y1);
+        ctx.lineTo(cx - cw / 2 + lean * 2.2, y1);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // posts and their shadows
+      for (const px of [px0, px1]) {
+        ctx.fillStyle = 'rgba(18,11,25,0.35)';
+        ctx.beginPath();
+        ctx.moveTo(px - 3, ground);
+        ctx.lineTo(px + 3, ground);
+        ctx.lineTo(px + w * 0.12, ground + h * 0.08);
+        ctx.lineTo(px + w * 0.11, ground + h * 0.085);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = DUSK.ink;
+        ctx.fillRect(px - 3, top - h * 0.03, 6, ground - top + h * 0.03);
+        ctx.fillRect(px - w * 0.012, top - h * 0.03, w * 0.024, 4);
+      }
+      ctx.strokeStyle = DUSK.sand;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let x = px0; x <= px1; x += 4) {
+        if (x === px0) ctx.moveTo(x, ropeY(x));
+        else ctx.lineTo(x, ropeY(x));
+      }
+      ctx.lineTo(px1, ropeY(px1));
+      ctx.stroke();
+
+      // the hung skies, fluttering at the hem
+      kinds.forEach((k, i) => {
+        const cx = px0 + slot * (i + 0.5);
+        const xl = cx - cw / 2;
+        const xr = cx + cw / 2;
+        const pin = (x: number) => {
+          ctx.fillStyle = DUSK.clay;
+          ctx.fillRect(x - 2.5, ropeY(x) - 6, 5, 12);
+        };
+        if (k === s.loose) {
+          // only the pins are left; the sky drifts up and away, over and over
+          pin(xl + 4);
+          pin(xr - 4);
+          const cyc = ((t * 0.05 + i * 0.13) % 1 + 1) % 1;
+          const fx = cx + cyc * w * 0.22 + Math.sin(t * 0.9) * w * 0.01;
+          const fy = ropeY(cx) - cyc * h * 0.35 + h * 0.02;
+          const sc = 0.7 - cyc * 0.3;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, (1 - cyc) * 3);
+          ctx.translate(fx, fy);
+          ctx.rotate(Math.sin(t * 0.8 + s.ph) * 0.35 + cyc * 0.6);
+          ctx.beginPath();
+          ctx.rect((-cw / 2) * sc, (-ch / 2) * sc, cw * sc, ch * sc);
+          ctx.clip();
+          paintSwatch(ctx, k, (-cw / 2) * sc, (-ch / 2) * sc, cw * sc, ch * sc, t, s.seeds[i]);
+          ctx.restore();
+          return;
+        }
+        const yl = ropeY(xl);
+        const yr = ropeY(xr);
+        const swing = Math.sin(t * 1.1 + i * 0.9 + s.ph) * cw * 0.06 + wind * cw * 0.05;
+        const hem = (u: number) =>
+          Math.min(yl, yr) + ch + Math.sin(u * Math.PI * 2 + t * 2.2 + i) * ch * 0.025;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(xl, yl);
+        for (let u = 0; u <= 1.001; u += 0.1) ctx.lineTo(xl + u * cw, ropeY(xl + u * cw));
+        ctx.lineTo(xr + swing, hem(1));
+        for (let u = 1; u >= -0.001; u -= 0.1) ctx.lineTo(xl + swing + u * cw, hem(u));
+        ctx.closePath();
+        ctx.clip();
+        paintSwatch(ctx, k, xl - cw * 0.1, Math.min(yl, yr) - 4, cw * 1.2 + Math.abs(swing), ch * 1.1, t, s.seeds[i]);
+        // a soft fold down the middle
+        const fold = ctx.createLinearGradient(xl, 0, xr, 0);
+        fold.addColorStop(0, 'rgba(18,11,25,0.18)');
+        fold.addColorStop(0.5, 'rgba(255,244,220,0.06)');
+        fold.addColorStop(1, 'rgba(18,11,25,0.22)');
+        ctx.fillStyle = fold;
+        ctx.fillRect(xl - cw, Math.min(yl, yr) - 10, cw * 3, ch * 1.3);
+        ctx.restore();
+        pin(xl + 4);
+        pin(xr - 4);
+      });
+    },
+  },
+];
+
 // Hanging order: rows are hero | 3 portraits | portrait+wide | wide+portrait.
 const ORDER = [
   'melting-sun',
@@ -1455,10 +1702,11 @@ const ORDER = [
   'pool', 'corridor',
   'py-topography', 'arches', 'py-attractor',
   'day-beacon', 'night-tree',
+  'sky-line',
   'moon-balloon', 'sky-stair',
   'sky-fish',
 ];
-const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES];
+const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES];
 const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
 
 /* ───────── tile ───────── */
