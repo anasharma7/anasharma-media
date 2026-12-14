@@ -1693,6 +1693,372 @@ const LINE_PIECES: Piece[] = [
   },
 ];
 
+// Row: a lighthouse that sweeps a beam of night across a sunset sea, and a
+// dry evening where it only rains under one umbrella.
+const BEAM_PIECES: Piece[] = [
+  {
+    id: 'night-beam',
+    label: 'Lighthouse of night: on a sunset coast a lighthouse sweeps a beam of darkness; wherever it passes the sky fills with stars and the sun turns into the moon',
+    layout: 'wide',
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      sunX: 0.2 + r() * 0.12,
+      lx: 0.74 + r() * 0.06,
+      ph: r() * 6,
+      waves: Array.from({ length: 26 }, () => [r(), r(), 0.3 + r() * 0.7]),
+    }),
+    draw: (ctx, w, h, t, s) => {
+      const hz = h * 0.6;
+      const sunX = s.sunX * w;
+      const sunR = Math.min(w, h) * 0.16;
+      const lx = s.lx * w;
+      const lampY = h * 0.24;
+
+      // one coast painted twice: once at sunset, once at night
+      const scene = (night: boolean) => {
+        ctx.fillStyle = night
+          ? vgrad(ctx, 0, hz, [[0, DUSK.ink], [0.7, DUSK.night], [1, DUSK.violet]])
+          : vgrad(ctx, 0, hz, [[0, DUSK.violet], [0.45, DUSK.rose], [0.85, DUSK.apricot], [1, DUSK.sand]]);
+        ctx.fillRect(0, 0, w, hz);
+        if (night) stars(ctx, w, hz * 0.95, 260, rng(s.starSeed));
+        // the sun, or the moon in its place, half under the sea
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, w, hz);
+        ctx.clip();
+        if (night) {
+          const halo = ctx.createRadialGradient(sunX, hz, sunR * 0.9, sunX, hz, sunR * 2.4);
+          halo.addColorStop(0, 'rgba(255,244,220,0.25)');
+          halo.addColorStop(1, 'rgba(255,244,220,0)');
+          ctx.fillStyle = halo;
+          ctx.fillRect(0, 0, w, hz);
+        }
+        const g = ctx.createRadialGradient(sunX - sunR * 0.3, hz - sunR * 0.5, sunR * 0.1, sunX, hz, sunR);
+        g.addColorStop(0, DUSK.moon);
+        g.addColorStop(night ? 0.8 : 0.55, night ? DUSK.sand : DUSK.apricot);
+        g.addColorStop(1, night ? DUSK.sky : DUSK.rose);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(sunX, hz, sunR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        // sea
+        ctx.fillStyle = night
+          ? vgrad(ctx, hz, h, [[0, DUSK.violet], [0.4, DUSK.night], [1, DUSK.ink]])
+          : vgrad(ctx, hz, h, [[0, DUSK.rose], [0.35, DUSK.violet], [1, DUSK.night]]);
+        ctx.fillRect(0, hz, w, h - hz);
+        // light on the water: a column under the sun, scattered crests elsewhere
+        ctx.fillStyle = night ? DUSK.moon : DUSK.apricot;
+        for (let i = 0; i < 14; i++) {
+          const k = i / 14;
+          const y = hz + 4 + Math.pow(k, 1.5) * (h - hz - 8);
+          const half = sunR * (0.9 - k * 0.5) * (0.6 + 0.4 * Math.sin(t * 1.3 + i * 1.7));
+          ctx.globalAlpha = (night ? 0.55 : 0.75) * (1 - k * 0.7);
+          ctx.fillRect(sunX - half, y, half * 2, 1.5 + k * 2);
+        }
+        ctx.globalAlpha = night ? 0.25 : 0.35;
+        ctx.fillStyle = night ? DUSK.sky : DUSK.sand;
+        for (const [ux, uy, k] of s.waves) {
+          const y = hz + 6 + uy * uy * (h - hz - 10);
+          const x = ((ux * w + t * 6 * k) % (w + 60)) - 30;
+          ctx.fillRect(x, y, 10 + k * 26 * (y / h), 1.2);
+        }
+        ctx.globalAlpha = 1;
+      };
+
+      scene(false);
+
+      // the beam: a cone of night that sweeps slowly to and fro
+      const a = Math.PI - 0.32 + Math.sin(t * 0.3 + s.ph) * 0.32;
+      const D = w * 1.6;
+      const cone = (spread: number) => {
+        ctx.beginPath();
+        ctx.moveTo(lx, lampY);
+        ctx.lineTo(lx + Math.cos(a - spread) * D, lampY + Math.sin(a - spread) * D);
+        ctx.lineTo(lx + Math.cos(a + spread) * D, lampY + Math.sin(a + spread) * D);
+        ctx.closePath();
+      };
+      // a soft dimming fringe, then the beam itself
+      ctx.save();
+      cone(0.24);
+      ctx.fillStyle = 'rgba(27,16,40,0.35)';
+      ctx.fill();
+      ctx.restore();
+      ctx.save();
+      cone(0.16);
+      ctx.clip();
+      scene(true);
+      ctx.restore();
+
+      // headland
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.moveTo(lx - w * 0.16, h);
+      ctx.quadraticCurveTo(lx - w * 0.1, h * 0.66, lx - w * 0.02, h * 0.62);
+      ctx.lineTo(lx + w * 0.06, h * 0.6);
+      ctx.quadraticCurveTo(lx + w * 0.16, h * 0.62, w, h * 0.7);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(181,101,79,0.45)';
+      ctx.beginPath();
+      ctx.moveTo(lx - w * 0.02, h * 0.62);
+      ctx.lineTo(lx + w * 0.06, h * 0.6);
+      ctx.quadraticCurveTo(lx + w * 0.16, h * 0.62, w, h * 0.7);
+      ctx.lineTo(w, h * 0.72);
+      ctx.quadraticCurveTo(lx + w * 0.14, h * 0.645, lx - w * 0.02, h * 0.635);
+      ctx.closePath();
+      ctx.fill();
+
+      // the tower: tapering, banded, lit from the sunset side
+      const baseY = h * 0.61;
+      const topY = lampY + h * 0.035;
+      const bw = w * 0.03;
+      const tw = w * 0.019;
+      const bands = 5;
+      for (let i = 0; i < bands; i++) {
+        const y0 = baseY - ((baseY - topY) * i) / bands;
+        const y1 = baseY - ((baseY - topY) * (i + 1)) / bands;
+        const h0 = bw - ((bw - tw) * i) / bands;
+        const h1 = bw - ((bw - tw) * (i + 1)) / bands;
+        ctx.fillStyle = i % 2 === 0 ? DUSK.sand : DUSK.rose;
+        ctx.beginPath();
+        ctx.moveTo(lx - h0, y0);
+        ctx.lineTo(lx + h0, y0);
+        ctx.lineTo(lx + h1, y1);
+        ctx.lineTo(lx - h1, y1);
+        ctx.closePath();
+        ctx.fill();
+      }
+      // shade on the sea-ward side
+      ctx.fillStyle = 'rgba(18,11,25,0.4)';
+      ctx.beginPath();
+      ctx.moveTo(lx + bw * 0.15, baseY);
+      ctx.lineTo(lx + bw, baseY);
+      ctx.lineTo(lx + tw, topY);
+      ctx.lineTo(lx + tw * 0.15, topY);
+      ctx.closePath();
+      ctx.fill();
+      // gallery, lantern and cap
+      ctx.fillStyle = DUSK.ink;
+      ctx.fillRect(lx - tw * 1.5, topY - 3, tw * 3, 4);
+      const lw = tw * 1.05;
+      ctx.fillStyle = DUSK.night;
+      ctx.fillRect(lx - lw, lampY - h * 0.03, lw * 2, topY - lampY + h * 0.03);
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(lx - lw, lampY - h * 0.03, lw * 2, topY - lampY + h * 0.03);
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.moveTo(lx - lw * 1.25, lampY - h * 0.03);
+      ctx.lineTo(lx + lw * 1.25, lampY - h * 0.03);
+      ctx.lineTo(lx, lampY - h * 0.075);
+      ctx.closePath();
+      ctx.fill();
+      // the lamp is a small black sun with a rose rim
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.arc(lx, lampY - h * 0.008, lw * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(217,108,117,0.8)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    },
+  },
+  {
+    id: 'umbrella-rain',
+    label: 'Private weather: on a dry plaza at dusk a figure stands under an umbrella, and it is raining only beneath it, from a small cloud caught under the canopy',
+    layout: 'portrait',
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      sunX: 0.12 + r() * 0.16,
+      tilt: (r() - 0.5) * 0.16,
+      drops: Array.from({ length: 90 }, () => [r(), r(), 0.7 + r() * 0.6]),
+      ph: r() * 6,
+    }),
+    draw: (ctx, w, h, t, s) => {
+      const hz = h * 0.64;
+      // a clear, dry evening
+      ctx.fillStyle = vgrad(ctx, 0, hz, [[0, DUSK.night], [0.55, DUSK.violet], [0.86, DUSK.rose], [1, DUSK.apricot]]);
+      ctx.fillRect(0, 0, w, hz);
+      stars(ctx, w, hz * 0.5, 110, rng(s.starSeed));
+      const sunX = s.sunX * w;
+      const sunR = w * 0.09;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, hz);
+      ctx.clip();
+      ctx.fillStyle = DUSK.moon;
+      ctx.globalAlpha = 0.9;
+      ctx.beginPath();
+      ctx.arc(sunX, hz - sunR * 0.2, sunR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      // a long low wall at the far edge of the plaza
+      ctx.fillStyle = DUSK.clay;
+      ctx.fillRect(0, hz - h * 0.03, w, h * 0.03);
+      ctx.fillStyle = 'rgba(18,11,25,0.35)';
+      for (let i = 0; i < 9; i++) {
+        const x = (i + 0.5) * (w / 9);
+        ctx.fillRect(x - w * 0.012, hz - h * 0.022, w * 0.024, h * 0.022);
+      }
+      // dry paving, darkening toward us
+      ctx.fillStyle = vgrad(ctx, hz, h, [[0, DUSK.apricot], [0.35, DUSK.clay], [1, DUSK.violet]]);
+      ctx.fillRect(0, hz, w, h - hz);
+      // paving seams running to the vanishing point, and a few courses
+      const vpx = w * 0.55;
+      ctx.strokeStyle = 'rgba(18,11,25,0.16)';
+      ctx.lineWidth = 1;
+      for (let i = -7; i <= 7; i++) {
+        ctx.beginPath();
+        ctx.moveTo(vpx + i * w * 0.012, hz);
+        ctx.lineTo(vpx + i * w * 0.3, h);
+        ctx.stroke();
+      }
+      for (let i = 1; i < 7; i++) {
+        const y = hz + (h - hz) * Math.pow(i / 7, 1.8);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      const fx = w * 0.54;
+      const fy = h * 0.82;
+      const u = h * 0.03;
+      // long shadow away from the low sun
+      ctx.fillStyle = 'rgba(18,11,25,0.4)';
+      ctx.beginPath();
+      ctx.moveTo(fx - u * 1.4, fy);
+      ctx.lineTo(fx + u * 1.4, fy);
+      ctx.lineTo(w * 1.05, fy - h * 0.05);
+      ctx.lineTo(w * 1.05, fy - h * 0.1);
+      ctx.closePath();
+      ctx.fill();
+
+      // the one wet patch: a puddle that holds the sky
+      const pr = w * 0.24;
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(fx, fy + u * 0.6, pr, pr * 0.18, 0, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = vgrad(ctx, fy - pr * 0.18, fy + pr * 0.25, [[0, DUSK.sky], [1, DUSK.violet]]);
+      ctx.fillRect(fx - pr, fy - pr, pr * 2, pr * 2);
+      ctx.strokeStyle = 'rgba(255,244,220,0.5)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 4; i++) {
+        const k = ((t * 0.6 + i * 0.25 + s.ph) % 1 + 1) % 1;
+        const cx = fx + Math.sin(i * 2.4 + s.ph) * pr * 0.5;
+        ctx.globalAlpha = 1 - k;
+        ctx.beginPath();
+        ctx.ellipse(cx, fy + u * 0.6, k * pr * 0.35, k * pr * 0.06, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // the figure, one hand up on the handle
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.arc(fx, fy - u * 5.4, u * 0.95, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(fx - u * 1.1, fy - u * 4.2);
+      ctx.lineTo(fx + u * 1.1, fy - u * 4.2);
+      ctx.lineTo(fx + u * 1.7, fy);
+      ctx.lineTo(fx - u * 1.7, fy);
+      ctx.closePath();
+      ctx.fill();
+
+      // umbrella geometry
+      const cy = fy - u * 11;
+      const cr = w * 0.21;
+      const ch = h * 0.065;
+      ctx.save();
+      ctx.translate(fx, cy);
+      ctx.rotate(s.tilt + Math.sin(t * 0.7 + s.ph) * 0.02);
+      const shaftBottom = fy - cy - u * 3.6;
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = u * 0.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, -ch);
+      ctx.lineTo(0, shaftBottom);
+      ctx.stroke();
+      // hand on the handle
+      ctx.beginPath();
+      ctx.moveTo(0, shaftBottom - u * 0.2);
+      ctx.lineTo(u * 0.9, shaftBottom + u * 1.6);
+      ctx.stroke();
+
+      // the rain, only inside the canopy's footprint
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(-cr * 0.9, 0, cr * 1.8, fy - cy);
+      ctx.clip();
+      ctx.strokeStyle = DUSK.sky;
+      ctx.lineWidth = 1.5;
+      const fall = fy - cy + u;
+      for (const [ux, up, sp] of s.drops) {
+        const y = ((t * 0.55 * sp + up) % 1) * fall + ch * 0.4;
+        const x = (ux * 2 - 1) * cr * 0.82;
+        const len = 6 + sp * 8;
+        ctx.globalAlpha = 0.5 + sp * 0.3;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - 1.5, y + len);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // the small cloud caught under it
+      const drift = Math.sin(t * 0.5 + s.ph) * cr * 0.05;
+      cloud(ctx, drift - cr * 0.25, ch * 0.35, cr * 0.32, DUSK.sky, 0.95);
+      cloud(ctx, drift + cr * 0.3, ch * 0.3, cr * 0.26, DUSK.sand, 0.9);
+
+      // canopy with a scalloped hem
+      const ribs = 7;
+      ctx.beginPath();
+      ctx.moveTo(-cr, 0);
+      ctx.quadraticCurveTo(-cr * 0.9, -ch * 1.4, 0, -ch * 1.2);
+      ctx.quadraticCurveTo(cr * 0.9, -ch * 1.4, cr, 0);
+      for (let i = ribs; i > 0; i--) {
+        const x0 = -cr + (2 * cr * i) / ribs;
+        const x1 = -cr + (2 * cr * (i - 1)) / ribs;
+        ctx.quadraticCurveTo((x0 + x1) / 2, -ch * 0.28, x1, 0);
+      }
+      ctx.closePath();
+      ctx.fillStyle = vgrad(ctx, -ch * 1.2, 0, [[0, DUSK.apricot], [0.55, DUSK.rose], [1, DUSK.clay]]);
+      ctx.fill();
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(18,11,25,0.45)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i < ribs; i++) {
+        const x = -cr + (2 * cr * i) / ribs;
+        ctx.beginPath();
+        ctx.moveTo(0, -ch * 1.2);
+        ctx.quadraticCurveTo(x * 0.7, -ch * 1.05, x, 0);
+        ctx.stroke();
+      }
+      // a sheen from the sun side
+      ctx.fillStyle = 'rgba(255,244,220,0.18)';
+      ctx.beginPath();
+      ctx.moveTo(-cr * 0.85, -ch * 0.2);
+      ctx.quadraticCurveTo(-cr * 0.7, -ch * 1.15, -cr * 0.1, -ch * 1.18);
+      ctx.quadraticCurveTo(-cr * 0.5, -ch * 0.9, -cr * 0.55, -ch * 0.15);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      ctx.fillRect(-1.5, -ch * 1.2 - u * 0.8, 3, u * 0.8);
+      ctx.restore();
+    },
+  },
+];
+
 // Hanging order: rows are hero | 3 portraits | portrait+wide | wide+portrait.
 const ORDER = [
   'melting-sun',
@@ -1704,9 +2070,10 @@ const ORDER = [
   'day-beacon', 'night-tree',
   'sky-line',
   'moon-balloon', 'sky-stair',
+  'night-beam', 'umbrella-rain',
   'sky-fish',
 ];
-const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES];
+const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES];
 const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
 
 /* ───────── tile ───────── */
