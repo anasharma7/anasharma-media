@@ -51,6 +51,11 @@ site says. So:
 - Honest about uncertainty; doesn't pretend to have it figured out.
 - Avoids: marketing language, "revolutionary/game-changing", listicles,
   emoji-heavy copy, benchmark talk for its own sake.
+- Feature copy Ana approved as "spot on" (use as a model): the Sky Wire
+  intro, "We're already looking at the sky, so here's what's happening to it.
+  Climate, energy, and the switch to electric, pulled live from the people
+  reporting on it." Conversational, a little playful, ties the feature to the
+  site's own world, and credits the reporters.
 - Lowercase, file-like names she likes: `doomscroll.txt`, "mixmedia studio",
   "the playground".
 
