@@ -24,12 +24,6 @@
     "flag": "wire"
   },
   {
-    "text": "OpenAI ‘Power Users’ Are Driving Up Water and Energy Use",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/openai-power-users-water-and-energy-use/",
-    "flag": "wire"
-  },
-  {
     "text": "Fusion startup Realta clears a key heat threshold on the road to a power plant",
     "source": "TechCrunch Climate",
     "link": "https://techcrunch.com/2026/12/09/fusion-startup-realta-clears-a-key-heat-threshold-on-the-road-to-a-power-plant/",
@@ -51,6 +45,12 @@
     "text": "The EV transition is coming. What happens to gas stations?",
     "source": "MIT Technology Review",
     "link": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing/",
+    "flag": "wire"
+  },
+  {
+    "text": "Move over lithium-ion. Thermal batteries are heating up.",
+    "source": "TechCrunch Climate",
+    "link": "https://techcrunch.com/2026/12/08/move-over-lithium-ion-thermal-batteries-are-heating-up/",
     "flag": "wire"
   }
 ]
