@@ -1,8 +1,8 @@
 [
   {
-    "text": "Cash cow? Halter’s smart collars now have it valued at $5.3B",
+    "text": "Fervo Energy gets $4.8B DOE loan to expand its geothermal power plant for Google",
     "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/15/cash-cow-halters-smart-collars-now-have-it-valued-at-5-3b/",
+    "link": "https://techcrunch.com/2026/12/16/fervo-energy-gets-4-8b-doe-loan-to-expand-its-geothermal-power-plant-for-google/",
     "flag": "wire"
   },
   {
@@ -12,21 +12,15 @@
     "flag": "wire"
   },
   {
-    "text": "Hyundai’s next Kona could bring back the electric version after all",
+    "text": "GM and Hyundai end EV partnership before it bears fruit",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/15/hyundais-next-kona-electric/",
+    "link": "https://electrek.co/2026/12/16/gm-and-hyundai-end-ev-partnership-before-it-bears-fruit/",
     "flag": "wire"
   },
   {
-    "text": "The Download: An AI doomsday forecast and the end of gas stations",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/",
-    "flag": "wire"
-  },
-  {
-    "text": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
+    "text": "Cash cow? Halter’s smart collars now have it valued at $5.3B",
     "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/",
+    "link": "https://techcrunch.com/2026/12/15/cash-cow-halters-smart-collars-now-have-it-valued-at-5-3b/",
     "flag": "wire"
   },
   {
@@ -36,21 +30,27 @@
     "flag": "wire"
   },
   {
-    "text": "Rivian’s R2 just got $6,000 cheaper – and more range",
+    "text": "Kia’s new EV9 Eclipse adds stealthy styling and premium upgrades",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/15/rivians-r2-just-got-6000-cheaper-and-more-range/",
+    "link": "https://electrek.co/2026/12/16/kias-new-ev9-eclipse-adds-stealthy-styling-premium-upgrades/",
     "flag": "wire"
   },
   {
-    "text": "Shine Fusion raises over $300M for its unorthodox path to fusion power",
+    "text": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
     "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/15/shine-fusion-raises-over-300m-for-its-unorthodox-path-to-fusion-power/",
+    "link": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/",
     "flag": "wire"
   },
   {
     "text": "Nation’s only commercial uranium enricher bets big on nuclear comeback",
     "source": "Canary Media",
     "link": "https://www.canarymedia.com/articles/nuclear/only-us-uranium-enrichment-eyes-expansion",
+    "flag": "wire"
+  },
+  {
+    "text": "BMW can’t build the new iX3 fast enough after a record start",
+    "source": "Electrek",
+    "link": "https://electrek.co/2026/12/16/bmw-cant-build-new-ix3-fast-enough-after-record-start/",
     "flag": "wire"
   }
 ]

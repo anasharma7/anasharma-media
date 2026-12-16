@@ -1,20 +1,62 @@
 [
   {
-    "text": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+    "text": "Muse arrives on Meta AI glasses in the US",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+    "link": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
     "flag": "wire"
   },
   {
-    "text": "Gemini’s computer use is now free on Mac",
+    "text": "Google scraps plan to force schools to allow AI summaries to use search",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+    "link": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
     "flag": "wire"
   },
   {
-    "text": "The Download: Teaching robots to move and the AI clone economy",
+    "text": "The Download: The internet’s bot takeover and introducing AI @ Work",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/15/1152991/the-download-robots-learn-to-move-ai-clones/",
+    "link": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
+    "flag": "wire"
+  },
+  {
+    "text": "‘I Didn’t Betray Anyone’: Mira Murati on Building an OpenAI Competitor and Her Hollywood Portrayal",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/mira-murati-talks-openai-intelligent-machines-and-artificial-movie/",
+    "flag": "wire"
+  },
+  {
+    "text": "‘No One Can Hack Microfilm:’ Kodak Resurrects 500-Year Analog Archival Format Amid AI Threat",
+    "source": "404 Media",
+    "link": "https://www.404media.co/no-one-can-hack-microfilm-kodak-resurrects-500-year-analog-archival-format-amid-ai-threat/",
+    "flag": "wire"
+  },
+  {
+    "text": "Why Did the Cop Search the Flock ALPR Data? \"Because.\"",
+    "source": "EFF",
+    "link": "https://www.eff.org/deeplinks/2026/12/why-did-cop-search-flock-alpr-data-because",
+    "flag": "wire"
+  },
+  {
+    "text": "China says Donald Trump and Xi Jinping agreed to \"cooperate\" on chips",
+    "source": "Ars Technica",
+    "link": "https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/",
+    "flag": "wire"
+  },
+  {
+    "text": "Cyera, a cybersecurity startup focused on agent safety, raises $1B",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
+    "flag": "wire"
+  },
+  {
+    "text": "Photoshop and Lightroom will let you disable generative AI",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
+    "flag": "wire"
+  },
+  {
+    "text": "Bots have taken over the internet. The data confirms it",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
     "flag": "wire"
   },
   {
@@ -30,9 +72,9 @@
     "flag": "wire"
   },
   {
-    "text": "Why Did the Cop Search the Flock ALPR Data? \"Because.\"",
+    "text": "EFF Launches Tool to Help People Take Control of AI",
     "source": "EFF",
-    "link": "https://www.eff.org/deeplinks/2026/12/why-did-cop-search-flock-alpr-data-because",
+    "link": "https://www.eff.org/press/releases/eff-launches-tool-help-people-take-control-ai",
     "flag": "wire"
   },
   {
@@ -42,51 +84,9 @@
     "flag": "wire"
   },
   {
-    "text": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
+    "text": "Cognition acquires Zellic, its second cyber acquisition in as many months",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
-    "flag": "wire"
-  },
-  {
-    "text": "AI is getting smarter — and better at hiding what it’s up to",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
-    "flag": "wire"
-  },
-  {
-    "text": "AI taught robots to think. Now they need to learn to move.",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
-    "flag": "wire"
-  },
-  {
-    "text": "The Jensen Huang Scandal Was Years in the Making—and Couldn’t Have Happened Without Trump",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
-    "flag": "wire"
-  },
-  {
-    "text": "Arizona County Approved Elon Musk’s $50 Billion Data Center After 9 Hour Meeting",
-    "source": "404 Media",
-    "link": "https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/",
-    "flag": "wire"
-  },
-  {
-    "text": "EFF Launches Tool to Help People Take Control of AI",
-    "source": "EFF",
-    "link": "https://www.eff.org/press/releases/eff-launches-tool-help-people-take-control-ai",
-    "flag": "wire"
-  },
-  {
-    "text": "Supreme Court's 9-0 ruling against Paramount helps users fight privacy violations",
-    "source": "Ars Technica",
-    "link": "https://arstechnica.com/tech-policy/2026/12/scotus-adopts-broad-definition-of-consumer-making-it-easier-to-sue-video-firms/",
-    "flag": "wire"
-  },
-  {
-    "text": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+    "link": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
     "flag": "wire"
   }
 ]
