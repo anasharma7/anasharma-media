@@ -2407,6 +2407,395 @@ const CAGE_PIECES: Piece[] = [
   },
 ];
 
+const SEA_PIECES: Piece[] = [
+  {
+    id: 'sea-above',
+    label: 'Sea overhead: at dusk the ocean hangs upside down above the dunes, a sailboat floats keel-up on its underside with its sail pointing at the ground, and a figure below reaches up as drops fall slowly onto the sand',
+    layout: 'wide',
+    setup: (_w, _h, r) => {
+      const boatX = 0.3 + r() * 0.12;
+      return {
+        ph: r() * 6,
+        boatX,
+        figX: boatX + 0.05 + r() * 0.03,
+        sunX: 0.68 + r() * 0.12,
+        glints: Array.from({ length: 26 }, () => [r(), r(), r()]),
+        drops: Array.from({ length: 9 }, () => [0.08 + r() * 0.84, r(), 0.7 + r() * 0.6]),
+      };
+    },
+    draw: (ctx, w, h, t, s) => {
+      const base = h * 0.34;
+      const A = h * 0.018;
+      const hz = h * 0.72;
+      const k1 = (Math.PI * 2 * 1.4) / w;
+      const k2 = (Math.PI * 2 * 3.7) / w;
+      const surf = (x: number) =>
+        base + Math.sin(x * k1 + t * 0.7 + s.ph) * A + Math.sin(x * k2 - t * 1.1) * A * 0.45;
+
+      // the open dusk between the sea above and the sand below
+      ctx.fillStyle = vgrad(ctx, base - A * 2, hz, [
+        [0, DUSK.violet],
+        [0.5, DUSK.rose],
+        [0.9, DUSK.apricot],
+        [1, DUSK.sand],
+      ]);
+      ctx.fillRect(0, 0, w, h);
+
+      // a low sun sitting on the dunes
+      const sx = s.sunX * w;
+      const sr = h * 0.09;
+      const glow = ctx.createRadialGradient(sx, hz, sr * 0.5, sx, hz, sr * 4.5);
+      glow.addColorStop(0, 'rgba(255,244,220,0.5)');
+      glow.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, hz + 2);
+      const sg = ctx.createRadialGradient(sx, hz - sr * 0.3, sr * 0.1, sx, hz, sr);
+      sg.addColorStop(0, DUSK.moon);
+      sg.addColorStop(1, DUSK.apricot);
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(sx, hz, sr, 0, Math.PI * 2);
+      ctx.fill();
+
+      // the sea, seen from underneath
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(w, 0);
+      for (let x = w; x >= -6; x -= 6) ctx.lineTo(x, surf(x));
+      ctx.closePath();
+      ctx.fillStyle = vgrad(ctx, 0, base + A, [
+        [0, DUSK.ink],
+        [0.55, DUSK.night],
+        [0.86, DUSK.violet],
+        [1, DUSK.rose],
+      ]);
+      ctx.fill();
+
+      // sunset light wavering inside the water
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 5; i++) {
+        const yb = base - (i + 1) * h * 0.05;
+        ctx.strokeStyle = `rgba(242,166,90,${(0.16 * (1 - i / 5)).toFixed(3)})`;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 8) {
+          const y = yb + Math.sin(x * k1 * 1.6 + t * 0.4 * (i + 1) + i * 1.9) * A * 0.7;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // the waterline
+      ctx.strokeStyle = 'rgba(233,216,180,0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 6) {
+        if (x === 0) ctx.moveTo(x, surf(x));
+        else ctx.lineTo(x, surf(x));
+      }
+      ctx.stroke();
+
+      // the sun's glitter, upside down on the underside of the sea
+      ctx.fillStyle = DUSK.moon;
+      for (const [rx, ry, rl] of s.glints) {
+        const x = sx + (rx - 0.5) * h * 0.7;
+        const near = 1 - Math.abs(rx - 0.5) * 2;
+        const y = surf(x) - 3 - ry * h * 0.07;
+        ctx.globalAlpha = (0.25 + 0.5 * Math.abs(Math.sin(t * 1.8 + rx * 40))) * near;
+        const len = (4 + rl * h * 0.05) * (0.4 + near * 0.6);
+        ctx.fillRect(x - len / 2, y, len, 1.5);
+      }
+      ctx.globalAlpha = 1;
+
+      // a sailboat floating keel-up, sail hanging toward the ground
+      const bx = s.boatX * w;
+      const by = surf(bx);
+      const ang = Math.atan((surf(bx + 4) - surf(bx - 4)) / 8);
+      const L = h * 0.16;
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.rotate(ang);
+      const hull = ctx.createLinearGradient(0, 0, 0, -L * 0.26);
+      hull.addColorStop(0, DUSK.apricot);
+      hull.addColorStop(0.45, DUSK.clay);
+      hull.addColorStop(1, DUSK.ink);
+      ctx.fillStyle = hull;
+      ctx.beginPath();
+      ctx.moveTo(-L * 0.52, 0);
+      ctx.lineTo(L * 0.62, 0);
+      ctx.quadraticCurveTo(L * 0.42, -L * 0.24, L * 0.1, -L * 0.26);
+      ctx.lineTo(-L * 0.36, -L * 0.24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      ctx.fillRect(-L * 0.5, -1, L * 1.1, 2.5);
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, L * 1.05);
+      ctx.stroke();
+      const sail = ctx.createLinearGradient(0, 0, L * 0.6, 0);
+      sail.addColorStop(0, DUSK.moon);
+      sail.addColorStop(1, DUSK.sand);
+      ctx.fillStyle = sail;
+      ctx.beginPath();
+      ctx.moveTo(2, L * 0.1);
+      ctx.lineTo(2, L * 0.96);
+      ctx.quadraticCurveTo(L * 0.3, L * 0.78, L * 0.56, L * 0.88);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 0.85;
+      ctx.fillStyle = DUSK.sand;
+      ctx.beginPath();
+      ctx.moveTo(-2, L * 0.16);
+      ctx.lineTo(-2, L * 0.84);
+      ctx.lineTo(-L * 0.32, L * 0.8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = DUSK.rose;
+      ctx.beginPath();
+      ctx.moveTo(0, L * 1.05);
+      ctx.lineTo(L * 0.14, L * 1.0 + Math.sin(t * 3) * L * 0.02);
+      ctx.lineTo(0, L * 0.97);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // dunes
+      const ridgeY = (x: number, b: number, amp: number, f: number, p: number) =>
+        b + Math.sin(x * f + p) * amp + Math.sin(x * f * 2.3 + p * 1.7) * amp * 0.35;
+      ridge(ctx, w, h, hz, h * 0.012, 5 / w, 1.3, vgrad(ctx, hz - h * 0.02, h, [[0, DUSK.clay], [1, DUSK.violet]]));
+      const nf = 3.2 / w;
+      ridge(ctx, w, h, h * 0.86, h * 0.035, nf, 0.4, vgrad(ctx, h * 0.8, h, [[0, DUSK.clay], [0.6, DUSK.night], [1, DUSK.ink]]));
+
+      // drops falling from the sea onto the sand
+      for (const [rx, ph, sp] of s.drops) {
+        const x = rx * w;
+        const y0 = surf(x) + 2;
+        const y1 = ridgeY(x, h * 0.86, h * 0.035, nf, 0.4);
+        const p = (t * 0.1 * sp + ph) % 1;
+        const y = y0 + p * p * (y1 - y0);
+        ctx.globalAlpha = 0.75 * (1 - p * 0.5);
+        ctx.fillStyle = DUSK.moon;
+        ctx.beginPath();
+        ctx.ellipse(x, y, 1.3, 2.2 + p * 2.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.5;
+        ctx.beginPath();
+        ctx.arc(x, surf(x) + 1.5, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // a figure on the near dune, reaching up toward the boat
+      const fx = s.figX * w;
+      const fy = ridgeY(fx, h * 0.86, h * 0.035, nf, 0.4) + 1;
+      const fh = h * 0.08;
+      ctx.fillStyle = 'rgba(18,11,25,0.45)';
+      ctx.beginPath();
+      ctx.moveTo(fx - 3, fy);
+      ctx.lineTo(fx + 3, fy);
+      ctx.lineTo(fx - fh * 1.8, fy + fh * 0.18);
+      ctx.lineTo(fx - fh * 1.9, fy + fh * 0.1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.moveTo(fx - fh * 0.1, fy);
+      ctx.lineTo(fx + fh * 0.1, fy);
+      ctx.lineTo(fx + fh * 0.12, fy - fh * 0.72);
+      ctx.lineTo(fx - fh * 0.12, fy - fh * 0.72);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(fx + fh * 0.02, fy - fh * 0.84, fh * 0.11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = Math.max(1.5, fh * 0.06);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(fx - fh * 0.08, fy - fh * 0.66);
+      ctx.lineTo(fx - fh * 0.2, fy - fh * 1.15);
+      ctx.moveTo(fx + fh * 0.08, fy - fh * 0.66);
+      ctx.lineTo(fx + fh * 0.2, fy - fh * 0.3);
+      ctx.stroke();
+      ctx.lineCap = 'butt';
+    },
+  },
+  {
+    id: 'peeled-dusk',
+    label: 'Peeled dusk: a calm sunset seascape with a rowboat on the glitter path, its corner curling up like a page to show deep night and a crescent moon underneath, while the back of the dusk is a bright daytime sky',
+    layout: 'portrait',
+    still: true,
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      nightSeed: Math.floor(r() * 1e9),
+      a: 0.47 + r() * 0.06,
+      b: 0.33 + r() * 0.05,
+      sunX: 0.24 + r() * 0.08,
+      boatX: 0.34 + r() * 0.05,
+      clouds: Array.from({ length: 3 }, () => [r(), r(), r()]),
+    }),
+    draw: (ctx, w, h, _t, s) => {
+      const hz = h * 0.56;
+      ctx.fillStyle = vgrad(ctx, 0, hz, [[0, DUSK.night], [0.45, DUSK.violet], [0.8, DUSK.rose], [1, DUSK.apricot]]);
+      ctx.fillRect(0, 0, w, hz);
+      stars(ctx, w, h * 0.28, 70, rng(s.starSeed));
+      for (const [cx, cy, cs] of s.clouds) {
+        cloud(ctx, w * (0.15 + cx * 0.7), h * (0.2 + cy * 0.2), w * (0.04 + cs * 0.03), DUSK.rose, 0.45);
+      }
+
+      // the sun on the horizon
+      const sx = s.sunX * w;
+      const sr = w * 0.1;
+      const glow = ctx.createRadialGradient(sx, hz, sr * 0.6, sx, hz, sr * 4);
+      glow.addColorStop(0, 'rgba(255,244,220,0.45)');
+      glow.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, hz);
+      const sg = ctx.createRadialGradient(sx, hz - sr * 0.3, sr * 0.1, sx, hz, sr);
+      sg.addColorStop(0, DUSK.moon);
+      sg.addColorStop(1, DUSK.apricot);
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(sx, hz, sr, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // a still sea with the sun's path on it
+      ctx.fillStyle = vgrad(ctx, hz, h, [[0, DUSK.apricot], [0.08, DUSK.rose], [0.45, DUSK.violet], [1, DUSK.ink]]);
+      ctx.fillRect(0, hz, w, h - hz);
+      ctx.fillStyle = DUSK.sand;
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(0, hz, w, 1);
+      for (let i = 0; i < 16; i++) {
+        const k = i / 16;
+        const y = hz + 3 + Math.pow(k, 1.3) * (h - hz - 6);
+        const half = sr * (1.05 - k * 0.45) * (0.6 + 0.4 * Math.sin(i * 2.1));
+        ctx.globalAlpha = 0.55 * (1 - k * 0.65);
+        ctx.fillStyle = i % 3 === 0 ? DUSK.apricot : DUSK.moon;
+        ctx.fillRect(sx - half + Math.sin(i * 1.7) * sr * 0.2, y, half * 2, 1.5 + k * 2);
+      }
+      ctx.globalAlpha = 1;
+
+      // a rowboat on the glitter
+      const bx = s.boatX * w;
+      const by = hz + h * 0.09;
+      const L = w * 0.1;
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.moveTo(bx - L * 0.55, by - L * 0.08);
+      ctx.lineTo(bx + L * 0.55, by - L * 0.12);
+      ctx.quadraticCurveTo(bx + L * 0.3, by + L * 0.12, bx - L * 0.35, by + L * 0.1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(bx - L * 0.02, by - L * 0.36, L * 0.07, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(bx - L * 0.08, by - L * 0.3, L * 0.13, L * 0.22);
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(bx - L * 0.1, by - L * 0.18);
+      ctx.lineTo(bx - L * 0.55, by + L * 0.18);
+      ctx.stroke();
+
+      // the corner of the evening, peeled back
+      const P1 = { x: w - s.a * w, y: h };
+      const P2 = { x: w, y: h - s.b * h };
+      const dx = P2.x - P1.x;
+      const dy = P2.y - P1.y;
+      const len = Math.hypot(dx, dy);
+      const ux = dx / len;
+      const uy = dy / len;
+      const vx = w - P1.x;
+      const vy = h - P1.y;
+      const dot = vx * ux + vy * uy;
+      const Cp = { x: P1.x + 2 * dot * ux - vx, y: P1.y + 2 * dot * uy - vy };
+      const M = { x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 };
+
+      // underneath: night
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(w, h);
+      ctx.lineTo(P1.x, P1.y);
+      ctx.lineTo(P2.x, P2.y);
+      ctx.closePath();
+      ctx.fillStyle = DUSK.ink;
+      ctx.fill();
+      ctx.clip();
+      const neb = ctx.createRadialGradient(w, h, 0, w, h, s.a * w);
+      neb.addColorStop(0, 'rgba(61,42,92,0.7)');
+      neb.addColorStop(1, 'rgba(61,42,92,0)');
+      ctx.fillStyle = neb;
+      ctx.fillRect(P1.x, P2.y, w - P1.x, h - P2.y);
+      stars(ctx, w, h, 900, rng(s.nightSeed));
+      const cr = Math.min(s.a * w, s.b * h) * 0.12;
+      const mx = w - s.a * w * 0.24;
+      const my = h - s.b * h * 0.3;
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.arc(mx, my, cr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.arc(mx + cr * 0.4, my - cr * 0.18, cr * 0.9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // the flap: the back of the dusk is a daytime sky
+      const bulge = (p: { x: number; y: number }, q: { x: number; y: number }) => {
+        const cx = (p.x + q.x) / 2;
+        const cy = (p.y + q.y) / 2;
+        return { x: cx + (cx - M.x) * 0.08, y: cy + (cy - M.y) * 0.08 };
+      };
+      const c1 = bulge(P1, Cp);
+      const c2 = bulge(Cp, P2);
+      const flap = () => {
+        ctx.beginPath();
+        ctx.moveTo(P1.x, P1.y);
+        ctx.quadraticCurveTo(c1.x, c1.y, Cp.x, Cp.y);
+        ctx.quadraticCurveTo(c2.x, c2.y, P2.x, P2.y);
+        ctx.closePath();
+      };
+      ctx.save();
+      ctx.shadowColor = 'rgba(18,11,25,0.6)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetX = -6;
+      ctx.shadowOffsetY = -4;
+      flap();
+      ctx.fillStyle = DUSK.sky;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      flap();
+      ctx.clip();
+      const day = ctx.createLinearGradient(M.x, M.y, Cp.x, Cp.y);
+      day.addColorStop(0, DUSK.sky);
+      day.addColorStop(0.75, DUSK.moon);
+      day.addColorStop(1, DUSK.sand);
+      ctx.fillStyle = day;
+      ctx.fillRect(0, 0, w, h);
+      const fu = Math.min(s.a * w, s.b * h);
+      cloud(ctx, M.x + (Cp.x - M.x) * 0.45 + ux * fu * 0.2, M.y + (Cp.y - M.y) * 0.45 + uy * fu * 0.2, fu * 0.1, DUSK.moon, 0.95);
+      cloud(ctx, M.x + (Cp.x - M.x) * 0.7 - ux * fu * 0.18, M.y + (Cp.y - M.y) * 0.7 - uy * fu * 0.18, fu * 0.07, DUSK.moon, 0.9);
+      const crease = ctx.createLinearGradient(M.x, M.y, Cp.x, Cp.y);
+      crease.addColorStop(0, 'rgba(18,11,25,0.38)');
+      crease.addColorStop(0.22, 'rgba(18,11,25,0)');
+      ctx.fillStyle = crease;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+
+      flap();
+      ctx.strokeStyle = 'rgba(255,244,220,0.55)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    },
+  },
+];
+
 // Hanging order: rows are hero | 3 portraits | portrait+wide | wide+portrait.
 const ORDER = [
   'melting-sun',
@@ -2420,9 +2809,10 @@ const ORDER = [
   'moon-balloon', 'sky-stair',
   'night-beam', 'umbrella-rain',
   'moon-cage', 'sand-up',
+  'sea-above', 'peeled-dusk',
   'sky-fish',
 ];
-const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES];
+const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES];
 const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
 
 /* ───────── tile ───────── */
