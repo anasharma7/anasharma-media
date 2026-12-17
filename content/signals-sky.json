@@ -1,8 +1,26 @@
 [
   {
-    "text": "Fervo Energy gets $4.8B DOE loan to expand its geothermal power plant for Google",
+    "text": "Marathon Fusion wants to build a gold-spewing power plant, but first it plans to treat cancer",
     "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/16/fervo-energy-gets-4-8b-doe-loan-to-expand-its-geothermal-power-plant-for-google/",
+    "link": "https://techcrunch.com/2026/12/17/marathon-fusion-wants-to-build-a-gold-spewing-power-plant-but-first-it-plans-to-treat-cancer/",
+    "flag": "wire"
+  },
+  {
+    "text": "The long, slow boil of California’s rooftop solar market",
+    "source": "Canary Media",
+    "link": "https://www.canarymedia.com/articles/solar/long-slow-boil-california-solar",
+    "flag": "wire"
+  },
+  {
+    "text": "Volvo wants to make charging your EV at home cheaper, with cash back",
+    "source": "Electrek",
+    "link": "https://electrek.co/2026/12/17/volvo-charging-ev-at-home-cheaper-with-cash-back/",
+    "flag": "wire"
+  },
+  {
+    "text": "Crux raises $100M Series C to help finance energy for the AI buildout",
+    "source": "TechCrunch Climate",
+    "link": "https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout/",
     "flag": "wire"
   },
   {
@@ -12,15 +30,15 @@
     "flag": "wire"
   },
   {
-    "text": "BYD takes Nürburgring production EV record back from Porsche in 6:50",
+    "text": "Tesla claims zero Robotaxi injuries, but Waymo’s rules would count two",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/17/byd-denza-z-nurburgring-production-ev-record-porsche/",
+    "link": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/",
     "flag": "wire"
   },
   {
-    "text": "Cash cow? Halter’s smart collars now have it valued at $5.3B",
+    "text": "Fervo Energy gets $4.8B DOE loan to expand its geothermal power plant for Google",
     "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/15/cash-cow-halters-smart-collars-now-have-it-valued-at-5-3b/",
+    "link": "https://techcrunch.com/2026/12/16/fervo-energy-gets-4-8b-doe-loan-to-expand-its-geothermal-power-plant-for-google/",
     "flag": "wire"
   },
   {
@@ -30,27 +48,9 @@
     "flag": "wire"
   },
   {
-    "text": "Mitsubishi heat pump owners can now get paid to help the grid",
+    "text": "Yozma launches IN 11 Pro e-dirt bike + $395 exclusive savings, Bluetti 1,005Wh Elite 100 Mini power station hits new $379 low, more",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/17/mitsubishi-heat-pump-owners-can-now-get-paid-to-help-the-grid/",
-    "flag": "wire"
-  },
-  {
-    "text": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
-    "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/",
-    "flag": "wire"
-  },
-  {
-    "text": "Can small modular reactors overcome setbacks and revive nuclear power?",
-    "source": "Canary Media",
-    "link": "https://www.canarymedia.com/articles/nuclear/small-modular-reactors-nuclear-ge-vernova-hitachi-darlington-ontario",
-    "flag": "wire"
-  },
-  {
-    "text": "Candela raises another €25 million to scale its flying electric ferries around the world",
-    "source": "Electrek",
-    "link": "https://electrek.co/2026/12/17/candela-raises-another-e25-million-to-scale-its-flying-electric-ferries-around-the-world/",
+    "link": "https://electrek.co/2026/12/17/yozma-launches-in-11-pro-electric-dirt-bike/",
     "flag": "wire"
   }
 ]
