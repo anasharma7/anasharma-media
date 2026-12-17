@@ -1,26 +1,68 @@
 [
   {
-    "text": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+    "text": "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+    "link": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/",
     "flag": "wire"
   },
   {
-    "text": "Google scraps plan to force schools to allow AI summaries to use search",
+    "text": "Who’s responsible for what an AI agent does with your money? No one’s sure",
     "source": "The Verge",
-    "link": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
+    "link": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
     "flag": "wire"
   },
   {
-    "text": "The Download: The internet’s bot takeover and introducing AI @ Work",
+    "text": "The Download: AI’s year in 10 charts and China’s grip on rare earths",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
+    "link": "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/",
     "flag": "wire"
   },
   {
-    "text": "My AI Agents Are Starting to Anticipate My Needs, and I’m Scared",
+    "text": "Meet the Nigerian Creators Posting Fake Celebrity AI Gossip for Rage Clicks",
     "source": "Wired",
-    "link": "https://www.wired.com/story/my-ai-agents-are-anticipating-my-needs-help/",
+    "link": "https://www.wired.com/story/meet-the-nigerian-creators-posting-fake-celebrity-ai-gossip-for-rage-clicks/",
+    "flag": "wire"
+  },
+  {
+    "text": "Give the Gift of Independent Tech Journalism",
+    "source": "404 Media",
+    "link": "https://www.404media.co/give-the-gift-of-independent-tech-journalism/",
+    "flag": "wire"
+  },
+  {
+    "text": "Brazil Passes Crucial Law Stepping Up Digital Competition",
+    "source": "EFF",
+    "link": "https://www.eff.org/deeplinks/2026/12/brazil-passes-crucial-law-stepping-digital-competition",
+    "flag": "wire"
+  },
+  {
+    "text": "Google’s hard stance on AI search in schools just cost it $1 billion",
+    "source": "Ars Technica",
+    "link": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
+    "flag": "wire"
+  },
+  {
+    "text": "How Higgsfield built a fast-growing business around AI video",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+    "flag": "wire"
+  },
+  {
+    "text": "You can talk to Muse on Meta’s AI smart glasses now",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+    "flag": "wire"
+  },
+  {
+    "text": "These 10 charts show what changed in AI in 2026",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+    "flag": "wire"
+  },
+  {
+    "text": "These Couples Therapists Are Embracing AI to Help Resolve Relationship Conflicts",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/these-couples-therapists-are-embracing-ai-to-help-resolve-relationship-conflicts/",
     "flag": "wire"
   },
   {
@@ -45,48 +87,6 @@
     "text": "State AGs say they don’t need new laws to rein in frontier AI",
     "source": "TechCrunch",
     "link": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
-    "flag": "wire"
-  },
-  {
-    "text": "Photoshop and Lightroom will let you disable generative AI",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-    "flag": "wire"
-  },
-  {
-    "text": "Bots have taken over the internet. The data confirms it",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
-    "flag": "wire"
-  },
-  {
-    "text": "Is Your AI Employee Struggling? Try Saying ‘I Love You’",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/is-your-ai-employee-struggling-try-saying-i-love-you/",
-    "flag": "wire"
-  },
-  {
-    "text": "Impact: Apple Delays AI Always Listening Features",
-    "source": "404 Media",
-    "link": "https://www.404media.co/impact-apple-delays-ai-always-listening-features/",
-    "flag": "wire"
-  },
-  {
-    "text": "Why Did the Cop Search the Flock ALPR Data? \"Because.\"",
-    "source": "EFF",
-    "link": "https://www.eff.org/deeplinks/2026/12/why-did-cop-search-flock-alpr-data-because",
-    "flag": "wire"
-  },
-  {
-    "text": "AI vultures devour remains of bankrupt companies and feast on employee data",
-    "source": "Ars Technica",
-    "link": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
-    "flag": "wire"
-  },
-  {
-    "text": "The unfolding Jensen Huang scandal: a timeline",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
     "flag": "wire"
   }
 ]
