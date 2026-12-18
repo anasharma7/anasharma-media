@@ -6,15 +6,21 @@
     "flag": "wire"
   },
   {
-    "text": "The long, slow boil of California’s rooftop solar market",
+    "text": "Nation’s first carbon-capture gas plant sparks backlash in Illinois",
     "source": "Canary Media",
-    "link": "https://www.canarymedia.com/articles/solar/long-slow-boil-california-solar",
+    "link": "https://www.canarymedia.com/articles/carbon-capture/nations-first-carbon-capture-plant-backlash",
     "flag": "wire"
   },
   {
-    "text": "Volvo wants to make charging your EV at home cheaper, with cash back",
+    "text": "Colorado is offering up to $7,500 off a new EV – but there’s a catch",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/17/volvo-charging-ev-at-home-cheaper-with-cash-back/",
+    "link": "https://electrek.co/2026/12/17/colorado-is-offering-up-to-7500-off-a-new-ev-but-theres-a-catch/",
+    "flag": "wire"
+  },
+  {
+    "text": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
     "flag": "wire"
   },
   {
@@ -24,15 +30,15 @@
     "flag": "wire"
   },
   {
-    "text": "Could wind and solar reinvigorate this rural Indiana county?",
+    "text": "The long, slow boil of California’s rooftop solar market",
     "source": "Canary Media",
-    "link": "https://www.canarymedia.com/articles/clean-energy/wind-solar-revitalize-rural-county",
+    "link": "https://www.canarymedia.com/articles/solar/long-slow-boil-california-solar",
     "flag": "wire"
   },
   {
-    "text": "Tesla claims zero Robotaxi injuries, but Waymo’s rules would count two",
+    "text": "Which $30,000 EV offers the most value?",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/",
+    "link": "https://electrek.co/2026/12/17/30000-ev-offers-most-value/",
     "flag": "wire"
   },
   {
@@ -42,15 +48,9 @@
     "flag": "wire"
   },
   {
-    "text": "A long-fought plan to burn wood for power finally dies in Massachusetts",
+    "text": "Could wind and solar reinvigorate this rural Indiana county?",
     "source": "Canary Media",
-    "link": "https://www.canarymedia.com/articles/emissions-reduction/long-fought-plan-to-burn-wood-dies",
-    "flag": "wire"
-  },
-  {
-    "text": "Yozma launches IN 11 Pro e-dirt bike + $395 exclusive savings, Bluetti 1,005Wh Elite 100 Mini power station hits new $379 low, more",
-    "source": "Electrek",
-    "link": "https://electrek.co/2026/12/17/yozma-launches-in-11-pro-electric-dirt-bike/",
+    "link": "https://www.canarymedia.com/articles/clean-energy/wind-solar-revitalize-rural-county",
     "flag": "wire"
   }
 ]
