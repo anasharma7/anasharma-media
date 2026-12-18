@@ -3129,6 +3129,376 @@ const JAR_PIECES: Piece[] = [
   },
 ];
 
+const DRAWER_PIECES: Piece[] = [
+  {
+    id: 'sky-drawers',
+    label: 'Drawers of weather: a tall wooden chest of drawers stands alone on the dunes at dusk with its drawers pulled out, one holding a folded blue noon with a cloud, one a starry night with a crescent moon, one a small sunset, while above it a drawer-shaped piece is missing from the real sky and a single cloud drifts out of the top drawer',
+    layout: 'wide',
+    still: true,
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      holeSeed: Math.floor(r() * 1e9),
+      chestX: 0.36 + r() * 0.08,
+      pulls: [0.75 + r() * 0.25, 0.55 + r() * 0.25, 0.8 + r() * 0.2],
+      order: [0, 1, 2].sort(() => r() - 0.5),
+      dunePh: r() * 6,
+      sunX: 0.8 + r() * 0.08,
+    }),
+    draw: (ctx, w, h, _t, s) => {
+      const hz = h * 0.66;
+      duskSky(ctx, w, hz);
+      stars(ctx, w, hz * 0.45, 110, rng(s.starSeed));
+
+      // a low sun far off to the right
+      const sx = s.sunX * w;
+      const sr = h * 0.07;
+      const glow = ctx.createRadialGradient(sx, hz, sr * 0.4, sx, hz, sr * 5);
+      glow.addColorStop(0, 'rgba(255,244,220,0.45)');
+      glow.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, hz);
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.arc(sx, hz, sr, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // dunes, with long shadows thrown left
+      ridge(ctx, w, h, hz - h * 0.015, h * 0.02, 0.006, s.dunePh, DUSK.clay);
+      ctx.fillStyle = vgrad(ctx, hz, h, [[0, DUSK.clay], [0.35, DUSK.rose], [1, DUSK.violet]]);
+      ctx.fillRect(0, hz + h * 0.01, w, h);
+      ridge(ctx, w, h, h * 0.86, h * 0.018, 0.009, s.dunePh + 2, 'rgba(61,42,92,0.55)');
+
+      // the chest
+      const cw = h * 0.4;
+      const cx = s.chestX * w;
+      const foot = h * 0.84;
+      const ch = h * 0.5;
+      const top = foot - ch;
+      const depth = cw * 0.22; // the side face, lit by the sun
+
+      // shadow along the sand, away from the sun
+      ctx.fillStyle = 'rgba(18,11,25,0.4)';
+      ctx.beginPath();
+      ctx.moveTo(cx - cw / 2, foot);
+      ctx.lineTo(cx + cw / 2 + depth, foot);
+      ctx.lineTo(cx - cw * 2.4, foot + h * 0.08);
+      ctx.lineTo(cx - cw * 3.1, foot + h * 0.05);
+      ctx.closePath();
+      ctx.fill();
+
+      // a drawer-shaped gap in the real sky, as if it had been taken out
+      const gw = cw * 0.86;
+      const gh = ch / 4 - h * 0.02;
+      const gx = cx - gw / 2 + cw * 0.35;
+      const gy = h * 0.1;
+      ctx.fillStyle = DUSK.ink;
+      ctx.fillRect(gx, gy, gw, gh);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(gx, gy, gw, gh);
+      ctx.clip();
+      ctx.translate(gx, gy);
+      stars(ctx, gw, gh, 14, rng(s.holeSeed));
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,244,220,0.35)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(gx + 0.5, gy + 0.5, gw - 1, gh - 1);
+
+      // body: front and sunlit side
+      ctx.fillStyle = vgrad(ctx, top, foot, [[0, DUSK.clay], [1, DUSK.night]]);
+      ctx.fillRect(cx - cw / 2, top, cw, ch);
+      ctx.fillStyle = vgrad(ctx, top, foot, [[0, DUSK.apricot], [1, DUSK.clay]]);
+      ctx.beginPath();
+      ctx.moveTo(cx + cw / 2, top);
+      ctx.lineTo(cx + cw / 2 + depth, top - depth * 0.45);
+      ctx.lineTo(cx + cw / 2 + depth, foot - depth * 0.45);
+      ctx.lineTo(cx + cw / 2, foot);
+      ctx.closePath();
+      ctx.fill();
+      // the top
+      ctx.fillStyle = DUSK.sand;
+      ctx.beginPath();
+      ctx.moveTo(cx - cw / 2 - 3, top);
+      ctx.lineTo(cx + cw / 2 + 3, top);
+      ctx.lineTo(cx + cw / 2 + depth + 3, top - depth * 0.45);
+      ctx.lineTo(cx - cw / 2 + depth - 3, top - depth * 0.45);
+      ctx.closePath();
+      ctx.fill();
+      // little feet
+      ctx.fillStyle = DUSK.ink;
+      ctx.fillRect(cx - cw / 2 + 3, foot, cw * 0.08, h * 0.02);
+      ctx.fillRect(cx + cw / 2 - 3 - cw * 0.08, foot, cw * 0.08, h * 0.02);
+
+      // the four drawers; three are open and hold a different sky
+      const dh = ch / 4;
+      const inset = cw * 0.06;
+      const skyFill = (kind: number, x: number, y: number, ww: number, hh: number) => {
+        if (kind === 0) {
+          ctx.fillStyle = vgrad(ctx, y, y + hh, [[0, DUSK.sky], [1, DUSK.moon]]);
+          ctx.fillRect(x, y, ww, hh);
+          cloud(ctx, x + ww * 0.55, y + hh * 0.55, hh * 0.32, DUSK.moon, 0.95);
+        } else if (kind === 1) {
+          ctx.fillStyle = vgrad(ctx, y, y + hh, [[0, DUSK.ink], [1, DUSK.violet]]);
+          ctx.fillRect(x, y, ww, hh);
+          ctx.save();
+          ctx.translate(x, y);
+          stars(ctx, ww, hh, 18, rng(s.starSeed + 7));
+          ctx.restore();
+          const mr = hh * 0.28;
+          ctx.fillStyle = DUSK.moon;
+          ctx.beginPath();
+          ctx.arc(x + ww * 0.3, y + hh * 0.5, mr, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = DUSK.ink;
+          ctx.beginPath();
+          ctx.arc(x + ww * 0.3 + mr * 0.45, y + hh * 0.42, mr * 0.88, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = vgrad(ctx, y, y + hh, [[0, DUSK.violet], [0.5, DUSK.rose], [1, DUSK.apricot]]);
+          ctx.fillRect(x, y, ww, hh);
+          ctx.fillStyle = DUSK.moon;
+          ctx.beginPath();
+          ctx.arc(x + ww * 0.62, y + hh, hh * 0.38, Math.PI, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+
+      // bottom to top, so each pulled drawer hangs over the one beneath it
+      for (let i = 3; i >= 0; i--) {
+        const dy = top + i * dh;
+        const open = i === 3 ? 0 : s.pulls[i];
+        const fx = cx - cw / 2 + inset;
+        const fw = cw - inset * 2;
+        const fy = dy + dh * 0.12;
+        const fh = dh * 0.76;
+        // empty socket behind the drawer
+        ctx.fillStyle = DUSK.ink;
+        ctx.fillRect(fx, fy, fw, fh);
+        if (open > 0) {
+          // pulled toward us: the drawer drops a little and shows its open top
+          // a slim front, so each slice of sky stays in view above the next drawer
+          const ffh = dh * 0.55;
+          const oy = dh * 0.42 * open;
+          const ox = -oy * 0.3;
+          const pull = oy;
+          const ix = fx + ox + inset * 0.4;
+          const iw = fw - inset * 0.8;
+          // the interior, seen from above, is a slice of sky
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(fx + inset * 0.4, fy + 2);
+          ctx.lineTo(fx + fw - inset * 0.4, fy + 2);
+          ctx.lineTo(ix + iw, fy + oy);
+          ctx.lineTo(ix, fy + oy);
+          ctx.closePath();
+          ctx.clip();
+          skyFill(s.order[i], ix - pull, fy, iw + pull * 2, oy + 2);
+          ctx.restore();
+          // drawer sides
+          ctx.fillStyle = DUSK.clay;
+          ctx.beginPath();
+          ctx.moveTo(fx + fw - inset * 0.4, fy + 2);
+          ctx.lineTo(fx + fw, fy + 2);
+          ctx.lineTo(fx + fw + ox, fy + oy);
+          ctx.lineTo(ix + iw, fy + oy);
+          ctx.closePath();
+          ctx.fill();
+          // drawer front
+          ctx.fillStyle = vgrad(ctx, fy + oy, fy + oy + ffh, [[0, DUSK.sand], [1, DUSK.clay]]);
+          ctx.fillRect(fx + ox, fy + oy, fw, ffh);
+          ctx.strokeStyle = 'rgba(18,11,25,0.5)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(fx + ox + 0.5, fy + oy + 0.5, fw - 1, ffh - 1);
+          ctx.fillStyle = DUSK.ink;
+          ctx.beginPath();
+          ctx.arc(fx + ox + fw / 2, fy + oy + ffh / 2, Math.max(2, fh * 0.09), 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = vgrad(ctx, fy, fy + fh, [[0, DUSK.clay], [1, DUSK.night]]);
+          ctx.fillRect(fx, fy, fw, fh);
+          ctx.strokeStyle = 'rgba(233,216,180,0.35)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(fx + 0.5, fy + 0.5, fw - 1, fh - 1);
+          ctx.fillStyle = DUSK.sand;
+          ctx.beginPath();
+          ctx.arc(fx + fw / 2, fy + fh / 2, Math.max(2, fh * 0.09), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // one cloud has slipped out of the top drawer and drifts toward the gap
+      cloud(ctx, cx + cw * 0.55, top - h * 0.12, h * 0.045, DUSK.moon, 0.9);
+      cloud(ctx, cx + cw * 0.95, top - h * 0.27, h * 0.03, DUSK.sand, 0.7);
+    },
+  },
+  {
+    id: 'star-glass',
+    label: 'Star glass: a tall hourglass stands on the night dunes, its upper bulb holding a draining night sky full of stars and a crescent moon, the stars trickling one by one through the narrow neck and warming into a heap of glowing sunset sand in the lower bulb',
+    layout: 'portrait',
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      innerSeed: Math.floor(r() * 1e9),
+      moonX: r() < 0.5 ? -0.38 : 0.38,
+      dunePh: r() * 6,
+      grains: Array.from({ length: 22 }, () => [r(), r()]),
+      embers: Array.from({ length: 14 }, () => [r(), r(), r() * 6]),
+    }),
+    draw: (ctx, w, h, t, s) => {
+      const hz = h * 0.74;
+      ctx.fillStyle = vgrad(ctx, 0, hz, [[0, DUSK.ink], [0.65, DUSK.night], [1, DUSK.violet]]);
+      ctx.fillRect(0, 0, w, hz);
+      stars(ctx, w, hz, 120, rng(s.starSeed));
+      ridge(ctx, w, h, hz - h * 0.01, h * 0.02, 0.014, s.dunePh, DUSK.night);
+      ctx.fillStyle = vgrad(ctx, hz, h, [[0, DUSK.night], [1, DUSK.ink]]);
+      ctx.fillRect(0, hz + h * 0.012, w, h);
+
+      const cx = w * 0.5;
+      const capW = w * 0.56;
+      const capH = h * 0.03;
+      const y0 = h * 0.12; // inner top of the glass
+      const y1 = h * 0.82; // inner bottom
+      const yn = (y0 + y1) / 2;
+      const bw = w * 0.22; // bulb half-width
+      const nw = w * 0.012; // neck half-width
+
+      // warm light from the lower bulb on the sand
+      const pool = ctx.createRadialGradient(cx, y1 + capH, 0, cx, y1 + capH, w * 0.5);
+      pool.addColorStop(0, 'rgba(242,166,90,0.38)');
+      pool.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = pool;
+      ctx.fillRect(0, hz, w, h - hz);
+
+      const glass = () => {
+        const q = (yn - y0) * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - bw * 0.8, y0);
+        ctx.bezierCurveTo(cx - bw * 1.15, y0 + q * 0.6, cx - bw * 1.05, yn - q * 0.9, cx - nw, yn);
+        ctx.bezierCurveTo(cx - bw * 1.05, yn + q * 0.9, cx - bw * 1.15, y1 - q * 0.6, cx - bw * 0.8, y1);
+        ctx.lineTo(cx + bw * 0.8, y1);
+        ctx.bezierCurveTo(cx + bw * 1.15, y1 - q * 0.6, cx + bw * 1.05, yn + q * 0.9, cx + nw, yn);
+        ctx.bezierCurveTo(cx + bw * 1.05, yn - q * 0.9, cx + bw * 1.15, y0 + q * 0.6, cx + bw * 0.8, y0);
+        ctx.closePath();
+      };
+
+      ctx.save();
+      glass();
+      ctx.clip();
+      // empty glass, faintly tinted
+      ctx.fillStyle = 'rgba(61,42,92,0.35)';
+      ctx.fillRect(cx - bw * 1.2, y0, bw * 2.4, y1 - y0);
+
+      // upper bulb: what is left of the night, sinking toward the neck
+      const level = y0 + (yn - y0) * 0.36;
+      ctx.beginPath();
+      ctx.moveTo(cx - bw * 1.2, level);
+      ctx.quadraticCurveTo(cx, level + (yn - level) * 0.55, cx + bw * 1.2, level);
+      ctx.lineTo(cx + bw * 1.2, yn);
+      ctx.lineTo(cx - bw * 1.2, yn);
+      ctx.closePath();
+      ctx.fillStyle = vgrad(ctx, level, yn, [[0, DUSK.violet], [1, DUSK.ink]]);
+      ctx.fill();
+      ctx.save();
+      ctx.clip();
+      ctx.translate(cx - bw * 1.2, level);
+      stars(ctx, bw * 2.4, yn - level, 40, rng(s.innerSeed));
+      ctx.restore();
+      const mx = cx + s.moonX * bw;
+      const my = level + (yn - level) * 0.3;
+      const mr = bw * 0.14;
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.arc(mx, my, mr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = DUSK.night;
+      ctx.beginPath();
+      ctx.arc(mx + mr * 0.45, my - mr * 0.25, mr * 0.88, 0, Math.PI * 2);
+      ctx.fill();
+
+      // lower bulb: the night has become a sunset heap
+      const peak = y1 - (y1 - yn) * 0.5;
+      ctx.fillStyle = vgrad(ctx, yn, y1, [[0, 'rgba(217,108,117,0)'], [1, 'rgba(217,108,117,0.35)']]);
+      ctx.fillRect(cx - bw * 1.2, yn, bw * 2.4, y1 - yn);
+      ctx.beginPath();
+      ctx.moveTo(cx - bw * 1.2, y1);
+      ctx.lineTo(cx - bw * 1.2, y1 - (y1 - yn) * 0.12);
+      ctx.quadraticCurveTo(cx - bw * 0.35, peak + (y1 - peak) * 0.25, cx, peak);
+      ctx.quadraticCurveTo(cx + bw * 0.35, peak + (y1 - peak) * 0.25, cx + bw * 1.2, y1 - (y1 - yn) * 0.12);
+      ctx.lineTo(cx + bw * 1.2, y1);
+      ctx.closePath();
+      ctx.fillStyle = vgrad(ctx, peak, y1, [[0, DUSK.apricot], [0.45, DUSK.rose], [1, DUSK.clay]]);
+      ctx.fill();
+      // stars still glinting inside the heap
+      for (const [ex, ey, ph] of s.embers) {
+        const yy = peak + (y1 - peak) * (0.25 + ey * 0.7);
+        const spread = bw * (0.2 + ((yy - peak) / (y1 - peak)) * 0.85);
+        ctx.globalAlpha = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.4 + ph));
+        ctx.fillStyle = DUSK.moon;
+        ctx.fillRect(cx + (ex - 0.5) * 2 * spread, yy, 2, 2);
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // the trickle: stars falling through the neck, warming as they fall
+      const fall = peak - yn;
+      for (let i = 0; i < s.grains.length; i++) {
+        const [jx, off] = s.grains[i];
+        const k = (t * 0.22 + off) % 1;
+        const y = yn + k * k * fall;
+        const x = cx + (jx - 0.5) * nw * 1.6;
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = k < 0.45 ? DUSK.moon : k < 0.8 ? DUSK.sand : DUSK.apricot;
+        ctx.fillRect(x - 1, y - 1, 2, 2);
+      }
+      // a little splash of light where they land
+      const splash = ctx.createRadialGradient(cx, peak, 0, cx, peak, bw * 0.3);
+      splash.addColorStop(0, `rgba(255,244,220,${0.35 + 0.1 * Math.sin(t * 3)})`);
+      splash.addColorStop(1, 'rgba(255,244,220,0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = splash;
+      ctx.fillRect(cx - bw * 0.3, peak - bw * 0.3, bw * 0.6, bw * 0.6);
+
+      // the glass outline, sheen and halo
+      ctx.save();
+      ctx.shadowColor = 'rgba(242,166,90,0.45)';
+      ctx.shadowBlur = w * 0.06;
+      glass();
+      ctx.strokeStyle = 'rgba(255,244,220,0.55)';
+      ctx.lineWidth = Math.max(1.5, w * 0.005);
+      ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,244,220,0.55)';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = Math.max(2, w * 0.007);
+      ctx.beginPath();
+      ctx.moveTo(cx - bw * 0.72, y0 + (yn - y0) * 0.18);
+      ctx.quadraticCurveTo(cx - bw * 0.92, y0 + (yn - y0) * 0.45, cx - bw * 0.55, y0 + (yn - y0) * 0.75);
+      ctx.moveTo(cx - bw * 0.62, yn + (y1 - yn) * 0.3);
+      ctx.quadraticCurveTo(cx - bw * 0.9, yn + (y1 - yn) * 0.5, cx - bw * 0.8, yn + (y1 - yn) * 0.7);
+      ctx.stroke();
+      ctx.lineCap = 'butt';
+
+      // the wooden frame: two caps and three slim posts
+      const post = (x: number, shade: string) => {
+        ctx.fillStyle = shade;
+        ctx.fillRect(x - w * 0.009, y0 - 1, w * 0.018, y1 - y0 + 2);
+      };
+      post(cx - capW / 2 + w * 0.025, DUSK.clay);
+      post(cx + capW / 2 - w * 0.025, DUSK.violet);
+      for (const [yy, up] of [[y0 - capH, true], [y1, false]] as const) {
+        ctx.fillStyle = vgrad(ctx, yy, yy + capH, up ? [[0, DUSK.sand], [1, DUSK.clay]] : [[0, DUSK.clay], [1, DUSK.night]]);
+        ctx.fillRect(cx - capW / 2, yy, capW, capH);
+        ctx.fillStyle = 'rgba(18,11,25,0.45)';
+        ctx.fillRect(cx - capW / 2, up ? yy + capH - 2 : yy, capW, 2);
+      }
+      // its shadow on the dune
+      ctx.fillStyle = 'rgba(18,11,25,0.5)';
+      ctx.beginPath();
+      ctx.ellipse(cx + w * 0.05, y1 + capH + h * 0.012, capW * 0.75, h * 0.012, 0, 0, Math.PI * 2);
+      ctx.fill();
+    },
+  },
+];
+
 // Hanging order: rows are hero | 3 portraits | portrait+wide | wide+portrait.
 const ORDER = [
   'melting-sun',
@@ -3144,9 +3514,10 @@ const ORDER = [
   'moon-cage', 'sand-up',
   'sea-above', 'peeled-dusk',
   'bottled-dusk', 'window-flock',
+  'sky-drawers', 'star-glass',
   'sky-fish',
 ];
-const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES];
+const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES];
 const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
 
 /* ───────── tile ───────── */
