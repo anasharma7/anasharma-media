@@ -1,14 +1,14 @@
 [
   {
-    "text": "OpenAI adds live video chat to ChatGPT",
+    "text": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+    "link": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
     "flag": "wire"
   },
   {
-    "text": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+    "text": "ChatGPT’s Skydive voice control is now on Windows",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
     "flag": "wire"
   },
   {
@@ -24,33 +24,33 @@
     "flag": "wire"
   },
   {
-    "text": "South Carolina County Bypasses Moratorium, Approves 3 New Data Centers",
+    "text": "Behind the Blog: Internet Road Rage",
     "source": "404 Media",
-    "link": "https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/",
+    "link": "https://www.404media.co/behind-the-blog-internet-road-rage/",
     "flag": "wire"
   },
   {
-    "text": "Google, Don’t Stop with Schools. Give Everyone a Choice Over AI in Search.",
+    "text": "The Copyright Office Belongs in a Library, Not in the President’s Hands",
     "source": "EFF",
-    "link": "https://www.eff.org/deeplinks/2026/12/google-dont-stop-schools-give-everyone-choice-over-ai-search",
+    "link": "https://www.eff.org/deeplinks/2026/12/copyright-office-belongs-library-not-presidents-hands",
     "flag": "wire"
   },
   {
-    "text": "TikTok fined $2 billion—largest yet under strict EU tech law",
+    "text": "Dozens of ICE critics may be unmasked as judge declines to block data demands",
     "source": "Ars Technica",
-    "link": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
+    "link": "https://arstechnica.com/tech-policy/2026/12/dozens-of-ice-critics-may-be-unmasked-as-judge-declines-to-block-data-demands/",
     "flag": "wire"
   },
   {
-    "text": "Thinking Machines launches its real-time AI model in limited preview",
+    "text": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+    "link": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
     "flag": "wire"
   },
   {
-    "text": "Congress found a guy they’re madder at than Jensen Huang",
+    "text": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
     "source": "The Verge",
-    "link": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
+    "link": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
     "flag": "wire"
   },
   {
@@ -66,9 +66,9 @@
     "flag": "wire"
   },
   {
-    "text": "Family Claims Their Relatives Blew $6 Million on Fake AI Sexbot Empire",
+    "text": "South Carolina County Bypasses Moratorium, Approves 3 New Data Centers",
     "source": "404 Media",
-    "link": "https://www.404media.co/family-claims-their-relatives-blew-6-million-on-fake-ai-sexbot-empire/",
+    "link": "https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/",
     "flag": "wire"
   },
   {
@@ -78,15 +78,15 @@
     "flag": "wire"
   },
   {
-    "text": "China says Donald Trump and Xi Jinping agreed to \"cooperate\" on chips",
+    "text": "TikTok fined $2 billion—largest yet under strict EU tech law",
     "source": "Ars Technica",
-    "link": "https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/",
+    "link": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
     "flag": "wire"
   },
   {
-    "text": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+    "text": "Thinking Machines launches its real-time AI model in limited preview",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+    "link": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
     "flag": "wire"
   }
 ]
