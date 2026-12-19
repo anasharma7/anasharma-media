@@ -57,7 +57,12 @@ Repo **Settings → Actions → General → Workflow permissions** must be set t
 
 ## Mixmedia Studio art (Dusk Atlas)
 
-`/studio` is visual-only. Canvas pieces live in `components/studio/VisualGallery.tsx` and share the palette in `components/studio/dusk.ts`.
+`/studio` is visual-only. Canvas pieces live in `components/studio/VisualGallery.tsx` and share the palette in `components/studio/dusk.ts`. To add a piece, add it there and put its id in `ORDER`; nothing else needs touching.
+
+- `components/studio/stage.ts` paints the pieces: one shared animation clock, tiles breathe at 30fps only while on screen, first paints wait for idle time, one shared grain tile.
+- `components/studio/StudioWorld.tsx` is the gallery: click a piece to step inside it (full screen, arrows walk to the next one, press and drag to scatter sparks, ↻ re-dreams, ⤓ keeps a print). `/studio/#piece-id` opens straight into a piece.
+- `components/studio/hang.ts` is "hang your own": a visitor drops in a picture, it is re-coloured into the dusk palette in their browser and kept in their localStorage. Nothing is uploaded anywhere.
+- Image pieces take `src` (full print, loaded only when stepped into) and `tile` (light copy for the grid).
 
 Some stills are coded in Python. To re-render them into `public/studio/`:
 
@@ -66,3 +71,5 @@ pip install -r scripts/art/requirements.txt
 python3 scripts/art/dusk_atlas.py            # fixed seeds
 python3 scripts/art/dusk_atlas.py --seed 7   # re-dream with a new seed
 ```
+
+Each still is written twice: `name.jpg` (full print) and `name-tile.jpg` (light grid copy).

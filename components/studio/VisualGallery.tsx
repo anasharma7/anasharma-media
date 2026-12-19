@@ -1,26 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import { DUSK, rng, Rand } from './dusk';
+import type { Piece } from './stage';
+import StudioWorld from './StudioWorld';
 
 // Mixmedia Studio · "Dusk Atlas"
 // A surrealist series: impossible horizons at the hour between day and night.
 // Visual only. Some pieces are stills, some breathe. Click any piece to
-// re-dream it with a new seed. Labels live in aria-label only.
-
-type Pointer = { x: number; y: number; active: boolean };
-type Piece = {
-  id: string;
-  label: string;
-  layout: 'hero' | 'portrait' | 'wide';
-  /** Still pieces render once (and again on cursor move if interactive). */
-  still?: boolean;
-  interactive?: boolean;
-  /** Python-rendered stills (scripts/art/dusk_atlas.py) are plain images. */
-  src?: string;
-  setup?: (w: number, h: number, r: Rand) => any;
-  draw?: (ctx: CanvasRenderingContext2D, w: number, h: number, t: number, s: any, p: Pointer) => void;
-};
+// step inside it (StudioWorld.tsx); the runtime that paints them lives in
+// stage.ts. This file is only the pieces and their hanging order.
+// Labels live in aria-label only.
 
 /* ───────── shared painting helpers ───────── */
 
@@ -920,18 +909,21 @@ const NEW_PIECES: Piece[] = [
     label: 'Dream topography, coded in Python: a contour map of a landscape that only exists while you sleep',
     layout: 'portrait',
     src: '/studio/dream-topography.jpg',
+    tile: '/studio/dream-topography-tile.jpg',
   },
   {
     id: 'py-attractor',
     label: 'Attractor print, coded in Python: twenty million steps of a chaotic map exposed like a long photograph',
     layout: 'portrait',
     src: '/studio/attractor-print.jpg',
+    tile: '/studio/attractor-print-tile.jpg',
   },
   {
     id: 'py-halftone',
     label: 'Halftone horizon, coded in Python: a dusk seascape printed as a field of dots',
     layout: 'hero',
     src: '/studio/halftone-horizon.jpg',
+    tile: '/studio/halftone-horizon-tile.jpg',
   },
 ];
 
@@ -3914,186 +3906,6 @@ const ORDER = [
 const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES, ...TRAIN_PIECES];
 const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
 
-/* ───────── tile ───────── */
-
-function makeGrain(w: number, h: number) {
-  const c = document.createElement('canvas');
-  c.width = Math.max(1, Math.floor(w));
-  c.height = Math.max(1, Math.floor(h));
-  const g = c.getContext('2d');
-  if (!g) return c;
-  const img = g.createImageData(c.width, c.height);
-  for (let i = 0; i < img.data.length; i += 4) {
-    const v = Math.random() * 255;
-    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-    img.data[i + 3] = 18;
-  }
-  g.putImageData(img, 0, 0);
-  return c;
-}
-
-// Cursor tilt: every frame leans toward the pointer like a print on a wire.
-function useTilt() {
-  const ref = useRef<HTMLButtonElement>(null);
-  const onPointerMove = (e: React.PointerEvent) => {
-    const el = ref.current;
-    if (!el || e.pointerType === 'touch') return;
-    const r = el.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width - 0.5;
-    const ny = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty('--rx', `${(-ny * 6).toFixed(2)}deg`);
-    el.style.setProperty('--ry', `${(nx * 8).toFixed(2)}deg`);
-    el.style.setProperty('--mx', `${((nx + 0.5) * 100).toFixed(1)}%`);
-    el.style.setProperty('--my', `${((ny + 0.5) * 100).toFixed(1)}%`);
-  };
-  const onPointerLeave = () => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.setProperty('--rx', '0deg');
-    el.style.setProperty('--ry', '0deg');
-  };
-  return { ref, onPointerMove, onPointerLeave };
-}
-
-function ImageTile({ piece }: { piece: Piece }) {
-  const tilt = useTilt();
-  return (
-    <button type="button" className="vg-tile vg-tile-image" aria-label={piece.label} {...tilt}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={piece.src} alt="" loading="lazy" decoding="async" />
-    </button>
-  );
-}
-
-function CanvasTile({ piece }: { piece: Piece }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
-  const tilt = useTilt();
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !piece.draw || !piece.setup) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const draw = piece.draw;
-    const setup = piece.setup;
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let w = 0;
-    let h = 0;
-    let state: any;
-    let grain: HTMLCanvasElement | null = null;
-    const pointer: Pointer = { x: 0, y: 0, active: false };
-    let visible = false;
-    let raf = 0;
-    let pending = 0;
-    let t = 0;
-
-    function paint() {
-      if (!ctx || w === 0 || h === 0) return;
-      ctx.save();
-      draw(ctx, w, h, t, state, pointer);
-      ctx.restore();
-      if (grain) {
-        ctx.globalCompositeOperation = 'overlay';
-        ctx.drawImage(grain, 0, 0, w, h);
-        ctx.globalCompositeOperation = 'source-over';
-      }
-    }
-
-    function size() {
-      if (!canvas || !ctx) return;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === w && rect.height === h) return;
-      w = rect.width;
-      h = rect.height;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      state = setup(w, h, rng(seed));
-      grain = makeGrain(w, h);
-      paint();
-    }
-
-    function frame() {
-      t += 0.016;
-      paint();
-      if (visible) raf = requestAnimationFrame(frame);
-    }
-
-    const animated = !piece.still && !reduceMotion;
-    const io = new IntersectionObserver(([entry]) => {
-      const was = visible;
-      visible = entry.isIntersecting;
-      if (animated && visible && !was) {
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(frame);
-      }
-    });
-    io.observe(canvas);
-
-    const ro = new ResizeObserver(() => size());
-    ro.observe(canvas);
-    size();
-
-    // Interactive stills repaint once per frame while the cursor moves.
-    const repaintStill = () => {
-      if (!piece.still || !piece.interactive || pending) return;
-      pending = requestAnimationFrame(() => {
-        pending = 0;
-        paint();
-      });
-    };
-    const onMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.active = true;
-      repaintStill();
-    };
-    const onLeave = () => {
-      pointer.active = false;
-      repaintStill();
-    };
-    canvas.addEventListener('pointermove', onMove);
-    canvas.addEventListener('pointerleave', onLeave);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      cancelAnimationFrame(pending);
-      io.disconnect();
-      ro.disconnect();
-      canvas.removeEventListener('pointermove', onMove);
-      canvas.removeEventListener('pointerleave', onLeave);
-    };
-  }, [piece, seed]);
-
-  return (
-    <button
-      type="button"
-      className="vg-tile"
-      aria-label={`${piece.label}. Activate to re-dream it.`}
-      onClick={() => setSeed(Math.floor(Math.random() * 1e9))}
-      {...tilt}
-    >
-      <canvas ref={canvasRef} aria-hidden="true" />
-    </button>
-  );
-}
-
-function Tile({ piece }: { piece: Piece }) {
-  return piece.src ? <ImageTile piece={piece} /> : <CanvasTile piece={piece} />;
-}
-
 export default function VisualGallery() {
-  return (
-    <ul className="vg-grid">
-      {GALLERY.map((p) => (
-        <li key={p.id} className={`vg-cell vg-${p.layout}`}>
-          <Tile piece={p} />
-        </li>
-      ))}
-    </ul>
-  );
+  return <StudioWorld pieces={GALLERY} />;
 }
