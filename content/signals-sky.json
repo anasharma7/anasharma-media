@@ -12,9 +12,9 @@
     "flag": "wire"
   },
   {
-    "text": "EVs could cost $2,900 less than gas cars – without tax credits",
+    "text": "I turned a shipping container into an off-grid solar-powered shed. Here’s how easy it was",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/18/evs-could-cost-2900-less-than-gas-cars-without-tax-credits/",
+    "link": "https://electrek.co/2026/12/19/i-turned-a-shipping-container-into-an-off-grid-solar-powered-shed-heres-how-easy-it-was/",
     "flag": "wire"
   },
   {
@@ -30,6 +30,12 @@
     "flag": "wire"
   },
   {
+    "text": "Trump aims to cement lax methane rules for oil and gas",
+    "source": "Ars Technica",
+    "link": "https://arstechnica.com/tech-policy/2026/12/trump-aims-to-cement-lax-methane-rules-for-oil-and-gas/",
+    "flag": "wire"
+  },
+  {
     "text": "Crux raises $100M Series C to help finance energy for the AI buildout",
     "source": "TechCrunch Climate",
     "link": "https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout/",
@@ -42,15 +48,9 @@
     "flag": "wire"
   },
   {
-    "text": "Santa gets a new Benz, big trucks get funded, and HD charging with Greenlane",
+    "text": "EVs could cost $2,900 less than gas cars – without tax credits",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/18/santa-gets-a-new-benz-big-trucks-get-funded-and-hd-charging-with-greenlane/",
-    "flag": "wire"
-  },
-  {
-    "text": "Fervo Energy gets $4.8B DOE loan to expand its geothermal power plant for Google",
-    "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/16/fervo-energy-gets-4-8b-doe-loan-to-expand-its-geothermal-power-plant-for-google/",
+    "link": "https://electrek.co/2026/12/18/evs-could-cost-2900-less-than-gas-cars-without-tax-credits/",
     "flag": "wire"
   }
 ]
