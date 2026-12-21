@@ -6,27 +6,21 @@
     "flag": "wire"
   },
   {
-    "text": "It’s hard to decarbonize factories. These states have blueprints.",
+    "text": "New York plug-in solar bill blocked by last-minute veto",
     "source": "Canary Media",
-    "link": "https://www.canarymedia.com/articles/clean-energy-manufacturing/decarbonize-factories-states-blueprints",
+    "link": "https://www.canarymedia.com/articles/balcony-solar/new-york-plug-in-solar-bill-last-minute-veto",
     "flag": "wire"
   },
   {
-    "text": "EV sales are SURGING in Canada, up nearly 50% through Q3",
+    "text": "The 2027 Chevy Silverado EV starts at $65,000, unless you want 300+ miles of range",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/20/ev-sales-are-surging-in-canada-up-nearly-50-through-q3/",
+    "link": "https://electrek.co/2026/12/21/the-chevy-silverado-ev-starts-at-65k-but-300-miles-costs-more/",
     "flag": "wire"
   },
   {
-    "text": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
-    "flag": "wire"
-  },
-  {
-    "text": "The shocking methane math of the data center boom",
+    "text": "The Download: AI’s hidden methane problem and our hunt for young innovators",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
+    "link": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
     "flag": "wire"
   },
   {
@@ -42,15 +36,21 @@
     "flag": "wire"
   },
   {
-    "text": "Could Virginia make data centers pay for their carbon pollution?",
+    "text": "It’s hard to decarbonize factories. These states have blueprints.",
     "source": "Canary Media",
-    "link": "https://www.canarymedia.com/articles/data-centers/virginia-rggi-data-centers-carbon-allowances",
+    "link": "https://www.canarymedia.com/articles/clean-energy-manufacturing/decarbonize-factories-states-blueprints",
     "flag": "wire"
   },
   {
-    "text": "Survey Sunday: what are YOU hoping to unwrap this holiday season?",
+    "text": "Denmark is the second country where *nobody* buys gas cars anymore",
     "source": "Electrek",
-    "link": "https://electrek.co/2026/12/20/survey-sunday-what-are-you-hoping-to-unwrap-this-holiday-season/",
+    "link": "https://electrek.co/2026/12/21/denmark-is-the-second-country-where-nobody-is-buying-gas-cars-anymore/",
+    "flag": "wire"
+  },
+  {
+    "text": "The shocking methane math of the data center boom",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
     "flag": "wire"
   }
 ]
