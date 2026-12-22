@@ -1,8 +1,50 @@
 [
   {
-    "text": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+    "text": "Are we in the middle of the next crypto war?",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+    "link": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+    "flag": "wire"
+  },
+  {
+    "text": "Google admits AI search is making ‘far fewer people’ visit websites",
+    "source": "The Verge",
+    "link": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+    "flag": "wire"
+  },
+  {
+    "text": "The Download: The year’s worst tech and biology’s AI reckoning",
+    "source": "MIT Technology Review",
+    "link": "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/",
+    "flag": "wire"
+  },
+  {
+    "text": "Audiences Don’t Want AI. Hollywood Should Listen to Them",
+    "source": "Wired",
+    "link": "https://www.wired.com/story/expired-tired-wired-hollywood-ai/",
+    "flag": "wire"
+  },
+  {
+    "text": "Stop Talking to Me With AI",
+    "source": "404 Media",
+    "link": "https://www.404media.co/stop-talking-to-me-with-ai/",
+    "flag": "wire"
+  },
+  {
+    "text": "The Copyright Office Belongs in a Library, Not in the President’s Hands",
+    "source": "EFF",
+    "link": "https://www.eff.org/deeplinks/2026/12/copyright-office-belongs-library-not-presidents-hands",
+    "flag": "wire"
+  },
+  {
+    "text": "\"Pervert glasses\" are just the start of the wearable surveillance nightmare",
+    "source": "Ars Technica",
+    "link": "https://arstechnica.com/tech-policy/2026/12/pervert-glasses-are-just-the-start-of-the-wearable-surveillance-nightmare/",
+    "flag": "wire"
+  },
+  {
+    "text": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+    "source": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
     "flag": "wire"
   },
   {
@@ -12,9 +54,9 @@
     "flag": "wire"
   },
   {
-    "text": "Why biologists sense an AI reckoning ahead",
+    "text": "AI in science: 5 existential questions, answered",
     "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+    "link": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
     "flag": "wire"
   },
   {
@@ -30,9 +72,9 @@
     "flag": "wire"
   },
   {
-    "text": "The Copyright Office Belongs in a Library, Not in the President’s Hands",
+    "text": "Brazil Passes Crucial Law Stepping Up Digital Competition",
     "source": "EFF",
-    "link": "https://www.eff.org/deeplinks/2026/12/copyright-office-belongs-library-not-presidents-hands",
+    "link": "https://www.eff.org/deeplinks/2026/12/brazil-passes-crucial-law-stepping-digital-competition",
     "flag": "wire"
   },
   {
@@ -42,51 +84,9 @@
     "flag": "wire"
   },
   {
-    "text": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+    "text": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
-    "flag": "wire"
-  },
-  {
-    "text": "Anthropic debuts new models with controversial restrictions on AI research",
-    "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-    "flag": "wire"
-  },
-  {
-    "text": "The six worst technologies of 2026",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
-    "flag": "wire"
-  },
-  {
-    "text": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
-    "source": "Wired",
-    "link": "https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers/",
-    "flag": "wire"
-  },
-  {
-    "text": "Behind the Blog: Internet Road Rage",
-    "source": "404 Media",
-    "link": "https://www.404media.co/behind-the-blog-internet-road-rage/",
-    "flag": "wire"
-  },
-  {
-    "text": "Google, Don’t Stop with Schools. Give Everyone a Choice Over AI in Search.",
-    "source": "EFF",
-    "link": "https://www.eff.org/deeplinks/2026/12/google-dont-stop-schools-give-everyone-choice-over-ai-search",
-    "flag": "wire"
-  },
-  {
-    "text": "“The answer is no”: What comes next after Americans voted against data centers?",
-    "source": "Ars Technica",
-    "link": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
-    "flag": "wire"
-  },
-  {
-    "text": "Earendil releases Pi Roam, an open source agentic operating system",
-    "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+    "link": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
     "flag": "wire"
   }
 ]
