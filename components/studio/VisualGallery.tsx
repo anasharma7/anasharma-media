@@ -4845,6 +4845,532 @@ const POUR_PIECES: Piece[] = [
   },
 ];
 
+// Trace a smooth open curve through a list of points (Catmull-Rom as beziers).
+// Assumes the path is already at pts[0].
+function smoothThrough(ctx: CanvasRenderingContext2D, pts: number[][]) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[Math.max(0, i - 1)];
+    const b = pts[i];
+    const c = pts[i + 1];
+    const d = pts[Math.min(pts.length - 1, i + 2)];
+    ctx.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
+  }
+}
+
+// A sleeping face in profile, looking straight up: [x, height], in canvas widths.
+const SLEEPER_FACE = [
+  [0.035, -0.06], [0.04, 0.02], [0.062, 0.082], [0.1, 0.128], [0.145, 0.152], [0.185, 0.16], [0.212, 0.158],
+  [0.23, 0.143], [0.247, 0.158], [0.27, 0.193], [0.279, 0.194], [0.285, 0.184], [0.287, 0.16], [0.298, 0.167],
+  [0.306, 0.163], [0.31, 0.152], [0.319, 0.157], [0.327, 0.15], [0.333, 0.136], [0.347, 0.146], [0.362, 0.141],
+  [0.374, 0.118], [0.382, 0.088], [0.404, 0.066], [0.44, 0.058],
+];
+
+const SLEEPER_PIECES: Piece[] = [
+  {
+    id: 'sleeping-range',
+    label: 'The sleeping range: a mountain range at dusk is a giant asleep on their back, a forest for hair and a cloud for a pillow, the sun setting in the hollow of their throat, their quilt a patchwork of fields that rises and falls with each breath while a tiny lit house rides up and down on their chest and every sigh leaves their lips as a cloud',
+    layout: 'wide',
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      treeSeed: Math.floor(r() * 1e9),
+      phase: r() * 6,
+      houseX: 0.555 + r() * 0.05,
+      far: [r() * 6, r() * 6],
+      patches: Array.from({ length: 16 * 6 }, () => [r(), r()]),
+      puffs: Array.from({ length: 5 }, () => [r(), r()]),
+    }),
+    draw: (ctx, w, h, t, s) => {
+      const m = Math.min(w, h);
+      const base = h * 0.68;
+      const breath = Math.sin(t * 0.8 + s.phase);
+      ctx.fillStyle = vgrad(ctx, 0, base, [[0, DUSK.night], [0.32, DUSK.violet], [0.66, DUSK.rose], [0.92, DUSK.apricot], [1, DUSK.sand]]);
+      ctx.fillRect(0, 0, w, h);
+      stars(ctx, w, h * 0.3, 90, rng(s.starSeed));
+
+      // the sun, resting in the hollow of the throat
+      const sx = w * 0.425;
+      const sy = base - w * 0.085;
+      const sr = w * 0.052;
+      const halo = ctx.createRadialGradient(sx, sy, sr * 0.5, sx, sy, w * 0.34);
+      halo.addColorStop(0, 'rgba(255,244,220,0.6)');
+      halo.addColorStop(0.35, 'rgba(242,166,90,0.28)');
+      halo.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = vgrad(ctx, sy - sr, sy + sr, [[0, DUSK.moon], [1, DUSK.apricot]]);
+      ctx.beginPath();
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalAlpha = 0.55;
+      ridge(ctx, w, h, base - h * 0.09, h * 0.022, 5 / w, s.far[0], DUSK.rose);
+      ctx.globalAlpha = 0.6;
+      ridge(ctx, w, h, base - h * 0.045, h * 0.018, 8 / w, s.far[1], DUSK.clay);
+      ctx.globalAlpha = 1;
+
+      // each sigh drifts off the lips and becomes weather
+      const lx = w * 0.308;
+      const ly = base - w * 0.17;
+      s.puffs.forEach(([a, b]: number[], i: number) => {
+        const k = (t * 0.035 + i / s.puffs.length + a * 0.05) % 1;
+        const px = lx + Math.pow(k, 1.25) * w * (0.5 + a * 0.12);
+        const py = ly - Math.sqrt(k) * h * (0.2 + b * 0.07) - Math.sin(k * 5 + i) * h * 0.008;
+        cloud(ctx, px, py, m * (0.008 + k * 0.05), i % 2 ? DUSK.moon : DUSK.sand, Math.min(1, k * 6) * (1 - k) * 0.75);
+      });
+
+      // the face
+      const face = SLEEPER_FACE.map(([x, v]) => [x * w, base - v * w - (x > 0.34 ? breath * w * 0.0015 : 0)]);
+      const faceTop = base - w * 0.195;
+      ctx.fillStyle = vgrad(ctx, faceTop, base + w * 0.05, [[0, DUSK.clay], [0.45, DUSK.violet], [1, DUSK.night]]);
+      ctx.beginPath();
+      ctx.moveTo(face[0][0], face[0][1]);
+      smoothThrough(ctx, face);
+      ctx.lineTo(w * 0.46, h);
+      ctx.lineTo(face[0][0], h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.save();
+      ctx.clip();
+      const warm = ctx.createRadialGradient(sx, sy, 0, sx, sy, w * 0.24);
+      warm.addColorStop(0, 'rgba(242,166,90,0.75)');
+      warm.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = warm;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+      // sunlit edge from brow to throat
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = DUSK.sand;
+      ctx.globalAlpha = 0.8;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(face[7][0], face[7][1]);
+      smoothThrough(ctx, face.slice(7, 24));
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      // closed eye with its lashes, and the seam of the mouth
+      const ex = w * 0.233;
+      const ey = base - w * 0.121;
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = Math.max(1.2, w * 0.0024);
+      ctx.beginPath();
+      ctx.moveTo(ex - w * 0.012, ey + w * 0.012);
+      ctx.quadraticCurveTo(ex + w * 0.013, ey + w * 0.008, ex + w * 0.009, ey - w * 0.012);
+      for (let i = 0; i < 4; i++) {
+        const k = 0.35 + i * 0.2;
+        const qx = (1 - k) * (1 - k) * (ex - w * 0.012) + 2 * k * (1 - k) * (ex + w * 0.013) + k * k * (ex + w * 0.009);
+        const qy = (1 - k) * (1 - k) * (ey + w * 0.012) + 2 * k * (1 - k) * (ey + w * 0.008) + k * k * (ey - w * 0.012);
+        ctx.moveTo(qx, qy);
+        ctx.lineTo(qx + w * 0.008, qy + w * (0.007 - i * 0.002));
+      }
+      ctx.moveTo(w * 0.31, base - w * 0.151);
+      ctx.quadraticCurveTo(w * 0.307, base - w * 0.139, w * 0.3, base - w * 0.133);
+      ctx.stroke();
+
+      // a forest for hair, thick at the crown and thinning to the hairline
+      const rt = rng(s.treeSeed);
+      const fir = (x: number, y: number, fh: number, lean: number) => {
+        ctx.beginPath();
+        ctx.moveTo(x - fh * 0.24, y);
+        ctx.lineTo(x + lean * fh, y - fh);
+        ctx.lineTo(x + fh * 0.24, y);
+        ctx.fill();
+      };
+      for (let row = 0; row < 7; row++) {
+        ctx.fillStyle = row < 2 ? DUSK.violet : row < 5 ? DUSK.night : DUSK.ink;
+        for (let i = 0; i < 24; i++) {
+          const k = i / 23;
+          const p = k * 4.3;
+          const j = Math.floor(p);
+          const f = p - j;
+          const x = face[j][0] * (1 - f) + face[j + 1][0] * f + row * w * 0.007;
+          const y = face[j][1] * (1 - f) + face[j + 1][1] * f + row * w * 0.013 + w * 0.006;
+          if (x > w * (0.158 - row * 0.006)) continue;
+          fir(x + (rt() - 0.5) * w * 0.006, y, w * (0.022 + rt() * 0.016), -0.25 + k * 0.25);
+        }
+      }
+
+      // the quilt: fields sewn together over a breathing body
+      const lift = breath * w * 0.011;
+      const body = [
+        [0.385, 0.03], [0.42, 0.075], [0.47, 0.122 + 0.5 * (lift / w)], [0.55, 0.158 + lift / w], [0.64, 0.142 + (lift / w) * 0.8],
+        [0.73, 0.1 + (lift / w) * 0.2], [0.8, 0.106], [0.86, 0.082], [0.915, 0.076], [0.945, 0.118], [0.968, 0.122], [0.99, 0.085], [1.03, 0.04],
+      ];
+      const top = (x: number) => {
+        let i = 0;
+        while (i < body.length - 2 && x > body[i + 1][0]) i++;
+        const a = body[Math.max(0, i - 1)];
+        const b = body[i];
+        const c = body[i + 1];
+        const d = body[Math.min(body.length - 1, i + 2)];
+        const k = Math.max(0, Math.min(1, (x - b[0]) / (c[0] - b[0])));
+        const m0 = ((c[1] - a[1]) / (c[0] - a[0])) * (c[0] - b[0]);
+        const m1 = ((d[1] - b[1]) / (d[0] - b[0])) * (c[0] - b[0]);
+        const k2 = k * k;
+        const k3 = k2 * k;
+        return (2 * k3 - 3 * k2 + 1) * b[1] + (k3 - 2 * k2 + k) * m0 + (3 * k2 - 2 * k3) * c[1] + (k3 - k2) * m1;
+      };
+      const COLS = 16;
+      const ROWS = 6;
+      // u runs along the body, v from the ridge down to the hem
+      const at = (u: number, v: number) => {
+        const x = 0.385 + u * 0.645;
+        const y0 = base - top(x) * w;
+        const drop = Math.pow(v, 1.35);
+        return [(x - drop * 0.13 * (1 - u * 0.6)) * w, y0 + (h * 1.04 - y0) * drop + Math.sin(u * 9 + v * 3) * h * 0.012 * v];
+      };
+      const outline = () => {
+        ctx.beginPath();
+        for (let i = 0; i <= 90; i++) {
+          const [x, y] = at(i / 90, 0);
+          if (i) ctx.lineTo(x, y);
+          else ctx.moveTo(x, y);
+        }
+        ctx.lineTo(w * 1.05, h * 1.05);
+        for (let i = 12; i >= 0; i--) {
+          const [x, y] = at(0, i / 12);
+          ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      };
+      ctx.save();
+      outline();
+      ctx.fillStyle = DUSK.clay;
+      ctx.fill();
+      ctx.clip();
+      const cloth = [DUSK.clay, DUSK.rose, DUSK.apricot, DUSK.violet, DUSK.sand, DUSK.sky, DUSK.clay, DUSK.rose];
+      const patch = (i: number, j: number) => {
+        ctx.beginPath();
+        for (let q = 0; q <= 5; q++) {
+          const [x, y] = at((i + q / 5) / COLS, j / ROWS);
+          if (q) ctx.lineTo(x, y);
+          else ctx.moveTo(x, y);
+        }
+        for (let q = 5; q >= 0; q--) {
+          const [x, y] = at((i + q / 5) / COLS, (j + 1) / ROWS);
+          ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      };
+      for (let j = 0; j < ROWS; j++) {
+        for (let i = 0; i < COLS; i++) {
+          const [a, b] = s.patches[j * COLS + i];
+          patch(i, j);
+          ctx.fillStyle = cloth[(i * 3 + j * 5 + Math.floor(a * 3)) % cloth.length];
+          ctx.fill();
+          if (b < 0.5) {
+            // ploughed furrows
+            ctx.strokeStyle = 'rgba(27,16,40,0.28)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let q = 1; q < 6; q++) {
+              for (let z = 0; z <= 4; z++) {
+                const [x, y] = b < 0.25 ? at((i + q / 6) / COLS, (j + z / 4) / ROWS) : at((i + z / 4) / COLS, (j + q / 6) / ROWS);
+                if (z) ctx.lineTo(x, y);
+                else ctx.moveTo(x, y);
+              }
+            }
+            ctx.stroke();
+          }
+        }
+      }
+      // the stitching
+      ctx.strokeStyle = 'rgba(255,244,220,0.6)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      for (let j = 1; j < ROWS; j++) {
+        for (let q = 0; q <= 60; q++) {
+          const [x, y] = at(q / 60, j / ROWS);
+          if (q) ctx.lineTo(x, y);
+          else ctx.moveTo(x, y);
+        }
+      }
+      for (let i = 1; i < COLS; i++) {
+        for (let q = 0; q <= 14; q++) {
+          const [x, y] = at(i / COLS, q / 14);
+          if (q) ctx.lineTo(x, y);
+          else ctx.moveTo(x, y);
+        }
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // evening settling over the cloth, deepest at the hem and the far side
+      ctx.fillStyle = vgrad(ctx, base - w * 0.15, h, [[0, 'rgba(27,16,40,0.08)'], [0.45, 'rgba(27,16,40,0.45)'], [1, 'rgba(18,11,25,0.9)']]);
+      ctx.fillRect(0, 0, w, h);
+      const side = ctx.createLinearGradient(w * 0.42, 0, w, 0);
+      side.addColorStop(0, 'rgba(242,166,90,0.25)');
+      side.addColorStop(0.35, 'rgba(61,42,92,0.05)');
+      side.addColorStop(1, 'rgba(27,16,40,0.5)');
+      ctx.fillStyle = side;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+      // sun on the turned-down edge of the quilt
+      ctx.strokeStyle = DUSK.moon;
+      ctx.globalAlpha = 0.75;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 36; i++) {
+        const [x, y] = at((i / 36) * 0.3, 0);
+        if (i) ctx.lineTo(x, y);
+        else ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // the little house that rides the breathing, someone still awake in it
+      const hu = m * 0.013;
+      const hx = s.houseX * w;
+      const hy = base - top(s.houseX) * w + hu * 0.4;
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.rotate(-Math.atan((top(s.houseX + 0.01) - top(s.houseX - 0.01)) / 0.02) * 0.6);
+      ctx.fillStyle = DUSK.night;
+      ctx.fillRect(-hu * 1.5, -hu * 2, hu * 3, hu * 2);
+      ctx.fillRect(hu * 0.6, -hu * 3.9, hu * 0.55, hu * 1.6);
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.moveTo(-hu * 2, -hu * 1.9);
+      ctx.lineTo(0, -hu * 3.7);
+      ctx.lineTo(hu * 2, -hu * 1.9);
+      ctx.fill();
+      ctx.shadowColor = DUSK.apricot;
+      ctx.shadowBlur = hu * 2;
+      ctx.fillStyle = DUSK.moon;
+      ctx.fillRect(-hu * 0.5, -hu * 1.45, hu, hu * 0.9);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = DUSK.ink;
+      fir(hu * 3.1, hu * 0.2, hu * 3.2, 0);
+      fir(hu * 4.6, hu * 0.5, hu * 2.4, 0);
+      ctx.restore();
+
+      // the pillow: a bank of cloud lying in the valley
+      const pillow: [number, number, number][] = [
+        [-0.02, 0.0, 0.062], [0.05, 0.022, 0.068], [0.125, 0.032, 0.072], [0.2, 0.036, 0.074], [0.275, 0.044, 0.068], [0.34, 0.06, 0.055], [0.385, 0.078, 0.038],
+      ];
+      const sway = breath * w * 0.0012;
+      ctx.fillStyle = vgrad(ctx, base + w * 0.03, h, [[0, DUSK.violet], [1, DUSK.night]]);
+      ctx.beginPath();
+      ctx.moveTo(0, base);
+      ctx.lineTo(w * 0.3, base + w * 0.04);
+      ctx.quadraticCurveTo(w * 0.41, base + w * 0.09, w * 0.5, h);
+      ctx.lineTo(0, h);
+      ctx.fill();
+      ctx.beginPath();
+      for (const [x, y, rad] of pillow) {
+        ctx.moveTo(x * w + rad * w, base + y * w + sway);
+        ctx.arc(x * w, base + y * w + sway, rad * w, 0, Math.PI * 2);
+      }
+      ctx.fillStyle = vgrad(ctx, base - w * 0.06, base + w * 0.12, [[0, DUSK.sand], [0.4, DUSK.rose], [1, DUSK.violet]]);
+      ctx.fill();
+
+      // a dark near hill to stand on while watching
+      ridge(ctx, w, h, h * 0.945, h * 0.018, 6 / w, s.far[1], DUSK.ink);
+      ctx.fillStyle = DUSK.ink;
+      for (let i = 0; i < 16; i++) {
+        const x = (i < 10 ? rt() * 0.3 : 0.86 + rt() * 0.14) * w;
+        fir(x, h * 0.975, h * (0.05 + rt() * 0.06), 0);
+      }
+      ctx.lineCap = 'butt';
+      ctx.lineJoin = 'miter';
+    },
+  },
+  {
+    id: 'struck-sun',
+    label: 'Struck sun: a wooden match as tall as a tower stands lit behind a sleeping village, its flame the evening sun, its smoke rising and spreading into a night sky full of stars, while the burnt-out matches of earlier days lean along the horizon',
+    layout: 'portrait',
+    still: true,
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      townSeed: Math.floor(r() * 1e9),
+      smokeSeed: Math.floor(r() * 1e9),
+      mx: 0.47 + r() * 0.08,
+      lean: (r() - 0.5) * 0.05,
+      moonSide: r() < 0.5 ? 0.17 : 0.83,
+      ph: [r() * 6, r() * 6],
+      spent: [[0.08, 0.1], [0.22, 0.17], [0.82, 0.14]].map(([x, l]) => [x + (r() - 0.5) * 0.06, l + r() * 0.03, (r() - 0.5) * 0.4]),
+    }),
+    draw: (ctx, w, h, _t, s) => {
+      const hz = h * 0.8;
+      const fx = s.mx * w;
+      const fy = h * 0.43; // heart of the flame
+      const R = w * 0.085;
+      ctx.fillStyle = vgrad(ctx, 0, hz, [[0, DUSK.violet], [0.25, DUSK.rose], [0.55, DUSK.apricot], [1, DUSK.sand]]);
+      ctx.fillRect(0, 0, w, h);
+      const halo = ctx.createRadialGradient(fx, fy, R, fx, fy, w * 0.62);
+      halo.addColorStop(0, 'rgba(255,244,220,0.8)');
+      halo.addColorStop(0.4, 'rgba(255,244,220,0.25)');
+      halo.addColorStop(1, 'rgba(255,244,220,0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, w, hz);
+
+      // smoke climbs from the flame, spreads, and is the night
+      const rs = rng(s.smokeSeed);
+      const puffs: number[][] = [];
+      for (let i = 0; i <= 26; i++) {
+        const k = i / 26;
+        puffs.push([fx + Math.sin(k * 5.5 + s.ph[0]) * w * 0.035 * Math.sin(k * Math.PI) + s.lean * w * k, h * (0.222 - k * 0.09), w * (0.007 + Math.pow(k, 2.2) * 0.085)]);
+      }
+      for (let i = 0; i <= 15; i++) {
+        const x = i / 15;
+        const near = 1 - Math.min(1, Math.abs(x * w - fx) / (w * 0.55));
+        puffs.push([x * w, h * (0.075 + near * 0.03 + rs() * 0.03), w * (0.075 + rs() * 0.05)]);
+      }
+      const smoke = (grow: number, dy: number) => {
+        ctx.beginPath();
+        ctx.rect(0, 0, w, h * 0.08);
+        for (const [x, y, rad] of puffs) {
+          const q = rad * grow;
+          ctx.moveTo(x + q, y + dy);
+          ctx.arc(x, y + dy, q, 0, Math.PI * 2);
+        }
+      };
+      ctx.fillStyle = DUSK.clay;
+      ctx.globalAlpha = 0.35;
+      smoke(1.22, h * 0.012);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = DUSK.violet;
+      smoke(1.09, h * 0.005);
+      ctx.fill();
+      ctx.save();
+      smoke(1, 0);
+      ctx.fillStyle = vgrad(ctx, 0, h * 0.27, [[0, DUSK.ink], [0.55, DUSK.night], [1, DUSK.violet]]);
+      ctx.fill();
+      ctx.clip();
+      stars(ctx, w, h * 0.21, 150, rng(s.starSeed));
+      ctx.fillStyle = DUSK.moon;
+      const cx = s.moonSide * w;
+      crescent(ctx, cx, h * 0.07, w * 0.035, cx + w * 0.016, h * 0.066, w * 0.03);
+      for (let i = 0; i < 5; i++) twinkle(ctx, (0.08 + rs() * 0.84) * w, h * (0.025 + rs() * 0.1), w * (0.008 + rs() * 0.007));
+      ctx.restore();
+
+      // far hills, with the spent matches of other evenings still standing
+      ridge(ctx, w, h, hz - h * 0.035, h * 0.012, 7 / w, s.ph[0], DUSK.rose);
+      for (const [x, len, tilt] of s.spent) {
+        ctx.save();
+        ctx.translate(x * w, hz + h * 0.01);
+        ctx.rotate(tilt);
+        const mw = w * 0.017;
+        ctx.fillStyle = vgrad(ctx, -len * h, 0, [[0, DUSK.ink], [0.45, DUSK.night], [0.62, DUSK.clay], [1, DUSK.clay]]);
+        ctx.beginPath();
+        ctx.moveTo(-mw / 2, 0);
+        ctx.lineTo(-mw / 2, -len * h * 0.6);
+        ctx.quadraticCurveTo(-mw * 0.4, -len * h * 0.85, mw * (tilt > 0 ? 0.1 : -1.1), -len * h);
+        ctx.lineTo(mw * (tilt > 0 ? 1.1 : -0.1), -len * h * 0.97);
+        ctx.quadraticCurveTo(mw * 0.6, -len * h * 0.82, mw / 2, -len * h * 0.6);
+        ctx.lineTo(mw / 2, 0);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(mw * (tilt > 0 ? 0.7 : -0.7), -len * h, mw * 0.8, mw * 1.15, tilt > 0 ? 0.35 : -0.35, 0, Math.PI * 2);
+        ctx.fillStyle = DUSK.ink;
+        ctx.fill();
+        ctx.restore();
+      }
+      ridge(ctx, w, h, hz, h * 0.012, 5 / w, s.ph[1], DUSK.clay);
+
+      // the match
+      const sw = w * 0.046;
+      const footY = h * 0.87;
+      const wood = ctx.createLinearGradient(fx - sw / 2, 0, fx + sw / 2, 0);
+      wood.addColorStop(0, DUSK.moon);
+      wood.addColorStop(0.55, DUSK.sand);
+      wood.addColorStop(0.56, DUSK.clay);
+      wood.addColorStop(1, DUSK.clay);
+      ctx.fillStyle = wood;
+      ctx.fillRect(fx - sw / 2, fy, sw, footY - fy);
+      const char = vgrad(ctx, fy, fy + h * 0.17, [[0, 'rgba(18,11,25,0.95)'], [0.45, 'rgba(18,11,25,0.55)'], [1, 'rgba(18,11,25,0)']]);
+      ctx.fillStyle = char;
+      ctx.fillRect(fx - sw / 2, fy, sw, h * 0.17);
+      ctx.strokeStyle = 'rgba(181,101,79,0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); // grain
+      for (let i = 0; i < 9; i++) {
+        const y = fy + h * 0.14 + rs() * h * 0.26;
+        const x = fx - sw * 0.42 + rs() * sw * 0.4;
+        ctx.moveTo(x, y);
+        ctx.lineTo(x, y + h * (0.02 + rs() * 0.05));
+      }
+      ctx.stroke();
+
+      // the flame, with the sun sitting inside it
+      const flame = (k: number, tip: number) => {
+        const b = fy + R * 1.25 * k;
+        ctx.beginPath();
+        ctx.moveTo(fx, b);
+        ctx.bezierCurveTo(fx + R * 1.8 * k, b, fx + R * 1.75 * k, fy - R * 0.7 * k, fx + R * 0.62 * k, fy - R * 1.6 * k);
+        ctx.quadraticCurveTo(fx + R * 0.12 * k, fy - R * 2.05 * k, fx + R * 0.1, tip);
+        ctx.quadraticCurveTo(fx - R * 0.2 * k, fy - R * 1.9 * k, fx - R * 0.85 * k, fy - R * 1.3 * k);
+        ctx.bezierCurveTo(fx - R * 1.8 * k, fy - R * 0.4 * k, fx - R * 1.75 * k, b, fx, b);
+        ctx.closePath();
+      };
+      ctx.save();
+      ctx.shadowColor = DUSK.apricot;
+      ctx.shadowBlur = R * 0.9;
+      flame(1.12, h * 0.212);
+      ctx.fillStyle = vgrad(ctx, h * 0.21, fy + R * 1.4, [[0, DUSK.rose], [0.5, DUSK.rose], [1, DUSK.clay]]);
+      ctx.fill();
+      ctx.restore();
+      flame(0.92, h * 0.268);
+      ctx.fillStyle = vgrad(ctx, h * 0.27, fy + R * 1.1, [[0, DUSK.rose], [0.45, DUSK.apricot], [1, DUSK.apricot]]);
+      ctx.fill();
+      ctx.fillStyle = vgrad(ctx, fy - R, fy + R, [[0, DUSK.moon], [0.6, DUSK.moon], [1, DUSK.sand]]);
+      ctx.beginPath();
+      ctx.arc(fx, fy - R * 0.02, R * 0.92, 0, Math.PI * 2);
+      ctx.fill();
+
+      // the village asleep at its foot, roofs catching the light
+      const rv = rng(s.townSeed);
+      const ground = (x: number) => h * 0.875 + Math.pow((x - fx) / w, 2) * h * 0.12;
+      const houses: number[][] = [];
+      for (let x = w * 0.03; x < w * 0.98; x += w * (0.052 + rv() * 0.03)) houses.push([x, w * (0.045 + rv() * 0.03), h * (0.03 + rv() * 0.035), rv(), rv()]);
+      houses.forEach(([x, bw, bh, c, lit], i) => {
+        const gy = ground(x) + h * 0.012;
+        const toLight = x < fx ? 1 : -1;
+        const spire = i === 3 || i === houses.length - 4;
+        const roof = spire ? h * 0.075 : bw * 0.55;
+        const tw = spire ? bw * 0.62 : bw;
+        ctx.fillStyle = c < 0.5 ? DUSK.violet : DUSK.night;
+        ctx.fillRect(x - tw / 2, gy - bh, tw, bh + h * 0.03);
+        ctx.fillStyle = DUSK.ink;
+        ctx.beginPath();
+        ctx.moveTo(x - tw * 0.6, gy - bh);
+        ctx.lineTo(x, gy - bh - roof);
+        ctx.lineTo(x + tw * 0.6, gy - bh);
+        ctx.fill();
+        ctx.strokeStyle = DUSK.apricot;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x, gy - bh - roof);
+        ctx.lineTo(x + toLight * tw * 0.6, gy - bh);
+        ctx.stroke();
+        if (lit < 0.6) {
+          ctx.fillStyle = lit < 0.2 ? DUSK.moon : DUSK.apricot;
+          ctx.fillRect(x - tw * 0.1, gy - bh * 0.72, tw * 0.2, tw * 0.24);
+        }
+      });
+      // near ground, warm under the match and cooling to the edges
+      ctx.fillStyle = vgrad(ctx, h * 0.87, h, [[0, DUSK.violet], [0.5, DUSK.night], [1, DUSK.ink]]);
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w + 4; x += 4) ctx.lineTo(x, ground(x) + h * 0.01);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.save();
+      ctx.clip();
+      ctx.translate(fx, h * 0.885);
+      ctx.scale(1, 0.24);
+      const pool = ctx.createRadialGradient(0, 0, 0, 0, 0, w * 0.42);
+      pool.addColorStop(0, 'rgba(242,166,90,0.7)');
+      pool.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = pool;
+      ctx.fillRect(-w, -w, w * 2, w * 2);
+      ctx.restore();
+    },
+  },
+];
+
 // Hanging order: rows are hero | 3 portraits | portrait+wide | wide+portrait.
 const ORDER = [
   'melting-sun',
@@ -4864,9 +5390,10 @@ const ORDER = [
   'moon-catch', 'cloud-train',
   'moon-swing', 'noon-well',
   'night-kite', 'dusk-pour',
+  'sleeping-range', 'struck-sun',
   'sky-fish',
 ];
-const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES, ...TRAIN_PIECES, ...SWING_PIECES, ...POUR_PIECES];
+const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES, ...TRAIN_PIECES, ...SWING_PIECES, ...POUR_PIECES, ...SLEEPER_PIECES];
 const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
 
 /* ───────── tile ───────── */
