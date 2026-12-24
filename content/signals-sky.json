@@ -6,6 +6,24 @@
     "flag": "wire"
   },
   {
+    "text": "Canary Media’s most-read stories of 2026",
+    "source": "Canary Media",
+    "link": "https://www.canarymedia.com/articles/most-read-stories-2026",
+    "flag": "wire"
+  },
+  {
+    "text": "All I want for Christmas is a REAL electric sports car, and Nissan should build it",
+    "source": "Electrek",
+    "link": "https://electrek.co/2026/12/24/all-i-want-for-christmas-is-a-real-electric-sports-car-and-nissan-should-build-it/",
+    "flag": "wire"
+  },
+  {
+    "text": "Crux raises $100M Series C to help finance energy for the AI buildout",
+    "source": "TechCrunch Climate",
+    "link": "https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout/",
+    "flag": "wire"
+  },
+  {
     "text": "My year-end gratitude list for California’s clean energy wins",
     "source": "Canary Media",
     "link": "https://www.canarymedia.com/articles/clean-energy/california-clean-energy-wins",
@@ -18,15 +36,9 @@
     "flag": "wire"
   },
   {
-    "text": "The Download: AI’s hidden methane problem and our hunt for young innovators",
-    "source": "MIT Technology Review",
-    "link": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
-    "flag": "wire"
-  },
-  {
-    "text": "Crux raises $100M Series C to help finance energy for the AI buildout",
+    "text": "Fervo Energy gets $4.8B DOE loan to expand its geothermal power plant for Google",
     "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout/",
+    "link": "https://techcrunch.com/2026/12/16/fervo-energy-gets-4-8b-doe-loan-to-expand-its-geothermal-power-plant-for-google/",
     "flag": "wire"
   },
   {
@@ -39,18 +51,6 @@
     "text": "Sweden has a clever way to get more solar power when the sun is low",
     "source": "Electrek",
     "link": "https://electrek.co/2026/12/23/sweden-has-a-clever-way-to-get-more-solar-power-when-the-sun-is-low/",
-    "flag": "wire"
-  },
-  {
-    "text": "Fervo Energy gets $4.8B DOE loan to expand its geothermal power plant for Google",
-    "source": "TechCrunch Climate",
-    "link": "https://techcrunch.com/2026/12/16/fervo-energy-gets-4-8b-doe-loan-to-expand-its-geothermal-power-plant-for-google/",
-    "flag": "wire"
-  },
-  {
-    "text": "What to read, watch, and play this holiday if you’re into clean energy",
-    "source": "Canary Media",
-    "link": "https://www.canarymedia.com/articles/culture/clean-energy-books-movies-games-recommendations",
     "flag": "wire"
   }
 ]
