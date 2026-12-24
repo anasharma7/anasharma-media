@@ -1730,6 +1730,26 @@ html[data-aura='ember'] .aura-btn { border-color: var(--signal-red); color: var(
 }
 
 @media (max-width: 560px) {
+  .world-hud-inner {
+    padding-inline: 16px;
+  }
+
+  .hud-center {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    gap: 4px 8px;
+    font-size: clamp(9px, 2.55vw, 11px);
+  }
+
+  .hud-center .hud-sep {
+    display: none;
+  }
+
+  .hud-link {
+    white-space: nowrap;
+  }
+
   .destination-world-header {
     padding-top: 32px;
   }
