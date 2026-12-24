@@ -1,14 +1,14 @@
 [
   {
-    "text": "Inside Anthropic, AI agents run the show and humans try to catch up",
+    "text": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+    "link": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
     "flag": "wire"
   },
   {
-    "text": "Claude is refusing to do a ton of math now",
+    "text": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
     "flag": "wire"
   },
   {
@@ -42,15 +42,15 @@
     "flag": "wire"
   },
   {
-    "text": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+    "text": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+    "link": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
     "flag": "wire"
   },
   {
-    "text": "Friend’s AI pendant is now $999 per month",
+    "text": "Claude is refusing to do a ton of math now",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
     "flag": "wire"
   },
   {
@@ -84,9 +84,9 @@
     "flag": "wire"
   },
   {
-    "text": "AI agents are asking questions about their consciousness",
+    "text": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+    "link": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
     "flag": "wire"
   }
 ]
