@@ -1,14 +1,14 @@
 [
   {
-    "text": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+    "text": "Why tech made us feel insane this year",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+    "link": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
     "flag": "wire"
   },
   {
-    "text": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+    "text": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
     "source": "The Verge",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
     "flag": "wire"
   },
   {
@@ -30,9 +30,9 @@
     "flag": "wire"
   },
   {
-    "text": "Meeting the Moment: A Secure Internet Is a Free Internet",
+    "text": "Meeting the Moment: Standing Up to Online Intimidation",
     "source": "EFF",
-    "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-secure-internet-free-internet",
+    "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-standing-online-intimidation",
     "flag": "wire"
   },
   {
@@ -42,15 +42,15 @@
     "flag": "wire"
   },
   {
-    "text": "Inside Anthropic, AI agents run the show and humans try to catch up",
+    "text": "Popular to-do app Things now works with ChatGPT and Claude",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+    "link": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
     "flag": "wire"
   },
   {
-    "text": "The night sky is not your server farm",
+    "text": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
     "source": "The Verge",
-    "link": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
     "flag": "wire"
   },
   {
@@ -72,9 +72,9 @@
     "flag": "wire"
   },
   {
-    "text": "🐱 No AI Overview, Just the Links, Please | EFFector 38.23",
+    "text": "Meeting the Moment: A Secure Internet Is a Free Internet",
     "source": "EFF",
-    "link": "https://www.eff.org/deeplinks/2026/12/no-ai-overview-just-links-please-effector-3823",
+    "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-secure-internet-free-internet",
     "flag": "wire"
   },
   {
@@ -84,9 +84,9 @@
     "flag": "wire"
   },
   {
-    "text": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+    "text": "Inside Anthropic, AI agents run the show and humans try to catch up",
     "source": "TechCrunch",
-    "link": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+    "link": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
     "flag": "wire"
   }
 ]
