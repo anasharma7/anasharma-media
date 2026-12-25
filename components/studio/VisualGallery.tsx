@@ -6568,6 +6568,659 @@ const SKATE_PIECES: Piece[] = [
   },
 ];
 
+const PIANO_PIECES: Piece[] = [
+  {
+    id: 'sun-hearth',
+    label: 'The sun by the fire: in a dark room the setting sun burns on the logs of a fireplace, and the chimney above it is open sky, climbing from sunset through violet to a starry night with a crescent moon; a basket of spare suns waits beside the hearth while someone in an armchair and a cat keep warm',
+    layout: 'portrait',
+    still: true,
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      moonX: 0.42 + r() * 0.16,
+      moonY: 0.09 + r() * 0.05,
+      sparks: Array.from({ length: 46 }, () => [r(), r(), r()]),
+      sunX: 0.47 + r() * 0.06,
+    }),
+    draw: (ctx, w, h, _t, s) => {
+      const floor = h * 0.755;
+      const sx = s.sunX * w;
+      const sr = w * 0.112;
+      const sy = floor - h * 0.038 - sr * 0.62;
+      const disc = (x: number, y: number, r: number) => {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      const box = (x0: number, y0: number, x1: number, y1: number, fill: string | CanvasGradient) => {
+        ctx.fillStyle = fill;
+        ctx.fillRect(x0 * w, y0 * h, (x1 - x0) * w, (y1 - y0) * h);
+      };
+
+      // walls, with tall panels
+      box(0, 0, 1, 1, vgrad(ctx, 0, floor, [[0, DUSK.ink], [0.5, DUSK.night], [1, DUSK.violet]]));
+      ctx.strokeStyle = DUSK.violet;
+      ctx.lineWidth = Math.max(1, w * 0.004);
+      for (const x of [0.035, 0.835]) {
+        ctx.strokeRect(x * w, h * 0.06, w * 0.13, h * 0.44);
+        ctx.strokeRect(x * w, h * 0.54, w * 0.13, h * 0.16);
+      }
+
+      // the flue is the evening itself: one sky from the grate to the ceiling
+      const sky = vgrad(ctx, 0, floor, [[0, DUSK.ink], [0.22, DUSK.night], [0.46, DUSK.violet], [0.7, DUSK.rose], [0.9, DUSK.apricot], [1, DUSK.sand]]);
+      box(0.225, 0, 0.775, 0.45, DUSK.ink);
+      box(0.25, 0, 0.75, 0.45, sky);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(w * 0.25, 0, w * 0.5, h * 0.44);
+      ctx.clip();
+      ctx.translate(w * 0.25, 0);
+      stars(ctx, w * 0.5, h * 0.27, 85, rng(s.starSeed));
+      ctx.translate(-w * 0.25, 0);
+      const mx = s.moonX * w;
+      const my = s.moonY * h;
+      const mr = w * 0.046;
+      const mg = ctx.createRadialGradient(mx, my, mr * 0.4, mx, my, mr * 4);
+      mg.addColorStop(0, 'rgba(255,244,220,0.3)');
+      mg.addColorStop(1, 'rgba(255,244,220,0)');
+      ctx.fillStyle = mg;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = DUSK.moon;
+      crescent(ctx, mx, my, mr, mx + mr * 0.5, my - mr * 0.25, mr * 0.86);
+      cloud(ctx, w * 0.31, h * 0.345, w * 0.034, DUSK.rose, 0.85);
+      cloud(ctx, w * 0.69, h * 0.285, w * 0.028, DUSK.rose, 0.6);
+      // sparks going up the flue and cooling into stars
+      for (const [a, b, c] of s.sparks) {
+        const y = h * (0.44 - a * 0.34);
+        const x = sx + (b - 0.5) * w * (0.14 + a * 0.3);
+        ctx.globalAlpha = 0.45 + c * 0.5;
+        ctx.fillStyle = a < 0.5 ? DUSK.apricot : DUSK.moon;
+        disc(x, y, w * (0.0018 + c * 0.0028));
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      // the chimney breast throws a little shade into its own opening
+      const lip = ctx.createLinearGradient(w * 0.25, 0, w * 0.285, 0);
+      lip.addColorStop(0, 'rgba(18,11,25,0.6)');
+      lip.addColorStop(1, 'rgba(18,11,25,0)');
+      box(0.25, 0, 0.285, 0.44, lip);
+
+      // surround
+      const stoneFill = ctx.createLinearGradient(w * 0.18, 0, w * 0.82, 0);
+      stoneFill.addColorStop(0, DUSK.violet);
+      stoneFill.addColorStop(0.17, DUSK.clay);
+      stoneFill.addColorStop(0.83, DUSK.clay);
+      stoneFill.addColorStop(1, DUSK.violet);
+      box(0.19, 0.455, 0.81, 0.755, stoneFill);
+      ctx.strokeStyle = 'rgba(18,11,25,0.35)';
+      ctx.lineWidth = Math.max(1, w * 0.0035);
+      ctx.strokeRect(w * 0.212, h * 0.55, w * 0.045, h * 0.17);
+      ctx.strokeRect(w * 0.743, h * 0.55, w * 0.045, h * 0.17);
+
+      // the firebox
+      const mouth = () => {
+        ctx.beginPath();
+        ctx.moveTo(w * 0.28, floor);
+        ctx.lineTo(w * 0.28, h * 0.575);
+        ctx.bezierCurveTo(w * 0.29, h * 0.482, w * 0.71, h * 0.482, w * 0.72, h * 0.575);
+        ctx.lineTo(w * 0.72, floor);
+        ctx.closePath();
+      };
+      ctx.save();
+      mouth();
+      ctx.clip();
+      box(0.25, 0.45, 0.75, 0.76, vgrad(ctx, h * 0.49, floor, [[0, DUSK.violet], [0.55, DUSK.rose], [1, DUSK.clay]]));
+      const heat = ctx.createRadialGradient(sx, sy, sr * 0.8, sx, sy, sr * 2.3);
+      heat.addColorStop(0, 'rgba(242,166,90,0.6)');
+      heat.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = heat;
+      ctx.fillRect(0, 0, w, h);
+      // flames licking off the sun
+      const flame = (k: number, fill: string, n: number, turn: number) => {
+        ctx.fillStyle = fill;
+        for (let i = 0; i < n; i++) {
+          const f = (i + 0.5) / n - 0.5; // -0.5 left .. 0.5 right
+          const tall = sr * k * (1 - Math.abs(f) * 1.1) * (1 + 0.2 * Math.sin(i * 2.4 + turn));
+          const bx = sx + f * sr * 2.15;
+          const by = sy - Math.sqrt(Math.max(0, 1 - f * f * 4)) * sr * 0.55;
+          const q = sr * 0.3;
+          const lean = Math.sin(i * 1.9 + turn) * q * 0.5 - f * q;
+          ctx.beginPath(); // an S-curved tongue
+          ctx.moveTo(sx + f * sr * 1.3 - q, sy + sr * 0.8);
+          ctx.bezierCurveTo(bx - q * 1.5, by - tall * 0.35, bx + lean + q * 0.5, by - tall * 0.55, bx + lean, by - tall);
+          ctx.bezierCurveTo(bx + lean + q * 1.3, by - tall * 0.6, bx + q * 1.4, by - tall * 0.3, sx + f * sr * 1.3 + q, sy + sr * 0.8);
+          ctx.fill();
+        }
+      };
+      flame(1.5, DUSK.rose, 5, s.sunX * 40);
+      flame(1.08, DUSK.apricot, 6, s.sunX * 90);
+      const sg = ctx.createLinearGradient(0, sy - sr, 0, sy + sr);
+      sg.addColorStop(0, DUSK.moon);
+      sg.addColorStop(0.45, DUSK.sand);
+      sg.addColorStop(0.8, DUSK.apricot);
+      sg.addColorStop(1, DUSK.rose);
+      ctx.fillStyle = sg;
+      disc(sx, sy, sr);
+      // logs
+      const log = (x: number, y: number, len: number, rr: number, tilt: number) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(tilt);
+        ctx.fillStyle = vgrad(ctx, -rr, rr, [[0, DUSK.clay], [0.3, DUSK.violet], [1, DUSK.ink]]);
+        ctx.beginPath();
+        ctx.roundRect(-len / 2, -rr, len, rr * 2, rr * 0.5);
+        ctx.fill();
+        ctx.fillStyle = DUSK.apricot;
+        ctx.beginPath();
+        ctx.ellipse(len / 2 - rr * 0.35, 0, rr * 0.6, rr * 0.95, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = DUSK.clay;
+        ctx.lineWidth = Math.max(0.8, rr * 0.14);
+        ctx.beginPath();
+        ctx.ellipse(len / 2 - rr * 0.35, 0, rr * 0.3, rr * 0.5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      };
+      log(w * 0.47, floor - h * 0.04, w * 0.3, h * 0.015, 0.09);
+      log(w * 0.54, floor - h * 0.034, w * 0.28, h * 0.015, -0.14);
+      log(w * 0.5, floor - h * 0.015, w * 0.35, h * 0.017, 0.01);
+      ctx.restore();
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = w * 0.011;
+      mouth();
+      ctx.stroke();
+
+      // mantelpiece, with the month laid out along it
+      box(0.165, 0.437, 0.835, 0.462, vgrad(ctx, h * 0.437, h * 0.462, [[0, DUSK.sand], [0.25, DUSK.clay], [1, DUSK.violet]]));
+      box(0.185, 0.462, 0.815, 0.47, DUSK.night);
+      for (let i = 0; i < 7; i++) {
+        const x = w * (0.26 + i * 0.08);
+        const rr = w * (0.0145 + 0.0055 * (1 - Math.abs(i - 3) / 3));
+        const y = h * 0.437 - rr;
+        ctx.fillStyle = DUSK.ink;
+        disc(x, y, rr);
+        ctx.fillStyle = DUSK.moon;
+        const lit = 1 - Math.abs(i - 3) / 3; // new, crescent, half, full and back
+        if (lit === 1) disc(x, y, rr * 0.88);
+        else if (lit > 0) {
+          const side = i < 3 ? 1 : -1;
+          const e = 1 - 2 * lit;
+          ctx.beginPath();
+          ctx.arc(x, y, rr * 0.88, -Math.PI / 2, Math.PI / 2, side < 0);
+          ctx.ellipse(x, y, rr * 0.88 * Math.abs(e), rr * 0.88, 0, Math.PI / 2, -Math.PI / 2, e * side > 0);
+          ctx.fill();
+        }
+      }
+
+      // floorboards, warmed from the grate
+      box(0, 0.755, 1, 1, vgrad(ctx, floor, h, [[0, DUSK.violet], [1, DUSK.ink]]));
+      const spill = ctx.createRadialGradient(sx, 0, 0, sx, 0, w * 0.62);
+      spill.addColorStop(0, 'rgba(242,166,90,0.95)');
+      spill.addColorStop(0.45, 'rgba(217,108,117,0.55)');
+      spill.addColorStop(1, 'rgba(217,108,117,0)');
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, floor, w, h - floor);
+      ctx.clip();
+      ctx.translate(0, floor);
+      ctx.scale(1, 0.55);
+      ctx.fillStyle = spill;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(18,11,25,0.45)';
+      ctx.lineWidth = Math.max(1, w * 0.003);
+      for (let i = -9; i <= 9; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w * (0.5 + i * 0.075), floor);
+        ctx.lineTo(w * (0.5 + i * 0.145), h);
+        ctx.stroke();
+      }
+      box(0, 0.74, 0.19, 0.756, DUSK.ink);
+      box(0.81, 0.74, 1, 0.756, DUSK.ink);
+      ctx.fillStyle = vgrad(ctx, floor, h * 0.787, [[0, DUSK.sand], [0.7, DUSK.clay], [0.75, DUSK.night], [1, DUSK.night]]);
+      ctx.beginPath(); // hearthstone
+      ctx.moveTo(w * 0.17, floor);
+      ctx.lineTo(w * 0.83, floor);
+      ctx.lineTo(w * 0.86, h * 0.787);
+      ctx.lineTo(w * 0.14, h * 0.787);
+      ctx.fill();
+
+      // spare suns, split and stacked for the week
+      const kx = w * 0.115;
+      const ky = h * 0.825;
+      const kr = w * 0.034;
+      const kg = ctx.createRadialGradient(kx, ky - h * 0.07, 0, kx, ky - h * 0.07, w * 0.2);
+      kg.addColorStop(0, 'rgba(242,166,90,0.5)');
+      kg.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = kg;
+      ctx.fillRect(0, h * 0.55, w * 0.4, h * 0.4);
+      for (const [a, b, col] of [[0, -2.75, DUSK.sand], [-0.95, -1.7, DUSK.apricot], [0.95, -1.75, DUSK.apricot], [0, -1.35, DUSK.rose]] as [number, number, string][]) {
+        const x = kx + a * kr;
+        const y = ky - h * 0.02 + b * kr;
+        const g = ctx.createLinearGradient(0, y - kr, 0, y + kr);
+        g.addColorStop(0, DUSK.moon);
+        g.addColorStop(0.75, col);
+        ctx.fillStyle = g;
+        disc(x, y, kr);
+      }
+      ctx.fillStyle = DUSK.night;
+      ctx.beginPath();
+      ctx.moveTo(kx - kr * 2.4, ky - h * 0.052);
+      ctx.lineTo(kx + kr * 2.4, ky - h * 0.052);
+      ctx.lineTo(kx + kr * 1.9, ky + h * 0.012);
+      ctx.lineTo(kx - kr * 1.9, ky + h * 0.012);
+      ctx.fill();
+      ctx.strokeStyle = DUSK.clay;
+      ctx.lineWidth = Math.max(1, w * 0.004);
+      for (let i = 0; i < 4; i++) {
+        const y = ky - h * 0.052 + i * h * 0.017;
+        const half = kr * (2.4 - i * 0.13);
+        ctx.beginPath();
+        for (let j = 0; j <= 24; j++) {
+          const x = kx - half + (j / 24) * half * 2;
+          const yy = y + Math.sin(j * 1.6 + i * Math.PI) * h * 0.0022;
+          if (j) ctx.lineTo(x, yy);
+          else ctx.moveTo(x, yy);
+        }
+        ctx.stroke();
+      }
+
+      // the armchair, from behind, and whoever is in it
+      const cx = w * 0.745;
+      const base = h * 0.955;
+      const long = ctx.createLinearGradient(0, base - h * 0.02, 0, h);
+      long.addColorStop(0, 'rgba(18,11,25,0.7)');
+      long.addColorStop(1, 'rgba(18,11,25,0.2)');
+      ctx.fillStyle = long;
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.15, base - h * 0.012);
+      ctx.lineTo(cx + w * 0.16, base - h * 0.012);
+      ctx.lineTo(cx + w * 0.25, h);
+      ctx.lineTo(cx - w * 0.12, h);
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      disc(cx - w * 0.01, h * 0.683, w * 0.047);
+      disc(cx + w * 0.012, h * 0.641, w * 0.021); // hair pinned up
+      ctx.strokeStyle = DUSK.apricot;
+      ctx.lineCap = 'round';
+      ctx.lineWidth = Math.max(1.2, w * 0.006);
+      ctx.beginPath();
+      ctx.arc(cx - w * 0.01, h * 0.683, w * 0.045, Math.PI * 0.95, Math.PI * 1.42);
+      ctx.stroke();
+      const chair = () => {
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.125, base - h * 0.03);
+        ctx.bezierCurveTo(cx - w * 0.135, h * 0.83, cx - w * 0.14, h * 0.76, cx - w * 0.125, h * 0.73);
+        ctx.bezierCurveTo(cx - w * 0.105, h * 0.69, cx + w * 0.105, h * 0.69, cx + w * 0.125, h * 0.73);
+        ctx.bezierCurveTo(cx + w * 0.14, h * 0.76, cx + w * 0.135, h * 0.83, cx + w * 0.125, base - h * 0.03);
+        ctx.closePath();
+      };
+      const arm = (dir: number) => {
+        ctx.beginPath();
+        ctx.roundRect(dir < 0 ? cx - w * 0.175 : cx + w * 0.095, h * 0.822, w * 0.08, base - h * 0.03 - h * 0.822, w * 0.034);
+        ctx.fill();
+      };
+      ctx.fillStyle = DUSK.ink;
+      for (const x of [-0.145, 0.125]) ctx.fillRect(cx + x * w, base - h * 0.035, w * 0.02, h * 0.035);
+      ctx.fillStyle = DUSK.night;
+      arm(-1);
+      arm(1);
+      ctx.fillStyle = vgrad(ctx, h * 0.7, base, [[0, DUSK.violet], [0.5, DUSK.night], [1, DUSK.ink]]);
+      chair();
+      ctx.fill();
+      ctx.lineWidth = Math.max(1.2, w * 0.006);
+      ctx.beginPath(); // firelight along the near edges
+      ctx.moveTo(cx - w * 0.131, h * 0.8);
+      ctx.bezierCurveTo(cx - w * 0.136, h * 0.765, cx - w * 0.134, h * 0.745, cx - w * 0.123, h * 0.73);
+      ctx.bezierCurveTo(cx - w * 0.108, h * 0.708, cx - w * 0.05, h * 0.7, cx, h * 0.7);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.173, h * 0.87);
+      ctx.quadraticCurveTo(cx - w * 0.176, h * 0.824, cx - w * 0.14, h * 0.823);
+      ctx.stroke();
+      ctx.fillStyle = DUSK.clay; // buttons
+      for (const [a, b] of [[-0.06, 0.76], [0, 0.76], [0.06, 0.76], [-0.03, 0.805], [0.03, 0.805], [-0.06, 0.85], [0, 0.85], [0.06, 0.85]]) disc(cx + a * w, b * h, w * 0.0055);
+      // a cup held out over the arm, steaming stars
+      const ux = cx - w * 0.2;
+      const uy = h * 0.8;
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = w * 0.022;
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.115, h * 0.817);
+      ctx.lineTo(ux + w * 0.022, uy + h * 0.006);
+      ctx.stroke();
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.roundRect(ux - w * 0.021, uy - h * 0.012, w * 0.042, h * 0.028, [0, 0, w * 0.012, w * 0.012]);
+      ctx.fill();
+      for (let i = 0; i < 5; i++) {
+        ctx.globalAlpha = 0.95 - i * 0.14;
+        twinkle(ctx, ux + Math.sin(i * 1.5) * w * 0.014, uy - h * (0.03 + i * 0.019), w * (0.011 - i * 0.0013));
+      }
+      ctx.globalAlpha = 1;
+
+      // the cat, facing the sunset
+      const c = w * 0.031;
+      const ax = w * 0.37;
+      const ay = h * 0.902;
+      ctx.fillStyle = 'rgba(18,11,25,0.5)';
+      ctx.beginPath();
+      ctx.moveTo(ax - c * 1.5, ay - c * 0.1);
+      ctx.lineTo(ax + c * 1.5, ay - c * 0.1);
+      ctx.lineTo(ax + c * 1.1, h);
+      ctx.lineTo(ax - c * 2.4, h);
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay - c * 4);
+      ctx.bezierCurveTo(ax + c * 1.2, ay - c * 3.4, ax + c * 2.1, ay - c * 0.9, ax + c * 1.4, ay);
+      ctx.lineTo(ax - c * 1.4, ay);
+      ctx.bezierCurveTo(ax - c * 2.1, ay - c * 0.9, ax - c * 1.2, ay - c * 3.4, ax, ay - c * 4);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(ax, ay - c * 4.15, c * 1.2, c * 0.98, 0, 0, Math.PI * 2);
+      ctx.fill();
+      for (const d of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(ax + d * c * 1.17, ay - c * 4.3);
+        ctx.lineTo(ax + d * c * 1.08, ay - c * 5.65);
+        ctx.lineTo(ax + d * c * 0.3, ay - c * 5.02);
+        ctx.fill();
+      }
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = c * 0.55;
+      ctx.beginPath();
+      ctx.moveTo(ax + c * 0.9, ay - c * 0.25);
+      ctx.bezierCurveTo(ax + c * 3, ay + c * 0.3, ax + c * 3.5, ay - c * 0.9, ax + c * 2.7, ay - c * 1.6);
+      ctx.stroke();
+      ctx.lineCap = 'butt';
+    },
+  },
+  {
+    id: 'piano-tide',
+    label: 'Nocturne: on a still sea at night a figure plays a grand piano standing in the water, the raised lid opening onto a bright afternoon sky, and the ivory keys lift off the keyboard one after another and fly away past the moon as white birds, while rings spread over the water from the piano in time with the playing',
+    layout: 'wide',
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      moonX: 0.13 + r() * 0.07,
+      ph: [r() * 6, r() * 6],
+      keys: Array.from({ length: 17 }, (_, i) => [(i + r() * 0.5) / 17, r(), r(), r()]),
+      glints: Array.from({ length: 46 }, () => [r(), r(), r()]),
+      drift: r() * 2,
+    }),
+    draw: (ctx, w, h, t, s) => {
+      const hz = h * 0.665;
+      const foot = h * 0.835;
+      const X = (v: number) => v * w;
+      const Y = (v: number) => v * h;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.fillStyle = vgrad(ctx, 0, hz, [[0, DUSK.ink], [0.35, DUSK.night], [0.72, DUSK.violet], [0.94, DUSK.rose], [1, DUSK.apricot]]);
+      ctx.fillRect(0, 0, w, hz);
+      stars(ctx, w, hz * 0.68, 150, rng(s.starSeed));
+
+      const mx = X(s.moonX);
+      const my = Y(0.2);
+      const mr = h * 0.075;
+      const halo = ctx.createRadialGradient(mx, my, mr * 0.8, mx, my, mr * 4.5);
+      halo.addColorStop(0, 'rgba(255,244,220,0.32)');
+      halo.addColorStop(1, 'rgba(255,244,220,0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, w, hz);
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.arc(mx, my, mr, 0, Math.PI * 2);
+      ctx.fill();
+      ridge(ctx, w, hz, hz - h * 0.022, h * 0.012, 8 / w, s.ph[0], DUSK.violet);
+
+      // sea
+      const sea = vgrad(ctx, hz, h, [[0, DUSK.rose], [0.1, DUSK.violet], [0.7, DUSK.night], [1, DUSK.ink]]);
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, hz, w, h - hz);
+
+      const beat = t * 2.1;
+      const lidPath = () => {
+        ctx.beginPath();
+        ctx.moveTo(X(0.405), Y(0.505));
+        ctx.lineTo(X(0.445), Y(0.115));
+        ctx.bezierCurveTo(X(0.56), Y(0.085), X(0.655), Y(0.105), X(0.7), Y(0.2));
+        ctx.bezierCurveTo(X(0.735), Y(0.275), X(0.79), Y(0.25), X(0.835), Y(0.31));
+        ctx.bezierCurveTo(X(0.862), Y(0.35), X(0.858), Y(0.44), X(0.845), Y(0.505));
+        ctx.closePath();
+      };
+      const line = (pts: number[][], lw: number, col: string) => {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = lw * h;
+        ctx.beginPath();
+        pts.forEach(([a, b], i) => (i ? ctx.lineTo(X(a), Y(b)) : ctx.moveTo(X(a), Y(b))));
+        ctx.stroke();
+      };
+      const piano = (mirror: boolean) => {
+        // far leg first
+        line([[0.775, 0.58], [0.772, 0.815]], 0.017, DUSK.night);
+        // the lid, and the afternoon inside it
+        ctx.save();
+        lidPath();
+        ctx.clip();
+        ctx.fillStyle = vgrad(ctx, Y(0.09), Y(0.505), [[0, DUSK.sky], [0.6, DUSK.sky], [1, DUSK.moon]]);
+        ctx.fillRect(X(0.38), 0, X(0.5), Y(0.52));
+        if (!mirror) {
+          const sun = ctx.createRadialGradient(X(0.52), Y(0.215), h * 0.03, X(0.52), Y(0.215), h * 0.17);
+          sun.addColorStop(0, 'rgba(255,244,220,0.8)');
+          sun.addColorStop(1, 'rgba(255,244,220,0)');
+          ctx.fillStyle = sun;
+          ctx.fillRect(X(0.38), 0, X(0.5), Y(0.52));
+          ctx.fillStyle = DUSK.moon;
+          ctx.beginPath();
+          ctx.arc(X(0.52), Y(0.215), h * 0.04, 0, Math.PI * 2);
+          ctx.fill();
+          for (let i = 0; i < 6; i++) {
+            const u = (i * 0.37 + s.drift + t * 0.007 * (1 + (i % 3) * 0.4)) % 1;
+            cloud(ctx, X(0.34 + u * 0.6), Y([0.4, 0.28, 0.44, 0.34, 0.19, 0.47][i]), h * [0.05, 0.034, 0.062, 0.042, 0.026, 0.05][i], DUSK.moon, 0.96);
+          }
+        }
+        ctx.restore();
+        ctx.strokeStyle = DUSK.ink;
+        ctx.lineWidth = h * 0.016;
+        lidPath();
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(-w * 0.0035, -h * 0.006); // light catching the lid's edge
+        ctx.strokeStyle = DUSK.rose;
+        ctx.lineWidth = Math.max(1, h * 0.003);
+        ctx.beginPath();
+        ctx.moveTo(X(0.445), Y(0.115));
+        ctx.bezierCurveTo(X(0.56), Y(0.085), X(0.655), Y(0.105), X(0.7), Y(0.2));
+        ctx.bezierCurveTo(X(0.735), Y(0.275), X(0.79), Y(0.25), X(0.835), Y(0.31));
+        ctx.stroke();
+        ctx.restore();
+
+        // gilt frame and strings
+        ctx.fillStyle = vgrad(ctx, Y(0.472), Y(0.52), [[0, DUSK.clay], [1, DUSK.apricot]]);
+        ctx.beginPath();
+        ctx.moveTo(X(0.425), Y(0.474));
+        ctx.lineTo(X(0.835), Y(0.478));
+        ctx.lineTo(X(0.86), Y(0.52));
+        ctx.lineTo(X(0.4), Y(0.52));
+        ctx.fill();
+        ctx.strokeStyle = DUSK.moon;
+        ctx.lineWidth = Math.max(0.6, h * 0.0016);
+        for (let i = 0; i < 7; i++) {
+          const y = 0.4795 + i * 0.0045;
+          const hum = mirror ? 0 : Math.sin(t * 22 + i * 2) * 0.0016 * (0.5 + 0.5 * Math.sin(beat + i * 1.3));
+          ctx.beginPath();
+          ctx.moveTo(X(0.43 - i * 0.003), Y(y));
+          ctx.quadraticCurveTo(X(0.63), Y(y + hum * 2), X(0.835 + i * 0.002), Y(y));
+          ctx.stroke();
+        }
+        line([[0.505, 0.505], [0.545, 0.135]], 0.007, DUSK.ink); // prop
+
+        // case
+        ctx.fillStyle = vgrad(ctx, Y(0.5), Y(0.6), [[0, DUSK.violet], [0.12, DUSK.night], [1, DUSK.ink]]);
+        ctx.beginPath();
+        ctx.moveTo(X(0.392), Y(0.505));
+        ctx.lineTo(X(0.845), Y(0.505));
+        ctx.quadraticCurveTo(X(0.868), Y(0.51), X(0.864), Y(0.55));
+        ctx.quadraticCurveTo(X(0.86), Y(0.598), X(0.835), Y(0.598));
+        ctx.lineTo(X(0.352), Y(0.598));
+        ctx.lineTo(X(0.346), Y(0.563));
+        ctx.lineTo(X(0.385), Y(0.556));
+        ctx.closePath();
+        ctx.fill();
+        line([[0.396, 0.508], [0.845, 0.508]], 0.0035, DUSK.rose);
+        // keyboard: what is left of it
+        ctx.fillStyle = DUSK.moon;
+        ctx.fillRect(X(0.347), Y(0.548), X(0.04), Y(0.013));
+
+        // near legs and pedals
+        for (const x of [0.39, 0.7]) {
+          ctx.fillStyle = DUSK.ink;
+          ctx.beginPath();
+          ctx.moveTo(X(x - 0.014), Y(0.595));
+          ctx.lineTo(X(x + 0.014), Y(0.595));
+          ctx.lineTo(X(x + 0.006), foot - h * 0.012);
+          ctx.lineTo(X(x - 0.006), foot - h * 0.012);
+          ctx.fill();
+          ctx.fillStyle = DUSK.apricot;
+          ctx.beginPath();
+          ctx.arc(X(x), foot - h * 0.008, h * 0.0095, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        line([[0.432, 0.595], [0.426, 0.79]], 0.006, DUSK.ink);
+        line([[0.446, 0.595], [0.446, 0.79]], 0.006, DUSK.ink);
+        line([[0.418, 0.793], [0.45, 0.793]], 0.013, DUSK.ink);
+        line([[0.405, 0.803], [0.422, 0.797]], 0.006, DUSK.apricot);
+
+        // the pianist
+        const sway = Math.sin(beat * 0.5) * 0.006;
+        const hand = Math.sin(beat) * 0.012;
+        line([[0.222, 0.69], [0.212, 0.832]], 0.009, DUSK.ink); // stool
+        line([[0.262, 0.69], [0.27, 0.832]], 0.009, DUSK.ink);
+        line([[0.212, 0.685], [0.272, 0.685]], 0.022, DUSK.clay);
+        line([[0.246, 0.66], [0.318, 0.668], [0.322, 0.815], [0.345, 0.822]], 0.034, DUSK.ink);
+        line([[0.246, 0.66], [0.33, 0.672], [0.352, 0.805], [0.378, 0.808]], 0.03, DUSK.ink);
+        ctx.fillStyle = DUSK.ink;
+        ctx.beginPath(); // coat, tails hanging off the stool
+        ctx.moveTo(X(0.262 + sway), Y(0.478));
+        ctx.bezierCurveTo(X(0.225 + sway), Y(0.485), X(0.214), Y(0.6), X(0.213), Y(0.675));
+        ctx.bezierCurveTo(X(0.21), Y(0.71), X(0.195), Y(0.75), X(0.186), Y(0.782));
+        ctx.lineTo(X(0.212), Y(0.765));
+        ctx.lineTo(X(0.222), Y(0.785));
+        ctx.bezierCurveTo(X(0.232), Y(0.73), X(0.25), Y(0.69), X(0.272), Y(0.68));
+        ctx.bezierCurveTo(X(0.278), Y(0.6), X(0.29 + sway), Y(0.54), X(0.279 + sway), Y(0.485));
+        ctx.closePath();
+        ctx.fill();
+        line([[0.264 + sway, 0.51], [0.281, 0.6], [0.352, 0.543 + hand]], 0.022, DUSK.night);
+        line([[0.268 + sway, 0.51], [0.292, 0.592], [0.362, 0.543 - hand]], 0.022, DUSK.ink);
+        line([[0.272 + sway, 0.49], [0.277 + sway * 1.4, 0.455]], 0.022, DUSK.ink);
+        ctx.fillStyle = DUSK.ink;
+        ctx.beginPath();
+        ctx.ellipse(X(0.28 + sway * 1.6), Y(0.42), h * 0.032, h * 0.039, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath(); // hair, tied back
+        ctx.moveTo(X(0.281 + sway * 1.6), Y(0.378));
+        ctx.bezierCurveTo(X(0.252 + sway), Y(0.375), X(0.25), Y(0.43), X(0.238 - sway), Y(0.475 + sway));
+        ctx.quadraticCurveTo(X(0.26), Y(0.47), X(0.272 + sway), Y(0.44));
+        ctx.fill();
+        if (!mirror) {
+          // afternoon light on the face
+          ctx.strokeStyle = DUSK.sky;
+          ctx.lineWidth = h * 0.005;
+          ctx.beginPath();
+          ctx.ellipse(X(0.28 + sway * 1.6), Y(0.42), h * 0.03, h * 0.037, 0.2, -0.9, 0.7);
+          ctx.stroke();
+        }
+      };
+
+      // reflection, sunk under a veil of the sea's own colour
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, foot - h * 0.004, w, h);
+      ctx.clip();
+      ctx.save();
+      ctx.translate(0, foot);
+      ctx.scale(1, -0.27);
+      ctx.translate(0, -foot);
+      piano(true);
+      ctx.restore();
+      ctx.globalAlpha = 0.45;
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, hz, w, h - hz);
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // moon path
+      ctx.fillStyle = DUSK.moon;
+      for (const [a, b, c] of s.glints) {
+        const y = hz + a * (h - hz);
+        const l = w * (0.01 + c * 0.03) * (0.5 + a);
+        ctx.globalAlpha = (0.55 - a * 0.35) * (0.45 + 0.55 * Math.sin(t * 0.9 + c * 30) ** 2);
+        ctx.fillRect(mx + (b - 0.5) * w * (0.05 + a * 0.07) - l / 2, y, l, Math.max(1, h * 0.0028));
+      }
+      // rings going out on the beat
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, hz, w, h - hz);
+      ctx.clip();
+      for (const [cx, big, off] of [[0.39, 1, 0], [0.7, 1.15, 0.5]]) {
+        for (let i = 0; i < 4; i++) {
+          const k = ((t * 0.12 + off + i) % 4) / 4;
+          ctx.globalAlpha = 0.6 * (1 - k) * Math.min(1, k * 10);
+          ctx.strokeStyle = i % 2 ? DUSK.sky : DUSK.sand;
+          ctx.lineWidth = Math.max(0.8, h * 0.0035 * (1 - k * 0.5));
+          ctx.beginPath();
+          ctx.ellipse(X(cx), foot, w * (0.012 + k * 0.26) * big, h * (0.006 + k * 0.1) * big, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
+
+      piano(false);
+
+      // the keys leaving: a key is just a bird with its wings shut
+      for (const [a, b, c, d] of s.keys) {
+        const k = (a + t * 0.028) % 1;
+        const open = Math.max(0, Math.min(1, (k - 0.1) / 0.22));
+        const m = open * open * (3 - 2 * open);
+        const e = Math.pow(k, 0.85);
+        const x0 = 0.352 + b * 0.03;
+        const x = X(x0 + Math.sin(k * 3.6) * 0.035 - Math.pow(k, 1.7) * (0.42 + c * 0.12) + Math.sin(k * 9 + d * 6) * 0.012 * m);
+        const y = Y(0.55 - e * (0.55 + d * 0.12) + Math.sin(k * 7 + c * 6) * 0.018 * m);
+        const L = h * 0.047 * (1 - k * 0.42);
+        const half = h * 0.0085 * (1 - k * 0.3);
+        const flap = Math.sin(t * (4 + c * 1.5) + d * 9) * 0.42;
+        ctx.globalAlpha = Math.min(1, k * 25, (1 - k) * 9);
+        ctx.fillStyle = c < 0.25 ? DUSK.sand : DUSK.moon;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate((1 - m) * Math.sin(k * 30) * 0.12 - m * 0.18);
+        for (const dir of [-1, 1]) {
+          ctx.save();
+          ctx.scale(dir, 1);
+          ctx.rotate(m * (1.12 + flap));
+          ctx.beginPath();
+          ctx.moveTo(0, half * m);
+          ctx.lineTo(half * (1 + m * 0.5), 0);
+          ctx.quadraticCurveTo(half * (1 + m * 0.7), -L * 0.6, half * (1 - m), -L);
+          ctx.lineTo(0, -L * (1 - m * 0.05));
+          ctx.quadraticCurveTo(-half * m * 0.9, -L * 0.5, 0, half * m);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (m > 0) {
+          ctx.beginPath(); // body
+          ctx.ellipse(0, half * 0.6, half * 0.75 * m, half * 1.9 * m, 0.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      ctx.lineCap = 'butt';
+      ctx.lineJoin = 'miter';
+    },
+  },
+];
+
 // Hanging order: rows are hero | 3 portraits | portrait+wide | wide+portrait.
 const ORDER = [
   'melting-sun',
@@ -6590,9 +7243,10 @@ const ORDER = [
   'sleeping-range', 'struck-sun',
   'night-is-a-door', 'whale-town',
   'noon-skater', 'knitted-night',
+  'sun-hearth', 'piano-tide',
   'sky-fish',
 ];
-const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES, ...TRAIN_PIECES, ...SWING_PIECES, ...POUR_PIECES, ...SLEEPER_PIECES, ...WHALE_PIECES, ...SKATE_PIECES];
+const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES, ...TRAIN_PIECES, ...SWING_PIECES, ...POUR_PIECES, ...SLEEPER_PIECES, ...WHALE_PIECES, ...SKATE_PIECES, ...PIANO_PIECES];
 const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
 
 /* ───────── tile ───────── */
