@@ -7221,6 +7221,550 @@ const PIANO_PIECES: Piece[] = [
   },
 ];
 
+const BOOK_PIECES: Piece[] = [
+  {
+    id: 'sea-book',
+    label: 'The sea, open at the middle: an enormous open book lies on the dunes at dusk and its two pages are ocean, bright noon water on the left and starlit night water on the right, with a small sun hanging over one page and a crescent moon over the other; a sailboat crosses the fold from day into night and lights its lamp, a reader sits on the edge of the page with a book of their own, and the night sea spills off the far corner onto the sand',
+    layout: 'wide',
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      ph: [r() * 6, r() * 6, r() * 6],
+      sail: r() * 6,
+      glints: Array.from({ length: 54 }, () => [r(), r(), r()]),
+      sparks: Array.from({ length: 26 }, () => [r(), r(), r()]),
+      gulls: Array.from({ length: 4 }, () => [r(), r(), r()]),
+    }),
+    draw: (ctx, w, h, t, s) => {
+      const hz = h * 0.56;
+      const gx = w * 0.5; // the fold
+      duskSky(ctx, w, hz);
+      stars(ctx, w, hz * 0.45, 90, rng(s.starSeed));
+      ridge(ctx, w, h, hz - h * 0.02, h * 0.018, 7 / w, s.ph[0], DUSK.rose);
+      ridge(ctx, w, h, hz + h * 0.03, h * 0.014, 9 / w, s.ph[1], DUSK.clay);
+      ctx.fillStyle = vgrad(ctx, hz + h * 0.05, h, [[0, DUSK.clay], [0.45, DUSK.violet], [1, DUSK.night]]);
+      ctx.fillRect(0, hz + h * 0.05, w, h);
+
+      // the page surface: u runs -1..1 across the fold, v runs 0..1 toward us
+      const lift = (u: number) => h * 0.085 * (1 - Math.exp(-Math.abs(u) * 10)) * (1 - 0.72 * Math.abs(u));
+      const S = (u: number, v: number): [number, number] => [gx + u * w * (0.33 + 0.1 * v), h * (0.52 + 0.27 * v) - lift(u) * (0.7 + 0.3 * v)];
+      const swell = (u: number, v: number) =>
+        (Math.sin(u * 13 + t * 0.9 + v * 17) + 0.5 * Math.sin(u * 27 - t * 1.3 + v * 31)) * h * 0.0065 * (0.35 + v) * Math.min(1, (1 - Math.abs(u)) * 7);
+      const N = 72;
+      const edge = (v: number, dy: number, wave: boolean, back = false) => {
+        for (let i = 0; i <= N; i++) {
+          const u = back ? 1 - (2 * i) / N : -1 + (2 * i) / N;
+          const [x, y] = S(u, v);
+          ctx.lineTo(x, y + dy + (wave ? swell(u, v) : 0));
+        }
+      };
+
+      // shadow on the sand, cover, then the block of pages
+      ctx.fillStyle = 'rgba(18,11,25,0.5)';
+      ctx.beginPath();
+      ctx.ellipse(gx, h * 0.885, w * 0.485, h * 0.05, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = vgrad(ctx, h * 0.5, h * 0.9, [[0, DUSK.rose], [1, DUSK.clay]]);
+      ctx.beginPath();
+      ctx.moveTo(gx - w * 0.342, h * 0.5);
+      ctx.lineTo(gx + w * 0.342, h * 0.5);
+      ctx.lineTo(gx + w * 0.45, h * 0.868);
+      ctx.lineTo(gx + w * 0.02, h * 0.882);
+      ctx.lineTo(gx - w * 0.02, h * 0.882);
+      ctx.lineTo(gx - w * 0.45, h * 0.868);
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.moveTo(gx - w * 0.45, h * 0.868);
+      ctx.lineTo(gx - w * 0.02, h * 0.882);
+      ctx.lineTo(gx + w * 0.02, h * 0.882);
+      ctx.lineTo(gx + w * 0.45, h * 0.868);
+      ctx.lineTo(gx + w * 0.45, h * 0.88);
+      ctx.lineTo(gx + w * 0.02, h * 0.896);
+      ctx.lineTo(gx - w * 0.02, h * 0.896);
+      ctx.lineTo(gx - w * 0.45, h * 0.88);
+      ctx.fill();
+      const block = ctx.createLinearGradient(gx - w * 0.43, 0, gx + w * 0.43, 0);
+      block.addColorStop(0, DUSK.moon);
+      block.addColorStop(0.4, DUSK.sand);
+      block.addColorStop(0.5, DUSK.clay);
+      block.addColorStop(0.62, DUSK.sand);
+      block.addColorStop(1, DUSK.clay);
+      const blockY = (u: number, k: number) => {
+        const [x, y] = S(u, 1);
+        return [x, y + (h * (0.79 + 0.078 + 0.01 * (1 - Math.abs(u))) - y) * k];
+      };
+      ctx.fillStyle = block;
+      ctx.beginPath();
+      edge(1, 0, true);
+      for (let i = 0; i <= N; i++) {
+        const [x, y] = blockY(1 - (2 * i) / N, 1);
+        ctx.lineTo(x, y);
+      }
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(61,42,92,0.38)';
+      ctx.lineWidth = Math.max(0.6, h * 0.0016);
+      for (let j = 1; j < 9; j++) {
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const [x, y] = blockY(-1 + (2 * i) / N, j / 9);
+          if (i) ctx.lineTo(x, y);
+          else ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // the sea, printed across both pages: noon turns to night at the fold
+      const across = (stops: [number, string][]) => {
+        const g = ctx.createLinearGradient(gx - w * 0.43, 0, gx + w * 0.43, 0);
+        stops.forEach(([o, c]) => g.addColorStop(o, c));
+        return g;
+      };
+      const base = across([[0, DUSK.sky], [0.4, DUSK.sky], [0.5, DUSK.violet], [0.6, DUSK.night], [1, DUSK.night]]);
+      const light = across([[0, 'rgba(255,244,220,0.34)'], [0.42, 'rgba(255,244,220,0.2)'], [0.5, 'rgba(18,11,25,0.2)'], [0.58, 'rgba(61,42,92,0.55)'], [1, 'rgba(61,42,92,0.75)']]);
+      const deep = across([[0, 'rgba(61,42,92,0.16)'], [0.42, 'rgba(61,42,92,0.2)'], [0.5, 'rgba(18,11,25,0.35)'], [0.6, 'rgba(18,11,25,0.4)'], [1, 'rgba(18,11,25,0.3)']]);
+      const foam = across([[0, DUSK.moon], [0.42, DUSK.moon], [0.52, DUSK.rose], [0.62, DUSK.sky], [1, DUSK.sky]]);
+      ctx.save();
+      ctx.beginPath();
+      edge(0, 0, true);
+      edge(1, 0, true, true);
+      ctx.closePath();
+      ctx.clip();
+      ctx.fillStyle = base;
+      ctx.fillRect(0, h * 0.3, w, h * 0.6);
+      const rows = 11;
+      for (let i = 1; i < rows; i++) {
+        const v = Math.pow(i / rows, 1.25);
+        ctx.fillStyle = i % 2 ? light : deep;
+        ctx.beginPath();
+        edge(v, 0, true);
+        edge(Math.pow((i + 1) / rows, 1.25), 0, true, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = foam;
+        ctx.globalAlpha = 0.16 + v * 0.34;
+        ctx.lineWidth = h * (0.0016 + v * 0.0022);
+        ctx.setLineDash([w * (0.02 + v * 0.05), w * (0.03 + ((i * 7) % 5) * 0.012)]);
+        ctx.lineDashOffset = -t * (3 + v * 5) - i * 37;
+        ctx.beginPath();
+        edge(v, 0, true);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      ctx.setLineDash([]);
+      // sun path and moon path
+      for (const [a, b, c] of s.glints) {
+        const night = c > 0.5;
+        const v = b * 0.95;
+        const u = (night ? 0.56 : -0.56) + (a - 0.5) * (0.1 + v * 0.16);
+        const [x, y] = S(u, v);
+        const l = w * (0.008 + a * 0.016) * (0.5 + v);
+        ctx.globalAlpha = 0.8 * (0.3 + 0.7 * Math.sin(t * 1.1 + c * 40) ** 2);
+        ctx.fillStyle = night ? DUSK.moon : DUSK.apricot;
+        ctx.fillRect(x - l / 2, y + swell(u, v), l, Math.max(1.2, h * 0.0042));
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      ctx.strokeStyle = foam;
+      ctx.lineWidth = h * 0.006;
+      ctx.beginPath();
+      edge(1, 0, true);
+      ctx.stroke();
+
+      // a small sun over noon, a crescent over night
+      const bob = Math.sin(t * 0.5) * h * 0.006;
+      const sx = gx - w * 0.19;
+      const sy = h * 0.2 + bob;
+      const mx = gx + w * 0.19;
+      const my = h * 0.2 - bob;
+      for (const [x, y, c] of [[sx, sy, '242,166,90'], [mx, my, '255,244,220']] as [number, number, string][]) {
+        const g = ctx.createRadialGradient(x, y, h * 0.04, x, y, h * 0.22);
+        g.addColorStop(0, `rgba(${c},0.42)`);
+        g.addColorStop(1, `rgba(${c},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(x - h * 0.23, y - h * 0.23, h * 0.46, h * 0.46);
+      }
+      ctx.fillStyle = vgrad(ctx, sy - h * 0.06, sy + h * 0.06, [[0, DUSK.moon], [1, DUSK.apricot]]);
+      ctx.beginPath();
+      ctx.arc(sx, sy, h * 0.058, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = DUSK.moon;
+      crescent(ctx, mx, my, h * 0.058, mx + h * 0.028, my - h * 0.014, h * 0.05);
+      cloud(ctx, sx - w * 0.075 + Math.sin(t * 0.12) * w * 0.012, sy + h * 0.055, h * 0.03, DUSK.moon, 0.95);
+      cloud(ctx, sx + w * 0.07 - Math.sin(t * 0.1) * w * 0.01, sy + h * 0.1, h * 0.022, DUSK.moon, 0.85);
+      // gulls rise off one page, stars off the other
+      ctx.strokeStyle = DUSK.moon;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = h * 0.005;
+      for (const [a, b, c] of s.gulls) {
+        const x = gx - w * (0.08 + a * 0.26) + Math.sin(t * 0.22 + c * 6) * w * 0.02;
+        const y = h * (0.33 + b * 0.09) + Math.cos(t * 0.3 + a * 6) * h * 0.01;
+        const f = h * 0.014;
+        const k = f * (0.5 + 0.35 * Math.sin(t * 4 + c * 9));
+        ctx.beginPath();
+        ctx.moveTo(x - f * 1.3, y - k);
+        ctx.quadraticCurveTo(x - f * 0.5, y - k * 1.1, x, y);
+        ctx.quadraticCurveTo(x + f * 0.5, y - k * 1.1, x + f * 1.3, y - k);
+        ctx.stroke();
+      }
+      ctx.fillStyle = DUSK.moon;
+      for (const [a, b, c] of s.sparks) {
+        const k = (b + t * 0.022) % 1;
+        const [x, y] = S(0.12 + a * 0.8, 0.1);
+        ctx.globalAlpha = Math.min(1, k * 8) * (1 - k);
+        twinkle(ctx, x + Math.sin(k * 7 + c * 6) * w * 0.008, y - k * h * 0.34, h * (0.006 + c * 0.009));
+      }
+      ctx.globalAlpha = 1;
+
+      // the sailboat, going from one page to the other and back
+      const bu = 0.74 * Math.sin(t * 0.07 + s.sail);
+      const heading = Math.tanh(Math.cos(t * 0.07 + s.sail) * 9);
+      const [bx, by0] = S(bu, 0.4);
+      const by = by0 + swell(bu, 0.4);
+      const dark = Math.max(0, Math.min(1, (bu + 0.06) / 0.2));
+      const b = h * 0.064;
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.rotate(Math.sin(t * 1.1) * 0.04 + 0.28 * Math.tanh((S(bu + 0.03, 0.4)[1] - S(bu - 0.03, 0.4)[1]) / (w * 0.022)));
+      if (dark > 0) {
+        const g = ctx.createRadialGradient(0, -b, 0, 0, -b, b * 3.4);
+        g.addColorStop(0, `rgba(242,166,90,${0.55 * dark})`);
+        g.addColorStop(1, 'rgba(242,166,90,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(-b * 3.5, -b * 4.5, b * 7, b * 7);
+      }
+      ctx.scale(heading, 1);
+      ctx.fillStyle = DUSK.ink;
+      ctx.fillRect(-b * 0.04, -b * 2.35, b * 0.09, b * 2.2);
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.moveTo(-b * 0.12, -b * 2.2);
+      ctx.quadraticCurveTo(-b * 0.55, -b * 1.1, -b * 0.95, -b * 0.42);
+      ctx.lineTo(-b * 0.12, -b * 0.36);
+      ctx.fill();
+      ctx.fillStyle = DUSK.rose;
+      ctx.beginPath();
+      ctx.moveTo(b * 0.12, -b * 2.05);
+      ctx.quadraticCurveTo(b * 0.75, -b * 1.2, b * 0.95, -b * 0.42);
+      ctx.lineTo(b * 0.12, -b * 0.36);
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.moveTo(-b * 1.05, -b * 0.28);
+      ctx.lineTo(b * 1.2, -b * 0.28);
+      ctx.quadraticCurveTo(b * 0.85, b * 0.16, b * 0.5, b * 0.16);
+      ctx.lineTo(-b * 0.7, b * 0.16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = dark;
+      ctx.fillStyle = DUSK.apricot;
+      ctx.beginPath();
+      ctx.arc(-b * 0.85, -b * 0.42, b * 0.13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // night water running off the corner of the page
+      const fa = S(0.8, 1);
+      const fb = S(0.965, 1);
+      const floor = h * 0.93;
+      const pool = ctx.createLinearGradient(0, floor - h * 0.03, 0, floor + h * 0.035);
+      pool.addColorStop(0, DUSK.violet);
+      pool.addColorStop(1, DUSK.ink);
+      ctx.fillStyle = pool;
+      ctx.beginPath();
+      ctx.ellipse((fa[0] + fb[0]) / 2 - w * 0.012, floor, w * 0.115, h * 0.036, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = DUSK.sky;
+      ctx.lineWidth = h * 0.003;
+      for (let i = 0; i < 3; i++) {
+        const k = (t * 0.25 + i / 3) % 1;
+        ctx.globalAlpha = 0.7 * (1 - k);
+        ctx.beginPath();
+        ctx.ellipse((fa[0] + fb[0]) / 2, floor, w * (0.04 + k * 0.06), h * (0.01 + k * 0.02), 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = vgrad(ctx, fa[1], floor, [[0, DUSK.night], [0.6, DUSK.violet], [1, DUSK.sky]]);
+      ctx.beginPath();
+      ctx.moveTo(fa[0], fa[1] - h * 0.002);
+      ctx.lineTo(fb[0], fb[1] - h * 0.002);
+      ctx.quadraticCurveTo(fb[0] + w * 0.006, fb[1] + h * 0.03, fb[0] + w * 0.004, floor);
+      ctx.quadraticCurveTo((fa[0] + fb[0]) / 2, floor + h * 0.014, fa[0] + w * 0.004, floor);
+      ctx.quadraticCurveTo(fa[0] + w * 0.006, fa[1] + h * 0.03, fa[0], fa[1]);
+      ctx.fill();
+      ctx.strokeStyle = DUSK.moon;
+      ctx.lineWidth = h * 0.003;
+      for (let i = 0; i < 7; i++) {
+        const x = fa[0] + (fb[0] - fa[0]) * ((i + 0.6) / 7) + w * 0.003;
+        ctx.globalAlpha = 0.3 + (i % 3) * 0.2;
+        ctx.setLineDash([h * (0.02 + (i % 3) * 0.014), h * 0.035]);
+        ctx.lineDashOffset = -t * h * 0.11 - i * 19;
+        ctx.beginPath();
+        ctx.moveTo(x, fa[1] + h * 0.008);
+        ctx.lineTo(x, floor);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+
+      // the ribbon that keeps the place
+      const [rx, ry] = S(0, 1);
+      ctx.fillStyle = DUSK.rose;
+      ctx.beginPath();
+      const rs = Math.sin(t * 0.8) * w * 0.003;
+      ctx.moveTo(rx - w * 0.008, ry);
+      ctx.lineTo(rx + w * 0.008, ry);
+      ctx.bezierCurveTo(rx + w * 0.01, h * 0.86, rx + w * 0.026 + rs, h * 0.89, rx + w * 0.022 + rs, h * 0.955);
+      ctx.lineTo(rx + w * 0.013 + rs, h * 0.935);
+      ctx.lineTo(rx + w * 0.004 + rs, h * 0.955);
+      ctx.bezierCurveTo(rx + w * 0.01 + rs, h * 0.89, rx - w * 0.006, h * 0.86, rx - w * 0.008, ry);
+      ctx.fill();
+
+      // the reader on the edge of the page
+      const [px, py] = S(-0.7, 1);
+      const q = h * 0.034;
+      const kick = Math.sin(t * 1.2) * q * 0.22;
+      ctx.strokeStyle = DUSK.ink;
+      ctx.fillStyle = DUSK.ink;
+      const limb = (pts: number[][], lw: number) => {
+        ctx.lineWidth = q * lw;
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => (i ? ctx.lineTo(px + x * q, py + y * q) : ctx.moveTo(px + x * q, py + y * q)));
+        ctx.stroke();
+      };
+      limb([[0, -0.25], [1.25, -0.2], [1.35 - kick / q, 1.35], [1.75 - kick / q, 1.42]], 0.5);
+      limb([[0, -0.25], [1.45, -0.15], [1.6 + kick / q, 1.45], [2 + kick / q, 1.5]], 0.5);
+      ctx.beginPath(); // coat
+      ctx.moveTo(px + q * 0.35, py - q * 2.35);
+      ctx.bezierCurveTo(px - q * 0.55, py - q * 2.3, px - q * 0.75, py - q * 0.9, px - q * 0.65, py + q * 0.05);
+      ctx.lineTo(px + q * 0.65, py + q * 0.05);
+      ctx.bezierCurveTo(px + q * 0.6, py - q * 0.9, px + q * 0.75, py - q * 1.8, px + q * 0.35, py - q * 2.35);
+      ctx.fill();
+      limb([[0.3, -1.95], [0.75, -1.15], [1.45, -1.3]], 0.36);
+      ctx.beginPath();
+      ctx.arc(px + q * 0.42, py - q * 2.95, q * 0.62, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath(); // a bun
+      ctx.arc(px - q * 0.12, py - q * 3.42, q * 0.32, 0, Math.PI * 2);
+      ctx.fill();
+      limb([[0.32, -2.5], [0.36, -2.2]], 0.36);
+      ctx.strokeStyle = DUSK.rose; // scarf
+      limb([[0.02, -2.3], [0.62, -2.24]], 0.3);
+      ctx.fillStyle = DUSK.moon; // their own small book
+      ctx.beginPath();
+      ctx.moveTo(px + q * 1.5, py - q * 1.15);
+      ctx.lineTo(px + q * 1.2, py - q * 1.95);
+      ctx.lineTo(px + q * 1.42, py - q * 1.95);
+      ctx.lineTo(px + q * 1.62, py - q * 1.25);
+      ctx.lineTo(px + q * 2.25, py - q * 1.75);
+      ctx.lineTo(px + q * 2.38, py - q * 1.6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineCap = 'butt';
+      ctx.lineJoin = 'miter';
+    },
+  },
+  {
+    id: 'peeled-sun',
+    label: 'The peeled sun: the setting sun hangs over the night dunes like an orange, half peeled, and underneath its skin it is the moon; the peel unwinds in one long spiral down to the sand, a small figure with a lantern climbs it like a ramp, and stars spray from the cut instead of juice',
+    layout: 'portrait',
+    still: true,
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      ph: [r() * 6, r() * 6, r() * 6],
+      craters: Array.from({ length: 9 }, () => [r(), r(), r()]),
+      pores: Array.from({ length: 120 }, () => [r(), r(), r()]),
+      spray: Array.from({ length: 22 }, () => [r(), r(), r()]),
+      climb: 0.4 + r() * 0.2,
+    }),
+    draw: (ctx, w, h, _t, s) => {
+      ctx.fillStyle = vgrad(ctx, 0, h * 0.86, [[0, DUSK.ink], [0.35, DUSK.night], [0.72, DUSK.violet], [1, DUSK.rose]]);
+      ctx.fillRect(0, 0, w, h);
+      stars(ctx, w, h * 0.6, 170, rng(s.starSeed));
+      const cx = w * 0.5;
+      const cy = h * 0.255;
+      const R = w * 0.255;
+      const halo = ctx.createRadialGradient(cx, cy, R * 0.8, cx, cy, R * 2.5);
+      halo.addColorStop(0, 'rgba(242,166,90,0.42)');
+      halo.addColorStop(1, 'rgba(242,166,90,0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, w, h);
+
+      ridge(ctx, w, h, h * 0.8, h * 0.014, 7 / w, s.ph[0], DUSK.violet);
+      ctx.fillStyle = 'rgba(217,108,117,0.25)';
+      ctx.fillRect(0, h * 0.8, w, h * 0.02);
+      ridge(ctx, w, h, h * 0.845, h * 0.016, 5 / w, s.ph[1], DUSK.night);
+
+      // the peel: a band winding down from the cut, away behind and round again
+      const turns = 3;
+      const y0 = cy + R * 0.1;
+      const y1 = h * 0.9;
+      const at = (k: number) => {
+        const a = k * turns * Math.PI * 2;
+        const rad = R * (0.94 + 0.07 * Math.min(1, k * 8) + 0.1 * Math.sin(k * Math.PI) + 0.32 * k * k);
+        const depth = -Math.sin(a);
+        const x = cx + Math.cos(a) * rad;
+        const y = y0 + (y1 - y0) * k + depth * h * (0.022 + 0.022 * k);
+        const band = h * 0.062 * Math.min(1, (1 - k) * 5.5) * Math.min(1, 0.6 + k * 8);
+        return { x, y, band, rad };
+      };
+      const half = (i: number) => {
+        const front = i % 2 === 1;
+        const a = i / (turns * 2);
+        const b = (i + 1) / (turns * 2);
+        const M = 40;
+        const pts = Array.from({ length: M + 1 }, (_, j) => at(a + ((b - a) * j) / M));
+        const rad = pts[M >> 1].rad * 1.03;
+        const g = ctx.createLinearGradient(cx - rad, 0, cx + rad, 0);
+        (front
+          ? [[0, DUSK.clay], [0.16, DUSK.rose], [0.42, DUSK.apricot], [0.62, DUSK.apricot], [0.88, DUSK.rose], [1, DUSK.clay]]
+          : [[0, DUSK.moon], [0.18, DUSK.sand], [0.6, DUSK.clay], [1, DUSK.clay]]
+        ).forEach(([o, c]) => g.addColorStop(o as number, c as string));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        pts.forEach((p, j) => (j ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        for (let j = M; j >= 0; j--) ctx.lineTo(pts[j].x, pts[j].y + pts[j].band);
+        ctx.closePath();
+        ctx.fill();
+        if (!front) return;
+        // the thickness of the pith along the top edge
+        ctx.fillStyle = DUSK.moon;
+        ctx.beginPath();
+        pts.forEach((p, j) => (j ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        for (let j = M; j >= 0; j--) ctx.lineTo(pts[j].x, pts[j].y - Math.sin((j / M) * Math.PI) * h * 0.009 * Math.min(1, pts[j].band / (h * 0.03)));
+        ctx.fill();
+        const pr = rng(s.starSeed + i);
+        ctx.fillStyle = 'rgba(181,101,79,0.55)';
+        for (let n = 0; n < 46; n++) {
+          const p = pts[2 + Math.floor(pr() * (M - 3))];
+          ctx.fillRect(p.x + pr() * 3, p.y + p.band * (0.15 + pr() * 0.7), 1.3, 1.3);
+        }
+      };
+      // where the peel comes to rest
+      ctx.fillStyle = 'rgba(18,11,25,0.55)';
+      ctx.beginPath();
+      ctx.ellipse(cx, h * 0.925, w * 0.38, h * 0.026, 0, 0, Math.PI * 2);
+      ctx.fill();
+      for (let i = turns * 2 - 2; i >= 0; i -= 2) half(i);
+
+      // the moon inside
+      const mg = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.45, R * 0.1, cx, cy, R);
+      mg.addColorStop(0, DUSK.moon);
+      mg.addColorStop(0.7, DUSK.moon);
+      mg.addColorStop(1, DUSK.sand);
+      ctx.fillStyle = mg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.clip();
+      s.craters.forEach(([a, b, c]: number[], i: number) => {
+        // one per cell of a loose grid, so they never pile up
+        const x = cx + ((i % 5) - 2 + (i > 4 ? 0.5 : 0) + (a - 0.5) * 0.4) * R * 0.34;
+        const y = cy - R * ((i > 4 ? 0.62 : 0.22) + (b - 0.5) * 0.2);
+        const q = R * (0.045 + c * 0.085);
+        ctx.fillStyle = 'rgba(181,101,79,0.2)';
+        ctx.beginPath();
+        ctx.ellipse(x, y, q, q * 0.82, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(233,216,180,0.9)';
+        ctx.beginPath();
+        ctx.ellipse(x + q * 0.12, y + q * 0.14, q * 0.82, q * 0.64, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      // the skin that is still on
+      const cut = (dy: number) => {
+        ctx.beginPath();
+        ctx.moveTo(cx - R * 1.05, cy - R * 0.3 + dy);
+        ctx.bezierCurveTo(cx - R * 0.6, cy + R * 0.2 + dy, cx + R * 0.4, cy + R * 0.42 + dy, cx + R * 1.05, cy + R * 0.1 + dy);
+        ctx.lineTo(cx + R * 1.1, cy + R * 1.1);
+        ctx.lineTo(cx - R * 1.1, cy + R * 1.1);
+        ctx.closePath();
+      };
+      ctx.fillStyle = 'rgba(181,101,79,0.35)';
+      cut(-R * 0.075);
+      ctx.fill();
+      ctx.fillStyle = DUSK.sand;
+      cut(-R * 0.04);
+      ctx.fill();
+      const skin = ctx.createRadialGradient(cx - R * 0.3, cy + R * 0.2, R * 0.1, cx - R * 0.1, cy, R * 1.12);
+      skin.addColorStop(0, DUSK.apricot);
+      skin.addColorStop(0.5, DUSK.apricot);
+      skin.addColorStop(0.85, DUSK.rose);
+      skin.addColorStop(1, DUSK.clay);
+      ctx.fillStyle = skin;
+      cut(R * 0.02);
+      ctx.fill();
+      ctx.save();
+      cut(R * 0.06);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(181,101,79,0.5)';
+      for (const [a, b, c] of s.pores) {
+        const an = a * Math.PI * 2;
+        const q = Math.sqrt(b) * R * 0.96;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(an) * q, cy + Math.sin(an) * q, 0.7 + c * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      ctx.restore();
+
+      for (let i = 1; i < turns * 2; i += 2) half(i);
+
+      // stars instead of juice
+      ctx.fillStyle = DUSK.moon;
+      for (const [a, b, c] of s.spray) {
+        const an = -0.75 + a * 1.0;
+        const q = R * (1.12 + b * 0.75);
+        ctx.globalAlpha = 1 - b * 0.55;
+        twinkle(ctx, cx + Math.cos(an) * q, cy + Math.sin(an) * q, w * (0.006 + c * 0.013));
+      }
+      ctx.globalAlpha = 1;
+
+      // the climber, on the middle turn
+      const f = at((3 + s.climb) / (turns * 2));
+      const q = h * 0.0135;
+      const fx = f.x;
+      const fy = f.y - h * 0.007;
+      const lx = fx - q * 2.3;
+      const ly = fy - q * 2.6;
+      const lamp = ctx.createRadialGradient(lx, ly, 0, lx, ly, q * 5);
+      lamp.addColorStop(0, 'rgba(255,244,220,0.75)');
+      lamp.addColorStop(1, 'rgba(255,244,220,0)');
+      ctx.fillStyle = lamp;
+      ctx.fillRect(lx - q * 5, ly - q * 5, q * 10, q * 10);
+      ctx.strokeStyle = DUSK.ink;
+      ctx.fillStyle = DUSK.ink;
+      ctx.lineCap = 'round';
+      const limb = (pts: number[][], lw: number) => {
+        ctx.lineWidth = q * lw;
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => (i ? ctx.lineTo(fx + x * q, fy + y * q) : ctx.moveTo(fx + x * q, fy + y * q)));
+        ctx.stroke();
+      };
+      limb([[0, -2], [-0.75, -0.1]], 0.6);
+      limb([[0, -2], [0.8, 0]], 0.6);
+      limb([[0, -3.6], [-1.2, -3.1], [-2.2, -3.4]], 0.45);
+      ctx.beginPath();
+      ctx.moveTo(fx - q * 0.35, fy - q * 4.3);
+      ctx.lineTo(fx + q * 0.45, fy - q * 4.3);
+      ctx.lineTo(fx + q * 1.15, fy - q * 1.4);
+      ctx.lineTo(fx - q * 0.85, fy - q * 1.4);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(fx - q * 0.05, fy - q * 5.1, q * 0.85, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = DUSK.moon;
+      ctx.fillRect(lx - q * 0.4, ly - q * 0.5, q * 0.8, q * 1.1);
+      ctx.lineCap = 'butt';
+      ridge(ctx, w, h, h * 0.955, h * 0.01, 9 / w, s.ph[2], DUSK.ink);
+    },
+  },
+];
+
 // Hanging order: rows are hero | 3 portraits | portrait+wide | wide+portrait.
 const ORDER = [
   'melting-sun',
@@ -7244,9 +7788,10 @@ const ORDER = [
   'night-is-a-door', 'whale-town',
   'noon-skater', 'knitted-night',
   'sun-hearth', 'piano-tide',
+  'sea-book', 'peeled-sun',
   'sky-fish',
 ];
-const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES, ...TRAIN_PIECES, ...SWING_PIECES, ...POUR_PIECES, ...SLEEPER_PIECES, ...WHALE_PIECES, ...SKATE_PIECES, ...PIANO_PIECES];
+const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES, ...TRAIN_PIECES, ...SWING_PIECES, ...POUR_PIECES, ...SLEEPER_PIECES, ...WHALE_PIECES, ...SKATE_PIECES, ...PIANO_PIECES, ...BOOK_PIECES];
 const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
 
 /* ───────── tile ───────── */
