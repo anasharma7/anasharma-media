@@ -80,10 +80,20 @@ def grain(img: np.ndarray, rng: np.random.Generator, amount: float = 0.035) -> n
     return np.clip(img + n, 0, 1)
 
 
+TILE_MAX = 1600  # long edge of the light gallery copy
+
+
 def save(img: np.ndarray, name: str) -> None:
+    """Write the full print (opened when a visitor steps inside) and a light
+    "-tile" copy the gallery grid loads first."""
     OUT.mkdir(parents=True, exist_ok=True)
-    Image.fromarray((img * 255).astype(np.uint8)).save(OUT / name, quality=86, optimize=True, progressive=True)
-    print("wrote", OUT / name)
+    im = Image.fromarray((img * 255).astype(np.uint8))
+    im.save(OUT / name, quality=84, optimize=True, progressive=True)
+    scale = min(1.0, TILE_MAX / max(im.size)) if im.width > im.height else min(1.0, 900 / im.height)
+    tile = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    tile_name = name.replace(".jpg", "-tile.jpg")
+    tile.save(OUT / tile_name, quality=76, optimize=True, progressive=True)
+    print("wrote", OUT / name, "and", OUT / tile_name)
 
 
 # ───────── 1. Dream topography ─────────
