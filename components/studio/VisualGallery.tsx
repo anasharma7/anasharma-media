@@ -7765,6 +7765,714 @@ const BOOK_PIECES: Piece[] = [
   },
 ];
 
+// One lit moon, centred on 0,0. k is how full it is (0 new .. 1 full), lit from the left.
+function phaseMoon(ctx: CanvasRenderingContext2D, r: number, k: number) {
+  ctx.beginPath();
+  ctx.arc(0, 0, r, Math.PI / 2, -Math.PI / 2);
+  ctx.ellipse(0, 0, Math.abs(2 * k - 1) * r, r, 0, -Math.PI / 2, Math.PI / 2, k < 0.5);
+  ctx.closePath();
+  ctx.fill();
+}
+
+const CAROUSEL_PIECES: Piece[] = [
+  {
+    id: 'moon-carousel',
+    label: 'Carousel of moons: on a still sea at night a lit carousel turns, and instead of horses it carries the sun and every phase of the moon up and down on golden poles, a child riding the crescent and a cat asleep on the full moon; its canopy is striped with the colours of a whole day, the stars above are drawn into circles around its tip, and someone in a rowboat waits for a turn',
+    layout: 'wide',
+    setup: (_w, _h, r) => ({
+      turn: 0.9 + r() * 0.7, // opens with the child near the front
+      ph: [r() * 6, r() * 6],
+      trails: Array.from({ length: 210 }, () => [r(), r(), r()]),
+      glints: Array.from({ length: 60 }, () => [r(), r(), r()]),
+    }),
+    draw: (ctx, w, h, t, s) => {
+      const TAU = Math.PI * 2;
+      const hz = h * 0.66;
+      const cx = w * 0.55;
+      const apex = h * 0.1;
+      const eave = h * 0.3; // centre of the canopy's rim
+      const deck = h * 0.775; // centre of the platform
+      const water = h * 0.845;
+      const U = Math.min(w * 0.6, h); // the carousel keeps its proportions
+      const RX = U * 0.45;
+      const spin = s.turn + t * 0.22;
+      const hours = [DUSK.night, DUSK.violet, DUSK.rose, DUSK.apricot, DUSK.moon, DUSK.sky, DUSK.moon, DUSK.apricot, DUSK.rose, DUSK.violet];
+
+      // sky, with every star dragged into an arc around the carousel's tip
+      ctx.fillStyle = vgrad(ctx, 0, hz, [[0, DUSK.ink], [0.45, DUSK.night], [0.78, DUSK.violet], [0.95, DUSK.rose], [1, DUSK.apricot]]);
+      ctx.fillRect(0, 0, w, hz + 1);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, hz);
+      ctx.clip();
+      ctx.lineCap = 'round';
+      for (const [a, b, c] of s.trails) {
+        const rad = U * 0.14 + a * w * 0.6;
+        const from = b * TAU - t * 0.03;
+        const y = apex + Math.sin(from) * rad;
+        ctx.globalAlpha = (0.2 + c * 0.55) * Math.max(0, 1 - Math.max(0, y) / (hz * 0.92));
+        ctx.strokeStyle = c > 0.82 ? DUSK.apricot : c > 0.66 ? DUSK.sky : DUSK.moon;
+        ctx.lineWidth = 0.7 + c * 0.9;
+        ctx.beginPath();
+        ctx.arc(cx, apex, rad, from, from + 0.16 + c * 0.42);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      ridge(ctx, w, hz, hz - h * 0.018, h * 0.012, 8 / w, s.ph[0], DUSK.violet);
+      ctx.fillStyle = vgrad(ctx, hz, h, [[0, DUSK.rose], [0.12, DUSK.violet], [0.6, DUSK.night], [1, DUSK.ink]]);
+      ctx.fillRect(0, hz, w, h - hz);
+
+      const glow = (x: number, y: number, r0: number, r1: number, rgb: string, a: number) => {
+        const g = ctx.createRadialGradient(x, y, r0, x, y, r1);
+        g.addColorStop(0, `rgba(${rgb},${a})`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(x - r1, y - r1, r1 * 2, r1 * 2);
+      };
+      const bulb = (x: number, y: number, on: boolean, r: number) => {
+        ctx.fillStyle = on ? DUSK.moon : DUSK.apricot;
+        ctx.beginPath();
+        ctx.arc(x, y, on ? r * 1.2 : r, 0, TAU);
+        ctx.fill();
+      };
+      // the rim is above eye level, so its near edge is the upper arc
+      const rimY = U * 0.05;
+      const deckY = U * 0.058;
+      const phases = [2, 0.24, 0.5, 0.76, 1, 0.62, 0.36]; // 2 stands for the sun
+
+      const rider = (i: number) => {
+        const th = spin + (i / phases.length) * TAU;
+        const d = Math.sin(th); // 1 near, -1 far
+        const k = 0.86 + 0.14 * d;
+        const x = cx + Math.cos(th) * RX * 0.76;
+        const yb = deck + d * deckY * 0.74;
+        const yt = eave - d * rimY * 0.74;
+        const y = h * 0.565 + d * h * 0.018 + Math.sin(t * 0.9 + i * 1.8) * h * 0.04;
+        const R = U * 0.078 * k;
+        const face = d / Math.sqrt(d * d + 0.05); // cut-out moons turn with the ride
+        const p = phases[i];
+        ctx.strokeStyle = DUSK.apricot;
+        ctx.lineWidth = U * 0.009 * k;
+        ctx.beginPath();
+        ctx.moveTo(x, yt);
+        ctx.lineTo(x, yb);
+        ctx.stroke();
+        glow(x, y, R * 0.6, R * 2.1, p === 2 ? '242,166,90' : '255,244,220', 0.3);
+        ctx.save();
+        ctx.translate(x, y);
+        if (p === 2) {
+          ctx.fillStyle = DUSK.apricot;
+          for (let j = 0; j < 12; j++) {
+            ctx.save();
+            ctx.rotate((j / 12) * TAU + t * 0.15);
+            ctx.beginPath();
+            ctx.moveTo(R * 1.02, -R * 0.15);
+            ctx.lineTo(R * (j % 2 ? 1.28 : 1.45), 0);
+            ctx.lineTo(R * 1.02, R * 0.15);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.fillStyle = vgrad(ctx, -R, R, [[0, DUSK.moon], [0.5, DUSK.apricot], [1, DUSK.rose]]);
+          ctx.beginPath();
+          ctx.arc(0, 0, R * 0.95, 0, TAU);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = vgrad(ctx, -R, R, [[0, DUSK.moon], [0.45, DUSK.moon], [1, DUSK.sand]]);
+          if (p < 1) ctx.scale(face, 1);
+          if (i === 1) {
+            ctx.rotate(-0.62);
+            ctx.scale(1.25, 1.25);
+          }
+          phaseMoon(ctx, R, p);
+          // moons on the far side sink into the dusk, so near ones stay readable
+          ctx.fillStyle = `rgba(61,42,92,${(0.3 - 0.3 * Math.min(1, Math.max(-1, d * 2.5))).toFixed(3)})`;
+          ctx.fill();
+          if (p >= 0.5) {
+            ctx.fillStyle = 'rgba(181,101,79,0.22)';
+            for (const [a, b, c] of [[-0.45, -0.3, 0.17], [-0.62, 0.2, 0.1], [-0.2, 0.42, 0.14]]) {
+              ctx.beginPath();
+              ctx.ellipse(a * R, b * R, c * R, c * R * 0.85, 0, 0, TAU);
+              ctx.fill();
+            }
+          }
+        }
+        ctx.restore();
+        if (i === 1) {
+          // the child sits in the crook of the crescent, holding the pole
+          ctx.save();
+          ctx.translate(x, y + U * 0.024 * k);
+          ctx.scale(face * k, k);
+          const q = U * 0.01;
+          ctx.fillStyle = DUSK.rose;
+          ctx.beginPath(); // scarf, streaming behind
+          const f = Math.sin(t * 3) * q * 0.7;
+          ctx.moveTo(q * 1.6, -q * 5.4);
+          ctx.quadraticCurveTo(q * 5, -q * 7 + f, q * 8.6, -q * 5.6 - f);
+          ctx.lineTo(q * 8.2, -q * 4 - f);
+          ctx.quadraticCurveTo(q * 5, -q * 5 + f, q * 1.6, -q * 3.9);
+          ctx.fill();
+          ctx.strokeStyle = DUSK.ink;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.fillStyle = DUSK.ink;
+          ctx.lineWidth = q * 1.7;
+          ctx.beginPath(); // legs, then the arm to the pole
+          ctx.moveTo(q * 2, q * 2);
+          ctx.lineTo(-q * 1.8, q * 2.2);
+          ctx.lineTo(-q * 2.6, q * 5.6);
+          ctx.lineTo(-q * 3.6, q * 5.7);
+          ctx.stroke();
+          ctx.lineWidth = q * 1.2;
+          ctx.beginPath();
+          ctx.moveTo(q * 1.2, -q * 3.2);
+          ctx.lineTo(0, -q * 4.6);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(q * 0.4, -q * 4.4);
+          ctx.lineTo(q * 2.6, -q * 4.4);
+          ctx.lineTo(q * 3.4, q * 2.8);
+          ctx.lineTo(-q * 0.2, q * 2.8);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(q * 1.3, -q * 7, q * 2, 0, TAU);
+          ctx.arc(q * 3.1, -q * 8.4, q * 1.05, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (p === 1) {
+          // a cat asleep on top of the full moon
+          ctx.save();
+          ctx.translate(x, y - R);
+          ctx.scale(face * k, k);
+          const q = U * 0.01;
+          ctx.fillStyle = DUSK.ink;
+          ctx.beginPath();
+          ctx.ellipse(q * 0.8, -q * 0.7, q * 3.7, q * 2.1, 0.06, 0, TAU);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(-q * 2.9, -q * 0.7, q * 1.6, 0, TAU);
+          ctx.moveTo(-q * 4.3, -q * 1.2);
+          ctx.lineTo(-q * 4, -q * 3.3);
+          ctx.lineTo(-q * 2.9, -q * 2.1);
+          ctx.lineTo(-q * 1.9, -q * 3.2);
+          ctx.lineTo(-q * 1.5, -q * 1);
+          ctx.fill();
+          ctx.strokeStyle = DUSK.ink;
+          ctx.lineCap = 'round';
+          ctx.lineWidth = q * 1.1;
+          ctx.beginPath();
+          ctx.moveTo(q * 4, -q * 0.2);
+          ctx.quadraticCurveTo(q * 7, q * 1.4, q * 6.2 + Math.sin(t * 1.2) * q * 0.7, q * 4.4);
+          ctx.stroke();
+          ctx.restore();
+        }
+      };
+
+      const order = phases.map((_, i) => i).sort((a, b) => Math.sin(spin + (a / phases.length) * TAU) - Math.sin(spin + (b / phases.length) * TAU));
+
+      const carousel = (mirrored: boolean) => {
+        // underside of the canopy, lit from within
+        const ug = ctx.createRadialGradient(cx, eave, RX * 0.1, cx, eave, RX);
+        ug.addColorStop(0, DUSK.apricot);
+        ug.addColorStop(0.55, DUSK.clay);
+        ug.addColorStop(1, DUSK.violet);
+        ctx.fillStyle = ug;
+        ctx.beginPath();
+        ctx.ellipse(cx, eave, RX, rimY, 0, 0, TAU);
+        ctx.fill();
+        // platform
+        ctx.fillStyle = DUSK.ink;
+        ctx.beginPath();
+        ctx.ellipse(cx, deck, RX, deckY, 0, Math.PI, 0);
+        ctx.lineTo(cx + RX, deck + h * 0.034);
+        ctx.ellipse(cx, deck + h * 0.034, RX, deckY, 0, 0, Math.PI);
+        ctx.fill();
+        const side = ctx.createLinearGradient(cx - RX, 0, cx + RX, 0);
+        side.addColorStop(0, DUSK.violet);
+        side.addColorStop(0.5, DUSK.rose);
+        side.addColorStop(1, DUSK.violet);
+        ctx.fillStyle = side;
+        ctx.beginPath();
+        ctx.ellipse(cx, deck, RX, deckY, 0, Math.PI, 0, true);
+        ctx.lineTo(cx + RX, deck + h * 0.026);
+        ctx.ellipse(cx, deck + h * 0.026, RX, deckY, 0, 0, Math.PI);
+        ctx.fill();
+        const dg = ctx.createRadialGradient(cx, deck, RX * 0.1, cx, deck, RX);
+        dg.addColorStop(0, DUSK.apricot);
+        dg.addColorStop(0.5, DUSK.clay);
+        dg.addColorStop(1, DUSK.violet);
+        // from the water you never see the top of the deck
+        ctx.fillStyle = mirrored ? DUSK.night : dg;
+        ctx.beginPath();
+        ctx.ellipse(cx, deck, RX, deckY, 0, 0, TAU);
+        ctx.fill();
+        ctx.strokeStyle = DUSK.apricot;
+        ctx.lineWidth = U * 0.005;
+        if (!mirrored) ctx.stroke();
+        glow(cx, h * 0.54, U * 0.05, U * 0.42, '242,166,90', 0.3);
+
+        order.filter((i) => Math.sin(spin + (i / phases.length) * TAU) < 0).forEach(rider);
+        // the drum in the middle, panelled with little dusks
+        const dr = RX * 0.2;
+        ctx.fillStyle = DUSK.night;
+        ctx.beginPath();
+        ctx.ellipse(cx, eave + h * 0.01, dr, rimY * 0.24, 0, Math.PI, 0);
+        ctx.ellipse(cx, deck, dr, deckY * 0.24, 0, 0, Math.PI);
+        ctx.fill();
+        for (let i = 0; i < 10; i++) {
+          const a0 = spin + (i / 10) * TAU;
+          const a1 = a0 + TAU / 10;
+          const m = Math.sin((a0 + a1) / 2);
+          if (m <= 0.12) continue;
+          const xa = cx + Math.cos(a1 - 0.07) * dr;
+          const xb = cx + Math.cos(a0 + 0.07) * dr;
+          const yt = eave + h * 0.045;
+          const yb = deck - h * 0.03;
+          ctx.fillStyle = vgrad(ctx, yt, yb, [[0, DUSK.violet], [0.5, DUSK.rose], [0.72, DUSK.apricot], [0.73, DUSK.violet], [1, DUSK.night]]);
+          const ww = xb - xa;
+          ctx.beginPath();
+          ctx.moveTo(xa, yb);
+          ctx.lineTo(xa, yt + h * 0.03);
+          ctx.ellipse(xa + ww / 2, yt + h * 0.03, Math.abs(ww / 2), h * 0.03, 0, Math.PI, 0);
+          ctx.lineTo(xb, yb);
+          ctx.closePath();
+          ctx.fill();
+        }
+        order.filter((i) => Math.sin(spin + (i / phases.length) * TAU) >= 0).forEach(rider);
+
+        // canopy: a cone of stripes, each one an hour of the day
+        const M = 20;
+        const sag = (x: number, y: number): [number, number] => [cx + (x - cx) * 0.42, apex + (y - apex) * 0.62];
+        for (let i = 0; i < M; i++) {
+          const a0 = spin + (i / M) * TAU;
+          const lo = ((a0 % TAU) + TAU) % TAU;
+          for (const o of [lo, lo - TAU]) {
+            const b0 = Math.max(0, o);
+            const b1 = Math.min(Math.PI, o + TAU / M + 0.004);
+            if (b1 <= b0) continue;
+            const xa = cx + Math.cos(b0) * RX;
+            const ya = eave - Math.sin(b0) * rimY;
+            const xb = cx + Math.cos(b1) * RX;
+            const yb = eave - Math.sin(b1) * rimY;
+            ctx.fillStyle = hours[i % hours.length];
+            ctx.beginPath();
+            ctx.moveTo(cx, apex);
+            ctx.quadraticCurveTo(...sag(xa, ya), xa, ya);
+            ctx.lineTo(xb, yb);
+            ctx.quadraticCurveTo(...sag(xb, yb), cx, apex);
+            ctx.fill();
+            // its scallop on the valance
+            const vd = h * 0.03;
+            ctx.beginPath();
+            ctx.moveTo(xa, ya - 0.5);
+            ctx.lineTo(xa, ya + vd * 0.5);
+            ctx.quadraticCurveTo((xa + xb) / 2, (ya + yb) / 2 + vd * 1.7, xb, yb + vd * 0.5);
+            ctx.lineTo(xb, yb - 0.5);
+            ctx.fill();
+          }
+        }
+        // roundness, then a string of bulbs along the rim
+        const sh = ctx.createLinearGradient(cx - RX, 0, cx + RX, 0);
+        sh.addColorStop(0, 'rgba(18,11,25,0.62)');
+        sh.addColorStop(0.36, 'rgba(18,11,25,0.04)');
+        sh.addColorStop(0.55, 'rgba(18,11,25,0)');
+        sh.addColorStop(1, 'rgba(18,11,25,0.68)');
+        ctx.fillStyle = sh;
+        ctx.beginPath();
+        ctx.moveTo(cx, apex);
+        ctx.quadraticCurveTo(...sag(cx - RX, eave), cx - RX, eave);
+        ctx.lineTo(cx - RX, eave + h * 0.02);
+        ctx.ellipse(cx, eave + h * 0.032, RX, rimY, 0, Math.PI, 0);
+        ctx.lineTo(cx + RX, eave);
+        ctx.quadraticCurveTo(...sag(cx + RX, eave), cx, apex);
+        ctx.fill();
+        for (let i = 0; i < 40; i++) {
+          const a = (((spin + (i / 40) * TAU) % TAU) + TAU) % TAU;
+          const on = Math.sin(t * 2.2 + i * 2.1) > 0;
+          if (a < Math.PI) {
+            bulb(cx + Math.cos(a) * RX, eave - Math.sin(a) * rimY, on, U * 0.0052);
+            bulb(cx + Math.cos(a) * RX, deck + h * 0.014 + Math.sin(a) * deckY, !on, U * 0.0048);
+          }
+        }
+        // finial
+        ctx.fillStyle = DUSK.apricot;
+        ctx.fillRect(cx - U * 0.004, apex - U * 0.035, U * 0.008, U * 0.05);
+        ctx.fillStyle = DUSK.moon;
+        twinkle(ctx, cx, apex - U * 0.045, U * 0.034);
+      };
+
+      // light around the ride, its reflection, then the ride itself
+      glow(cx, h * 0.52, U * 0.1, U * 0.7, '217,108,117', 0.16);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, water, w, h - water);
+      ctx.clip();
+      ctx.translate(0, water * 2 + h * 0.008);
+      ctx.scale(1, -1);
+      carousel(true);
+      ctx.restore();
+      ctx.fillStyle = vgrad(ctx, water, h, [[0, 'rgba(27,16,40,0)'], [0.35, 'rgba(27,16,40,0.5)'], [1, 'rgba(18,11,25,0.8)']]);
+      ctx.fillRect(0, water, w, h - water);
+      for (const [a, b, c] of s.glints) {
+        const v = b;
+        const y = hz + h * 0.02 + v * (h - hz) * 0.96;
+        const x = cx + (a - 0.5) * RX * (2.9 + v * 1.2);
+        const l = w * (0.012 + c * 0.03) * (0.4 + v);
+        ctx.globalAlpha = 0.5 * (0.2 + 0.8 * Math.sin(t * 0.9 + c * 40) ** 2) * (1 - Math.abs(a - 0.5) * 1.5);
+        ctx.fillStyle = c > 0.55 ? DUSK.apricot : c > 0.25 ? DUSK.moon : DUSK.rose;
+        ctx.fillRect(x - l / 2 + Math.sin(t + c * 9) * 3, y, l, Math.max(1, h * 0.0034));
+      }
+      ctx.globalAlpha = 1;
+      carousel(false);
+
+      // someone waiting for a turn, lantern on the bow
+      const bob = Math.sin(t * 0.8) * h * 0.004;
+      ctx.save();
+      ctx.translate(cx - RX * 1.0 - U * 0.2, h * 0.8 + bob);
+      ctx.rotate(Math.sin(t * 0.6) * 0.015);
+      const q = U * 0.0125;
+      ctx.fillStyle = 'rgba(18,11,25,0.55)';
+      ctx.beginPath();
+      ctx.ellipse(0, q * 3.4, q * 9.5, q * 1.3, 0, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = DUSK.ink;
+      ctx.fillStyle = DUSK.ink;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = q * 1.7;
+      ctx.beginPath(); // knees up, looking at the lights
+      ctx.moveTo(-q * 2.4, -q * 0.2);
+      ctx.lineTo(q * 0.4, -q * 2.4);
+      ctx.lineTo(q * 1.4, q * 0.6);
+      ctx.stroke();
+      ctx.lineWidth = q * 1.1;
+      ctx.beginPath();
+      ctx.moveTo(-q * 2.2, -q * 4.6);
+      ctx.lineTo(-q * 0.4, -q * 2.6);
+      ctx.lineTo(q * 0.9, -q * 2.7);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-q * 3.2, -q * 5.6);
+      ctx.quadraticCurveTo(-q * 1.2, -q * 5.8, -q * 1.3, -q * 3.6);
+      ctx.lineTo(-q * 1.2, q * 0.6);
+      ctx.lineTo(-q * 4, q * 0.6);
+      ctx.quadraticCurveTo(-q * 4.4, -q * 3.4, -q * 3.2, -q * 5.6);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-q * 1.9, -q * 7.3, q * 1.65, 0, TAU);
+      ctx.arc(-q * 3.5, -q * 8.2, q * 0.95, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = DUSK.apricot; // rim light from the ride
+      ctx.lineWidth = q * 0.35;
+      ctx.beginPath();
+      ctx.arc(-q * 1.9, -q * 7.3, q * 1.5, -0.9, 0.8);
+      ctx.stroke();
+      ctx.fillStyle = vgrad(ctx, -q, q * 3.4, [[0, DUSK.clay], [1, DUSK.ink]]);
+      ctx.beginPath();
+      ctx.moveTo(-q * 9, -q * 1.1);
+      ctx.quadraticCurveTo(0, q * 1.3, q * 9, -q * 1.4);
+      ctx.quadraticCurveTo(q * 7.4, q * 3.4, q * 4.6, q * 3.4);
+      ctx.lineTo(-q * 5, q * 3.4);
+      ctx.quadraticCurveTo(-q * 7.8, q * 3.2, -q * 9, -q * 1.1);
+      ctx.fill();
+      ctx.strokeStyle = DUSK.apricot;
+      ctx.lineWidth = q * 0.4;
+      ctx.beginPath();
+      ctx.moveTo(-q * 9, -q * 1.1);
+      ctx.quadraticCurveTo(0, q * 1.3, q * 9, -q * 1.4);
+      ctx.stroke();
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = q * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(-q * 7.6, -q * 0.8);
+      ctx.lineTo(-q * 7.6, -q * 5.4);
+      ctx.lineTo(-q * 9.2, -q * 5.4);
+      ctx.stroke();
+      glow(-q * 9.2, -q * 4, q * 0.4, q * 5, '255,244,220', 0.5);
+      ctx.fillStyle = DUSK.moon;
+      ctx.beginPath();
+      ctx.ellipse(-q * 9.2, -q * 4.1, q * 0.75, q * 1.05, 0, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    },
+  },
+  {
+    id: 'unzipped-day',
+    label: 'Unzipped: the pale afternoon sky is a cloth with a long brass zip down the middle, and a small figure in a scarf hangs from the pull, opening it by their own weight; behind the day there is deep night with a crescent moon, and a few stars slip out through the gap and drift down to the sand. Move over it to work the zip',
+    layout: 'portrait',
+    still: true,
+    interactive: true,
+    setup: (_w, _h, r) => ({
+      starSeed: Math.floor(r() * 1e9),
+      ph: [r() * 6, r() * 6, r() * 6],
+      side: r() < 0.5 ? -1 : 1,
+      open: 0.46 + r() * 0.05,
+      fall: Array.from({ length: 11 }, () => [r(), r(), r()]),
+      gulls: Array.from({ length: 3 }, () => [r(), r(), r()]),
+    }),
+    draw: (ctx, w, h, _t, s, p) => {
+      const TAU = Math.PI * 2;
+      const hz = h * 0.8;
+      const cx = w * 0.5;
+      const zy = h * (p.active ? Math.max(0.24, Math.min(0.56, p.y / h)) : s.open); // where the slider is
+      const half = (y: number) => (y >= zy ? 0 : w * 0.36 * Math.pow((zy - y) / (h * 0.5), 1.35));
+      const side = s.side as number;
+
+      // the day
+      ctx.fillStyle = vgrad(ctx, 0, hz, [[0, DUSK.sky], [0.55, DUSK.sky], [0.84, DUSK.moon], [1, DUSK.sand]]);
+      ctx.fillRect(0, 0, w, hz);
+      cloud(ctx, w * 0.17, h * 0.5, w * 0.075, DUSK.moon, 0.95);
+      cloud(ctx, w * 0.86, h * 0.42, w * 0.06, DUSK.moon, 0.95);
+      cloud(ctx, w * 0.8, h * 0.64, w * 0.042, DUSK.moon, 0.9);
+      ridge(ctx, w, h, hz - h * 0.03, h * 0.016, 8 / w, s.ph[0], DUSK.apricot);
+      ridge(ctx, w, h, hz + h * 0.02, h * 0.014, 7 / w, s.ph[1], DUSK.rose);
+      ridge(ctx, w, h, hz + h * 0.085, h * 0.012, 6 / w, s.ph[2], DUSK.clay);
+
+      // cloth pulled toward the slider: soft creases fanning out of it
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, hz - h * 0.05);
+      ctx.clip();
+      for (const d of [-1, 1]) {
+        for (let i = 0; i < 4; i++) {
+          const a = 0.42 + i * 0.36;
+          const L = w * (0.36 - i * 0.045);
+          const ex = cx + d * Math.sin(a) * L;
+          const ey = zy - Math.cos(a) * L;
+          const nx = Math.cos(a) * d;
+          const ny = Math.sin(a);
+          const g = ctx.createLinearGradient(cx, zy, ex, ey);
+          g.addColorStop(0, 'rgba(61,42,92,0.3)');
+          g.addColorStop(1, 'rgba(61,42,92,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(cx + d * w * 0.02, zy);
+          ctx.quadraticCurveTo((cx + ex) / 2 + nx * w * 0.012, (zy + ey) / 2 + ny * w * 0.012, ex, ey);
+          ctx.quadraticCurveTo((cx + ex) / 2 - nx * w * 0.012, (zy + ey) / 2 - ny * w * 0.012, cx + d * w * 0.02, zy);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      const N = 60;
+      const edge = (d: number, off: (y: number) => number, back = false) => {
+        for (let i = 0; i <= N; i++) {
+          const k = back ? 1 - i / N : i / N;
+          const y = -h * 0.02 + k * (zy + h * 0.02);
+          ctx.lineTo(cx + d * (half(y) + off(y)), y);
+        }
+      };
+      const taper = (y: number) => 1 - Math.exp(-Math.max(0, zy - y) / (h * 0.09));
+      const tape = w * 0.03;
+
+      // the night behind it
+      ctx.save();
+      ctx.beginPath();
+      edge(-1, () => 0);
+      edge(1, () => 0, true);
+      ctx.closePath();
+      ctx.fillStyle = vgrad(ctx, 0, h * 0.5, [[0, DUSK.ink], [0.6, DUSK.night], [1, DUSK.violet]]);
+      ctx.fill();
+      ctx.clip();
+      stars(ctx, w, h * 0.55, 230, rng(s.starSeed));
+      const mx = cx - side * w * 0.07;
+      const my = h * 0.13;
+      const mg = ctx.createRadialGradient(mx, my, w * 0.04, mx, my, w * 0.26);
+      mg.addColorStop(0, 'rgba(255,244,220,0.34)');
+      mg.addColorStop(1, 'rgba(255,244,220,0)');
+      ctx.fillStyle = mg;
+      ctx.fillRect(0, 0, w, h * 0.5);
+      ctx.fillStyle = DUSK.moon;
+      crescent(ctx, mx, my, w * 0.075, mx + side * w * 0.036, my - w * 0.018, w * 0.064);
+      twinkle(ctx, cx + side * w * 0.12, h * 0.07, w * 0.022);
+      twinkle(ctx, cx + side * w * 0.035, h * 0.235, w * 0.016);
+      twinkle(ctx, cx - side * w * 0.19, h * 0.045, w * 0.014);
+      // the cloth throws a shadow onto the night
+      for (const d of [-1, 1]) {
+        ctx.fillStyle = 'rgba(18,11,25,0.5)';
+        ctx.beginPath();
+        edge(d, () => 0);
+        edge(d, (y) => -w * 0.03 * taper(y), true);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // folded lining and zip tape on each side, brass teeth along the edge
+      const pitch = h * 0.0135;
+      const tooth = (x: number, y: number, a: number, d: number) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(a);
+        ctx.fillStyle = DUSK.clay;
+        ctx.fillRect(d > 0 ? -w * 0.011 : -w * 0.013, -pitch * 0.27, w * 0.024, pitch * 0.66);
+        ctx.fillStyle = DUSK.apricot;
+        ctx.fillRect(d > 0 ? -w * 0.011 : -w * 0.013, -pitch * 0.3, w * 0.024, pitch * 0.42);
+        ctx.restore();
+      };
+      for (const d of [-1, 1]) {
+        ctx.fillStyle = 'rgba(61,42,92,0.22)';
+        ctx.beginPath();
+        edge(d, (y) => tape + w * 0.075 * taper(y));
+        edge(d, () => tape, true);
+        ctx.fill();
+        const lg = ctx.createLinearGradient(cx, 0, cx + d * w * 0.5, 0);
+        lg.addColorStop(0, DUSK.rose);
+        lg.addColorStop(1, DUSK.clay);
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        edge(d, (y) => tape + w * 0.05 * taper(y));
+        edge(d, () => 0, true);
+        ctx.fill();
+        ctx.fillStyle = DUSK.violet;
+        ctx.beginPath();
+        edge(d, () => tape);
+        edge(d, () => 0, true);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,244,220,0.6)'; // stitching
+        ctx.lineWidth = Math.max(0.8, w * 0.0028);
+        ctx.setLineDash([w * 0.012, w * 0.009]);
+        ctx.beginPath();
+        edge(d, () => tape * 0.78);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        let y = zy - h * 0.02;
+        while (y > -h * 0.02) {
+          const slope = (half(y - 1) - half(y + 1)) / 2;
+          const a = Math.atan(slope);
+          tooth(cx + d * half(y), y, d * a, d);
+          y -= pitch * Math.cos(a);
+        }
+      }
+
+      // still zipped: straight on down, over the horizon and the dunes
+      ctx.fillStyle = DUSK.violet;
+      ctx.fillRect(cx - tape, zy, tape * 2, h - zy);
+      ctx.strokeStyle = 'rgba(255,244,220,0.6)';
+      ctx.lineWidth = Math.max(0.8, w * 0.0028);
+      ctx.setLineDash([w * 0.012, w * 0.009]);
+      ctx.beginPath();
+      for (const d of [-1, 1]) {
+        ctx.moveTo(cx + d * tape * 0.78, zy);
+        ctx.lineTo(cx + d * tape * 0.78, h);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (let y = zy, i = 0; y < h + pitch; y += pitch / 2, i++) tooth(cx + (i % 2 ? 1 : -1) * w * 0.0055, y, 0, i % 2 ? 1 : -1);
+
+      // stars that got out
+      for (const [a, b, c] of s.fall) {
+        const y = zy + h * 0.05 + b * (h * 0.92 - zy);
+        const x = cx - side * w * (0.075 + a * 0.24 * (0.35 + b));
+        ctx.fillStyle = y > hz - h * 0.03 ? DUSK.moon : c > 0.5 ? DUSK.violet : DUSK.rose;
+        twinkle(ctx, x, y, w * (0.012 + c * 0.014));
+      }
+      // gulls
+      ctx.strokeStyle = DUSK.violet;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = w * 0.006;
+      for (const [a, b, c] of s.gulls) {
+        const x = cx + side * w * (0.24 + a * 0.2);
+        const y = h * (0.57 + b * 0.09);
+        const f = w * (0.014 + c * 0.008);
+        ctx.beginPath();
+        ctx.moveTo(x - f * 1.4, y - f * 0.6);
+        ctx.quadraticCurveTo(x - f * 0.5, y - f * 0.8, x, y);
+        ctx.quadraticCurveTo(x + f * 0.5, y - f * 0.8, x + f * 1.4, y - f * 0.6);
+        ctx.stroke();
+      }
+
+      // slider
+      ctx.fillStyle = vgrad(ctx, zy - h * 0.035, zy + h * 0.035, [[0, DUSK.moon], [0.4, DUSK.apricot], [1, DUSK.clay]]);
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.052, zy - h * 0.034);
+      ctx.quadraticCurveTo(cx, zy - h * 0.05, cx + w * 0.052, zy - h * 0.034);
+      ctx.quadraticCurveTo(cx + w * 0.05, zy, cx + w * 0.034, zy + h * 0.032);
+      ctx.quadraticCurveTo(cx, zy + h * 0.04, cx - w * 0.034, zy + h * 0.032);
+      ctx.quadraticCurveTo(cx - w * 0.05, zy, cx - w * 0.052, zy - h * 0.034);
+      ctx.fill();
+      // the pull, and the figure swinging from it
+      ctx.save();
+      ctx.translate(cx, zy);
+      ctx.rotate(-side * 0.42);
+      const q = w * 0.0115;
+      ctx.fillStyle = DUSK.clay;
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.012, 0);
+      ctx.lineTo(w * 0.012, 0);
+      ctx.lineTo(w * 0.024, h * 0.085);
+      ctx.arc(0, h * 0.085, w * 0.024, 0, Math.PI);
+      ctx.fill();
+      ctx.fillStyle = DUSK.apricot;
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.012, 0);
+      ctx.lineTo(w * 0.006, 0);
+      ctx.lineTo(w * 0.014, h * 0.085);
+      ctx.arc(-w * 0.004, h * 0.085, w * 0.02, 0, Math.PI);
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath();
+      ctx.arc(0, 0, w * 0.014, 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(0, h * 0.083, w * 0.011, w * 0.009, 0, 0, TAU);
+      ctx.fill();
+      ctx.translate(0, h * 0.086 + q * 2.4);
+      ctx.scale(side, 1);
+      ctx.strokeStyle = DUSK.ink;
+      ctx.lineWidth = q * 1.15;
+      ctx.beginPath(); // arms
+      ctx.moveTo(-q * 1.2, q * 7);
+      ctx.quadraticCurveTo(-q * 3.8, q * 2.6, -q * 0.3, -q * 2.4);
+      ctx.moveTo(q * 1.2, q * 7);
+      ctx.quadraticCurveTo(q * 3.8, q * 2.6, q * 0.3, -q * 2.4);
+      ctx.stroke();
+      ctx.fillStyle = DUSK.rose; // scarf
+      ctx.beginPath();
+      ctx.moveTo(-q * 0.6, q * 5.6);
+      ctx.bezierCurveTo(-q * 4, q * 4.6, -q * 5, q * 8, -q * 9, q * 6.4);
+      ctx.lineTo(-q * 9.2, q * 8.2);
+      ctx.bezierCurveTo(-q * 5, q * 9.8, -q * 4, q * 6.6, -q * 0.6, q * 7.2);
+      ctx.fill();
+      ctx.fillStyle = DUSK.ink;
+      ctx.beginPath(); // coat
+      ctx.moveTo(-q * 1.7, q * 6.4);
+      ctx.lineTo(q * 1.7, q * 6.4);
+      ctx.quadraticCurveTo(q * 1.8, q * 10, q * 2.6, q * 13.4);
+      ctx.quadraticCurveTo(0, q * 14.4, -q * 3.2, q * 13);
+      ctx.quadraticCurveTo(-q * 1.7, q * 10, -q * 1.7, q * 6.4);
+      ctx.fill();
+      ctx.lineWidth = q * 1.4;
+      ctx.beginPath(); // legs, kicking
+      ctx.moveTo(-q * 0.9, q * 13);
+      ctx.lineTo(-q * 2, q * 16.4);
+      ctx.lineTo(-q * 4.6, q * 18.6);
+      ctx.lineTo(-q * 5.2, q * 19.8);
+      ctx.moveTo(q * 1, q * 13);
+      ctx.lineTo(q * 1.5, q * 17);
+      ctx.lineTo(q * 0.2, q * 20.6);
+      ctx.lineTo(q * 1.4, q * 21.2);
+      ctx.stroke();
+      ctx.beginPath(); // head thrown back, bun
+      ctx.arc(q * 0.1, q * 3.9, q * 1.75, 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-q * 3.1, q * 5, q * 1.05, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = DUSK.rose;
+      ctx.fillRect(-q * 1.6, q * 5.5, q * 3.2, q * 1.5);
+      ctx.restore();
+
+      // their small shadow, a long way down
+      ctx.fillStyle = 'rgba(18,11,25,0.35)';
+      ctx.beginPath();
+      ctx.ellipse(cx + side * w * 0.19, h * 0.93, w * 0.075, h * 0.009, 0, 0, TAU);
+      ctx.fill();
+    },
+  },
+];
+
 // Hanging order: rows are hero | 3 portraits | portrait+wide | wide+portrait.
 const ORDER = [
   'melting-sun',
@@ -7789,9 +8497,10 @@ const ORDER = [
   'noon-skater', 'knitted-night',
   'sun-hearth', 'piano-tide',
   'sea-book', 'peeled-sun',
+  'unzipped-day', 'moon-carousel',
   'sky-fish',
 ];
-const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES, ...TRAIN_PIECES, ...SWING_PIECES, ...POUR_PIECES, ...SLEEPER_PIECES, ...WHALE_PIECES, ...SKATE_PIECES, ...PIANO_PIECES, ...BOOK_PIECES];
+const ALL = [...PIECES, ...NEW_PIECES, ...BEACON_PIECES, ...STAIR_PIECES, ...LINE_PIECES, ...BEAM_PIECES, ...CAGE_PIECES, ...SEA_PIECES, ...JAR_PIECES, ...DRAWER_PIECES, ...TRAIN_PIECES, ...SWING_PIECES, ...POUR_PIECES, ...SLEEPER_PIECES, ...WHALE_PIECES, ...SKATE_PIECES, ...PIANO_PIECES, ...BOOK_PIECES, ...CAROUSEL_PIECES];
 const GALLERY: Piece[] = ORDER.map((id) => ALL.find((p) => p.id === id)!).filter(Boolean);
 
 /* ───────── tile ───────── */
