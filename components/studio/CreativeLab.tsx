@@ -163,9 +163,16 @@ export default function CreativeLab() {
         }
         ctx.globalAlpha = 1;
       }
-      raf = requestAnimationFrame(render);
+      raf = visible ? requestAnimationFrame(render) : 0;
     }
-    raf = requestAnimationFrame(render);
+
+    // Only run while on screen; it sits at the bottom of the page.
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(render);
+    });
+    io.observe(canvas);
 
     const move = (e: PointerEvent) => {
       if (!canvas) return;
@@ -186,6 +193,7 @@ export default function CreativeLab() {
 
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       ro.disconnect();
       canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerdown', down);
